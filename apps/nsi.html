@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Python en Première NSI</title><style>
 :root{color-scheme:light}body{margin:0;background:#fbf6ec;color:#1d2340;font:17px/1.6 system-ui,-apple-system,sans-serif}
 main{max-width:760px;margin:0 auto;padding:56px 16px 48px}h1{font-size:28px;line-height:1.2}h2{margin-top:32px;font-size:22px;border-bottom:2px solid #eadfca;padding-bottom:4px}h3{font-size:18px}

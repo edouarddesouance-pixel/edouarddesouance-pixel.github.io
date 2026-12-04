@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d">
+<script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d">
 <title>Prépa Maths : de la sixième à la terminale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
@@ -1607,14 +1607,14 @@ const TABS=['accueil','cours','auto','redac','rigueur','progres'];
 const fresh=()=>({v:1,ts:0,g:{},days:{},errs:[],tags:{},red:{},trap:{},gp:[],diag:0,ds:null,an:[],free:false,subj:'',dsm:{},diagm:{},py:{},sr:{},srd:0,fi:{},srm:0});
 const migrate=()=>{if(!S.dsm||typeof S.dsm!=='object')S.dsm={};if(!S.diagm)S.diagm={};if(!S.py)S.py={};if(S.ds&&!S.dsm.ma)S.dsm.ma=S.ds;S.ds=null;if(S.diag&&!S.diagm.ma)S.diagm.ma=S.diag;S.diag=0;if(!S.sr||typeof S.sr!=='object')S.sr={};if(!S.fi)S.fi={};if(!S.srm){for(const e of S.errs||[]){if(!GALL[e.g])continue;const k=GALL[e.g].bank?'q:'+e.g+':'+e.s:'g:'+e.g;if(!S.sr[k])S.sr[k]={st:0,due:dkey(),l:e.l||1}}S.srm=1}setSubj(S.subj||Object.keys(SUBJ)[0])};
 let S=fresh();
-try{const x=JSON.parse(localStorage.getItem('pm1')||'null');if(x&&x.v===1)S=Object.assign(fresh(),x)}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('pmm1')||'null');if(x&&x.v===1)S=Object.assign(fresh(),x)}catch(e){}
 migrate();
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'accueil',mode=null,Q=null,SMP=null,smpDone=!window.claude,imgOK=false,imgDone=false,imgMax=5,genBusy=false,stDoc=null,suiviDoc=null,chain=Promise.resolve(),saveT=null,sync='Progression gardée sur cet appareil',parent=null;
 const today=()=>S.days[dkey()]||{q:0,ok:0,tr:0,rd:0,ms:0};
 const day=()=>S.days[dkey()]||(S.days[dkey()]={q:0,ok:0,tr:0,rd:0,ms:0});
 
 // ---------- sauvegarde ----------
-function save(){S.ts=Date.now();try{localStorage.setItem('pm1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}
+function save(){S.ts=Date.now();try{localStorage.setItem('pmm1',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}
 function push(){if(!stDoc)return;const body=JSON.parse(JSON.stringify(S)),sum=summary();
  chain=chain.then(()=>stDoc.set(body)).catch(e=>{if(e&&e.code!=='unavailable'){stDoc=null;sync='Progression gardée sur cet appareil'}})
  .then(()=>suiviDoc&&suiviDoc.set(sum)).catch(()=>{suiviDoc=null})}
@@ -1631,7 +1631,7 @@ async function cloud(){if(!window.claude)return;
  try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;
   stDoc=d.doc('data/users/'+id+'/etat');suiviDoc=d.doc('suivi/'+id);
   const snap=await timeout(stDoc.get(),10000);
-  if(snap.exists){const x=snap.data();if(x&&x.v===1&&(x.ts||0)>(S.ts||0)){S=Object.assign(fresh(),JSON.parse(JSON.stringify(x)));migrate();try{localStorage.setItem('pm1',JSON.stringify(S))}catch(e){}}else if(S.ts)push()}else if(S.ts)push();
+  if(snap.exists){const x=snap.data();if(x&&x.v===1&&(x.ts||0)>(S.ts||0)){S=Object.assign(fresh(),JSON.parse(JSON.stringify(x)));migrate();try{localStorage.setItem('pmm1',JSON.stringify(S))}catch(e){}}else if(S.ts)push()}else if(S.ts)push();
   sync='Progression synchronisée sur ton compte';render();
   if(await u.isOwner())loadParent(d,u,id);
  }catch(e){stDoc=null;suiviDoc=null}}
@@ -1794,7 +1794,7 @@ function rRedac(){const list=PROBS.filter(p=>!rf||p.ch===rf),gp=S.gp.filter(p=>(
  <section class="block gen"><h2>Exercice inédit</h2>${SMP?`<p class="hint">Claude crée un nouvel exercice avec corrigé et barème. Illimité.</p><div class="frm"><select id="gch">${PCH.map(c=>`<option value="${c.id}"${rf===c.id?' selected':''}>${c.n}</option>`).join('')}</select><select id="glv"><option value="1">Niveau DS</option><option value="2" selected>Approfondi</option><option value="3">Défi</option><option value="4">Prépa</option></select><button class="big" data-act="gen" id="genb">Créer</button></div><p class="hint" id="gmsg"></p>`:`<p class="hint">Disponible quand l'app est ouverte dans Claude, connecté à un compte.</p>`}
  ${gp.length?`<div class="plist">${gp.map(item).join('')}</div>`:''}</section>
  <section class="block"><h2>Exercices types</h2><div class="plist">${list.map(item).join('')}</div></section>`}
-function openProb(id){const p=findP(id);if(!p)return;let draft='';try{draft=localStorage.getItem('pm1d-'+id)||''}catch(e){}mode={k:'prob',id,h:0,sol:false,busy:false,res:null,err:'',self:false,draft,back:mode&&mode.k==='chap'?mode:null};render();scrollTo(0,0)}
+function openProb(id){const p=findP(id);if(!p)return;let draft='';try{draft=localStorage.getItem('pmm1d-'+id)||''}catch(e){}mode={k:'prob',id,h:0,sol:false,busy:false,res:null,err:'',self:false,draft,back:mode&&mode.k==='chap'?mode:null};render();scrollTo(0,0)}
 const T=(p,f)=>p.g?'<div class="pw">'+esc(p[f])+'</div>':p[f];
 function rProb(){const p=findP(mode.id);if(!p){mode=null;return render()}const m=mode,tot=p.b.reduce((s,x)=>s+Number(x[0]),0);
  V.innerHTML=`<div class="qbar"><button class="ghost" data-act="quit">Retour</button><span class="qn">${esc(CHN[p.ch])} · ${esc(LV[p.l]||'')}</span></div>
@@ -1807,7 +1807,7 @@ function rProb(){const p=findP(mode.id);if(!p){mode=null;return render()}const m
  ${m.busy?`<p class="hint">Claude relit ta copie, compte 30 s à 1 min. <button class="ghost" data-act="stop">Arrêter</button></p>`:''}${m.err?`<p class="warn">${esc(m.err)}</p>`:''}</section>
  <div id="res">${m.res?resHTML(m.res):''}${m.self?selfHTML(p):''}</div>
  <section class="block"><button class="ghost" data-act="sol">${m.sol?'Masquer le corrigé':'Voir le corrigé'}</button>${m.sol?`<div class="sheet sol"><p class="kick">Corrigé modèle</p><div>${T(p,'s')}</div><h3>Barème</h3><table class="tbl">${p.b.map(x=>`<tr><td>${esc(x[1])}</td><td class="r">${String(x[0]).replace('.',',')}</td></tr>`).join('')}</table></div>`:''}</section>`;
- const ta=$('#copie');ta.addEventListener('input',()=>{m.draft=ta.value;try{localStorage.setItem('pm1d-'+m.id,ta.value)}catch(e){}});
+ const ta=$('#copie');ta.addEventListener('input',()=>{m.draft=ta.value;try{localStorage.setItem('pmm1d-'+m.id,ta.value)}catch(e){}});
  const ph=$('#photo');if(ph){if(m.files){const dt=new DataTransfer();m.files.forEach(f=>dt.items.add(f));try{ph.files=dt.files}catch(e){}}ph.addEventListener('change',()=>{m.files=[...ph.files];$('#pinfo').textContent=m.files.length?m.files.length+' photo'+(m.files.length>1?'s':'')+' prête'+(m.files.length>1?'s':''):''});if(m.files&&m.files.length)$('#pinfo').textContent=m.files.length+' photo(s) prête(s)'}}
 function plain(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.fr').forEach(f=>{const[a,b]=f.children;f.replaceWith('('+a.textContent+')/('+b.textContent+')')});d.querySelectorAll('sup').forEach(s=>s.replaceWith('^('+s.textContent+')'));d.querySelectorAll('sub').forEach(s=>s.replaceWith('_'+s.textContent));d.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return d.textContent}
 const RT={justification:'just',quantificateur:'cas',calcul:'calcul',conclusion:'concl',notation:'nota',logique:'logique',cours:'formule'};
@@ -1906,7 +1906,7 @@ function runPy(code,tests,fn){return new Promise(res=>{let w;try{if(!pyW)pyW=pyW
 function rPyl(){const by={};PYX.forEach(p=>(by[p.ch]=by[p.ch]||[]).push(p));
  V.innerHTML=`<div class="qbar"><button class="ghost" data-act="quit">Retour</button><span class="qn">Python · ${esc(SB().sh)}</span></div><section class="block"><h1>Programmer en Python</h1><p class="lead">Écris la fonction demandée : l'app l'exécute et la vérifie avec des tests automatiques. Si tu bloques, le tuteur t'aide sans donner la solution.</p></section>
  ${Object.entries(by).map(([ch,L])=>`<section class="block"><h2>${esc(CHN[ch]||ch)}</h2><div class="plist">${L.map(p=>`<button class="pitem" data-act="py" data-id="${p.id}"><span class="pl">Python</span><b>${esc(p.t)}</b><span class="pc">${esc(p.fn)}()</span><span class="pn">${S.py[p.id]&&S.py[p.id].ok?'✓':'À faire'}</span></button>`).join('')}</div></section>`).join('')}`}
-function openPy(id){const p=PYX.find(x=>x.id===id);if(!p)return;let code=p.start;try{code=localStorage.getItem('pm1c-'+id)||p.start}catch(e){}mode={k:'py',id,code,out:null,busy:false,sol:false,tries:0};render();scrollTo(0,0)}
+function openPy(id){const p=PYX.find(x=>x.id===id);if(!p)return;let code=p.start;try{code=localStorage.getItem('pmm1c-'+id)||p.start}catch(e){}mode={k:'py',id,code,out:null,busy:false,sol:false,tries:0};render();scrollTo(0,0)}
 function rPy(){const m=mode,p=PYX.find(x=>x.id===m.id),o=m.out;
  V.innerHTML=`<div class="qbar"><button class="ghost" data-act="pyl">Retour</button><span class="qn">${esc(CHN[p.ch]||'')} · Python</span></div>
  <article class="sheet qcard"><p class="kick">Programme · ${p.tests.length} tests</p><h2 class="tt">${esc(p.t)}</h2><div class="q">${p.e}</div></article>
@@ -1915,7 +1915,7 @@ function rPy(){const m=mode,p=PYX.find(x=>x.id===m.id),o=m.out;
  <button class="ghost" data-act="pyreset">Repartir du modèle</button></section>
  ${o?`<section class="block"><h2>${o.err?'Erreur':o.res.every(r=>r[0])?'Tous les tests passent':'Résultat des tests'}</h2>${o.err?`<pre class="code err">${esc(o.err==='load'?'Python n\'a pas pu se charger ici (connexion ?). Réessaie, ou demande au tuteur de relire ton code.':o.err==='timeout'?'Le programme tourne depuis plus de 8 secondes : boucle infinie ?':o.err)}</pre>`:`<table class="tbl">${p.tests.map((t,i)=>`<tr><td><code>${esc(p.fn)}(${esc(t[0].map(x=>JSON.stringify(x)).join(', '))})</code><br><span class="cm">attendu ${esc(JSON.stringify(t[1]))} · obtenu ${esc(o.res[i]?o.res[i][1]:'—')}</span></td><td class="r ${o.res[i]&&o.res[i][0]?'okc':'koc'}">${o.res[i]&&o.res[i][0]?'✓':'✗'}</td></tr>`).join('')}</table>${o.out?`<p class="lbl mt">Affichage (print)</p><pre class="code">${esc(o.out)}</pre>`:''}`}</section>`:''}
  <section class="block"><button class="ghost" data-act="pysol">${m.sol?'Masquer la solution':'Voir une solution'}</button>${m.sol?(m.tries?`<pre class="code">${esc(p.sol)}</pre><p class="hint">Ce n'est qu'une solution possible. Retape-la de mémoire demain pour la retenir.</p>`:'<p class="hint">Essaie au moins une fois d\'exécuter ton code avant de regarder la solution.</p>'):''}</section>`;
- const ta=$('#pycode');ta.addEventListener('input',()=>{m.code=ta.value;try{localStorage.setItem('pm1c-'+m.id,ta.value)}catch(e){}});
+ const ta=$('#pycode');ta.addEventListener('input',()=>{m.code=ta.value;try{localStorage.setItem('pmm1c-'+m.id,ta.value)}catch(e){}});
  ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=ta.selectionStart;ta.setRangeText('    ',a,ta.selectionEnd,'end');m.code=ta.value}})}
 async function pyRun(){const m=mode,p=PYX.find(x=>x.id===m.id);if(m.busy)return;m.busy=true;m.tries++;rPy();const o=await runPy(m.code,p.tests,p.fn);if(mode!==m)return;m.busy=false;m.out=o;
  if(!o.err&&o.res.length&&o.res.every(r=>r[0])){const was=S.py[p.id];if(!was||!was.ok||was.d!==dkey())day().py=(day().py||0)+1;S.py[p.id]={ok:true,d:dkey()};save()}else if(!S.py[p.id]){S.py[p.id]={ok:false,d:dkey()};save()}
@@ -1972,7 +1972,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
  if(a==='py')return openPy(b.dataset.id);
  if(a==='pyrun')return pyRun();
  if(a==='pysol'){mode.sol=!mode.sol;return rPy()}
- if(a==='pyreset'){mode.code=PYX.find(p=>p.id===mode.id).start;try{localStorage.removeItem('pm1c-'+mode.id)}catch(e){}return rPy()}
+ if(a==='pyreset'){mode.code=PYX.find(p=>p.id===mode.id).start;try{localStorage.removeItem('pmm1c-'+mode.id)}catch(e){}return rPy()}
  if(a==='tutq')return tutQuiz();
  if(a==='tutp')return tutProb();
  if(a==='tutpy')return tutPy();
