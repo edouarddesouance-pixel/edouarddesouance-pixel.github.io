@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d2340">
+<title>Le Club des curieux</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, enjoué, sans infantiliser les grands
+   IDEA: le tableau de famille aimanté sur le frigo, une colonne par enfant, des gommettes
+   PICTURE: quatre cartes-enfants avec leur flamme de série et la rangée de 7 pastilles de la semaine
+   COLOUR and TYPE: crème papier, encre nuit, une couleur franche par enfant ; Fredoka + Nunito
+   LAYOUT: une colonne mobile, accueil = tableau familial, fiche enfant plein écran */
+:root{color-scheme:light;--bg:#fbf6ec;--card:#fff;--ink:#1d2340;--mut:#5f6580;--line:#eadfca;--gold:#f2b100;--ok:#14915f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+main{max-width:620px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.top{background:var(--ink);color:#fff;border-radius:0 0 26px 26px;padding:22px 18px 20px}
+.top .in{max-width:588px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.top h1{font-size:clamp(28px,7vw,38px)}
+.top p{margin:0;color:#c9cde4}
+.fam{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px}
+.fam .stars{font-size:26px;letter-spacing:3px;line-height:1}
+.fam b{font-family:Fredoka,system-ui,sans-serif;font-size:18px}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kid{background:var(--card);border-radius:20px;padding:14px;text-align:left;border:2px solid var(--line);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 var(--line);min-height:170px}
+.kid:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.kid .nm{font-family:Fredoka,system-ui,sans-serif;font-size:24px;font-weight:700}
+.kid .cl{font-size:14px;color:var(--mut)}
+.fl{display:flex;align-items:baseline;gap:6px;font-family:Fredoka,system-ui,sans-serif;font-size:28px;font-weight:700;color:var(--c)}
+.fl small{font-size:14px;color:var(--mut);font-family:Nunito;font-weight:600}
+.wk{display:flex;gap:4px}
+.wk i{flex:1;height:12px;border-radius:6px;background:var(--line)}
+.wk i.d{background:var(--c)}.wk i.j{background:repeating-linear-gradient(45deg,var(--c) 0 3px,var(--line) 3px 6px)}.wk i.t{outline:2px solid var(--ink);outline-offset:1px}
+.done{font-size:14px;font-weight:700;color:var(--ok)}.todo{font-size:14px;font-weight:700;color:#c2410c}
+.card{background:var(--card);border-radius:20px;padding:16px;border:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:21px}
+.mut{color:var(--mut);font-size:15px;margin:0}
+.back{font-weight:700;color:var(--mut);padding:8px 0;min-height:44px;align-self:flex-start}
+.hero{border-top:10px solid var(--c)}
+.hero .row{display:flex;align-items:center;gap:14px}
+.big{font-family:Fredoka,system-ui,sans-serif;font-size:56px;font-weight:700;color:var(--c);line-height:1}
+.app{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:64px;background:#fffdf8}
+.app .ic{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:Fredoka,system-ui,sans-serif;font-size:20px;flex:none}
+.app b{display:block}.app small{color:var(--mut)}
+.btn{display:block;width:100%;min-height:58px;border-radius:18px;background:var(--c);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-size:21px;font-weight:600;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn[disabled]{opacity:.55}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:17px;min-height:48px}
+.surp{background:#fff6d8;border:2px dashed var(--gold);border-radius:16px;padding:12px 14px}
+.surp b{font-family:Fredoka,system-ui,sans-serif}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{display:flex;flex-direction:column;align-items:center;width:68px;font-size:12px;text-align:center;color:var(--mut)}
+.bd span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:17px;background:var(--line);color:#fff;margin-bottom:3px}
+.bd.on span{background:var(--c)}
+.tri{border-top-color:transparent;background:linear-gradient(90deg,#0055a4 0 33.3%,#fff 33.3% 66.6%,#ef4135 66.6%) top/100% 10px no-repeat,var(--card);padding-top:24px}
+.kid.tri{background-size:100% 9px,auto}
+.tri .wk i.d:nth-child(3n+2){background:#ef4135}
+.cele{position:fixed;inset:0;display:grid;place-items:center;background:rgba(29,35,64,.55);z-index:9}
+.cele div{background:#fff;border-radius:24px;padding:26px 22px;text-align:center;max-width:320px;margin:16px;display:flex;flex-direction:column;gap:10px}
+.cele .big{font-size:64px}
+label.lb{font-weight:700;font-size:15px}
+input[type=text]{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:360px){.kid .nm{font-size:21px}.fl{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.cele div{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}}
+</style></head><body>
+<div id="app"></div>
+<script>
+{
+const GWG=['Go Went Gone','Verbes irréguliers anglais','/apps/gwg.html','Go'];
+const CALC=['Calcul Éclair','Calcul mental, niveaux 1 à 4','/apps/calcul.html','×'];
+const VIRG=['Virgule','Orthographe et conjugaison','/apps/virgule.html','V'];
+const MATHS=cl=>['Prépa Maths','Maths, choisis ta classe : '+cl,'/apps/maths.html','∑','https://claude.ai/artifact/CvAKoJH8emXERL1MNDuDDY'];
+const KIDS=[
+ {id:'paul',n:'Paul',cl:'Sixième',c:'#0055a4',tri:1,min:15,apps:[MATHS('Sixième'),CALC,VIRG,GWG]},
+ {id:'thais',n:'Thaïs',cl:'Quatrième',c:'#e3542c',min:15,apps:[MATHS('Quatrième'),CALC,VIRG,GWG]},
+ {id:'brune',n:'Brune',cl:'Troisième',c:'#c23b6e',min:15,apps:[MATHS('Troisième'),['Annales du brevet','Sujets et corrigés','/apps/brevet.html','B'],CALC,VIRG,GWG,['Hanzi Éclair','Caractères chinois','/apps/hanzi.html','字']]},
+ {id:'gaspard',n:'Gaspard',cl:'Première',c:'#0f8a74',min:20,apps:[['Prépa Première','Maths, physique, NSI','/apps/premiere.html','∑','https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72'],['Python en NSI','Fiche de révision','/apps/nsi.html','Py'],VIRG,GWG]}];
+const BADGES=[[3,'3 jours'],[7,'1 semaine'],[14,'2 semaines'],[30,'1 mois'],[60,'2 mois'],[100,'100 jours']];
+const SURPRISES=['Défi du jour : fais ta séance avant le goûter.','Défi du jour : explique à quelqu\'un une chose que tu as apprise.','Défi du jour : refais l\'exercice que tu as raté hier.','Défi du jour : bats ton score d\'hier.','Défi du jour : 2 minutes de plus que d\'habitude.','Défi du jour : apprends un mot nouveau et place-le au dîner.','Défi du jour : sans regarder la correction avant d\'avoir répondu.'];
+const $=s=>document.querySelector(s),A=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const addD=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dk(d)};
+const wkOf=k=>{const d=new Date(k+'T12:00:00'),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dk(d)};
+let S={v:1,ts:0,days:{},prize:'Une soirée film choisie par les enfants'};
+try{const x=JSON.parse(localStorage.getItem('fam1')||'null');if(x&&x.v===1)S=Object.assign(S,x)}catch(e){}
+KIDS.forEach(k=>{S.days[k.id]=S.days[k.id]||{}});
+let view='home',doc=null,cele=null;
+
+/* série : 1 joker par semaine couvre un jour manqué */
+function streak(id){const D=S.days[id],first=Object.keys(D).sort()[0];if(!first)return{n:0,j:{}};
+ let d=today(),n=0,used={},jdays={},miss=0;if(!D[d])d=addD(d,-1);
+ while(d>=first){if(D[d]){n++;miss=0}else{const w=wkOf(d);if(used[w]||++miss>1)break;used[w]=1;jdays[d]=1}d=addD(d,-1)}
+ return{n,j:jdays}}
+const week=id=>{const D=S.days[id],st=streak(id),m=wkOf(today());return Array.from({length:7},(_,i)=>{const k=addD(m,i);return{k,d:!!D[k],j:!!st.j[k],t:k===today()}})};
+const famStars=()=>{const m=wkOf(today());let n=0;for(let i=0;i<7;i++){const k=addD(m,i);if(KIDS.every(c=>S.days[c.id][k]))n++}return n};
+const allToday=()=>KIDS.filter(c=>S.days[c.id][today()]).length;
+const surprise=id=>{const k=today(),h=[...(k+id)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);return SURPRISES[Math.abs(h)%SURPRISES.length]};
+
+function save(){S.ts=Date.now();try{localStorage.setItem('fam1',JSON.stringify(S))}catch(e){}if(doc)doc.set(JSON.parse(JSON.stringify(S))).catch(()=>{doc=null})}
+
+function home(){const fs=famStars(),at=allToday();
+ A.innerHTML=`<header class="top"><div class="in"><h1>Le Club des curieux</h1><p>Une petite séance chacun, chaque jour. Quand les quatre ont fait la leur, la famille gagne une étoile.</p>
+ <div class="fam"><span class="stars" aria-label="${fs} étoiles sur 7">${'★'.repeat(fs)}<span style="opacity:.3">${'★'.repeat(7-fs)}</span></span><div><b>${fs}/7 étoiles cette semaine</b><br><span style="color:#c9cde4;font-size:14px">Aujourd'hui : ${at}/4 · 5 étoiles = ${esc(S.prize)}</span></div></div></div></header>
+ <main><div class="kids">${KIDS.map(k=>{const st=streak(k.id),dn=S.days[k.id][today()];return `<button class="kid${k.tri?' tri':''}" style="--c:${k.c}" data-k="${k.id}"><span class="nm">${k.n}</span><span class="cl">${k.cl} · ${k.min} min</span><span class="fl">${st.n}<small>jour${st.n>1?'s':''} d'affilée</small></span><span class="wk">${week(k.id).map(w=>`<i class="${w.d?'d':w.j?'j':''}${w.t?' t':''}"></i>`).join('')}</span><span class="${dn?'done':'todo'}">${dn?'✓ Fait aujourd\'hui':'À faire aujourd\'hui'}</span></button>`}).join('')}</div>
+ <p class="mut">Chaque semaine, un jour manqué est couvert par un joker (pastille hachurée) : la série continue.</p>
+ <details class="card"><summary class="f" style="cursor:pointer;min-height:32px">Réglages parents</summary><label class="lb" for="pz">Récompense de la semaine (5 étoiles)</label><input id="pz" type="text" value="${esc(S.prize)}"><p class="mut">Tableau gardé sur cette tablette.</p></details></main>`;
+ $('#pz').addEventListener('change',e=>{S.prize=e.target.value.slice(0,80)||S.prize;save();home()})}
+
+function kid(id){const k=KIDS.find(x=>x.id===id),st=streak(id),dn=S.days[id][today()];
+ A.innerHTML=`<main style="--c:${k.c}"><button class="back" data-go="home">← Le tableau de famille</button>
+ <section class="card hero${k.tri?' tri':''}"><div class="row"><div class="big">${st.n}</div><div><h1 style="font-size:30px">${k.n}</h1><p class="mut">jour${st.n>1?'s':''} d'affilée</p></div></div><span class="wk">${week(id).map(w=>`<i class="${w.d?'d':w.j?'j':''}${w.t?' t':''}"></i>`).join('')}</span></section>
+ <section class="card"><h2>Ma séance du jour · ${k.min} min</h2><p class="mut">Choisis une de tes applis, fais ta séance, puis reviens ici la valider.</p>
+ ${k.apps.map(a=>`<a class="app" href="${a[2]}"><span class="ic">${a[3]}</span><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span></a>`).join('')}
+ ${k.apps.filter(a=>a[4]).map(a=>`<p class="mut">Pour envoyer une photo de copie ou demander un exercice inédit à Claude : <a href="${a[4]}" target="_blank" rel="noopener">${esc(a[0])} avec Claude</a> (s'ouvre dans le navigateur).</p>`).join('')}<div class="surp"><b>Surprise du jour</b><br>${esc(surprise(id))}</div>
+ <button class="btn" data-done="${id}"${dn?' disabled':''}>${dn?'✓ Séance validée':'J\'ai fini ma séance'}</button>
+ ${dn?`<button class="btn ghost" data-undo="${id}">Annuler (erreur)</button>`:''}</section>
+ <section class="card"><h2>Mes badges</h2><div class="badges">${BADGES.map(b=>`<div class="bd${st.n>=b[0]?' on':''}"><span>${b[0]}</span>${b[1]}</div>`).join('')}</div></section></main>`}
+
+function render(){view==='home'?home():kid(view);if(cele)A.insertAdjacentHTML('beforeend',`<div class="cele" data-close="1"><div><div class="big" style="color:${cele.c}">${cele.n}</div><h2>${cele.t}</h2><p class="mut">${cele.s}</p><button class="btn" style="background:${cele.c}" data-close="1">Super !</button></div></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-go],[data-done],[data-undo],[data-close]');if(!b)return;
+ if(b.dataset.k){view=b.dataset.k;render();scrollTo(0,0)}
+ else if(b.dataset.go){view='home';render();scrollTo(0,0)}
+ else if(b.dataset.done){const id=b.dataset.done,k=KIDS.find(x=>x.id===id);S.days[id][today()]=1;save();const st=streak(id),bd=BADGES.find(x=>x[0]===st.n),all=allToday()===4;
+  cele={c:k.c,n:st.n,t:bd?'Nouveau badge : '+bd[1]+' !':all?'Étoile pour la famille !':'Bravo '+k.n+' !',s:all?'Les quatre ont fait leur séance aujourd\'hui.':st.n>1?st.n+' jours d\'affilée. À demain !':'C\'est parti. À demain !'};render()}
+ else if(b.dataset.undo){delete S.days[b.dataset.undo][today()];save();render()}
+ else if(b.dataset.close){cele=null;render()}});
+render();
+(async()=>{try{if(!window.claude)return;const db=await claude.use('db');if(!db)return;const d=db.doc('famille/tableau');
+ const snap=await Promise.race([d.get(),new Promise((_,r)=>setTimeout(r,10000))]);doc=d;
+ if(snap.exists){const x=snap.data();if(x&&x.v===1&&(x.ts||0)>(S.ts||0)){S=JSON.parse(JSON.stringify(x));KIDS.forEach(k=>{S.days[k.id]=S.days[k.id]||{}});try{localStorage.setItem('fam1',JSON.stringify(S))}catch(e){}}else if(S.ts)save()}else if(S.ts)save();
+ render()}catch(e){doc=null}})();
+}
+</script></body></html>
+</body></html>

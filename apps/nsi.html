@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python en Première NSI</title><style>
+:root{color-scheme:light}body{margin:0;background:#fbf6ec;color:#1d2340;font:17px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 16px 48px}h1{font-size:28px;line-height:1.2}h2{margin-top:32px;font-size:22px;border-bottom:2px solid #eadfca;padding-bottom:4px}h3{font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{border:1px solid #eadfca;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fff6d8}
+pre{background:#1d2340;color:#f4f1ea;padding:12px 14px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.5}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+:not(pre)>code{background:#efe7d6;padding:1px 5px;border-radius:5px}blockquote{margin:0;padding:8px 14px;border-left:4px solid #f2b100;background:#fff}
+</style></head><body><main><h1 id="python-en-première-nsi-fiche-de-révision">Python en Première NSI — fiche de révision</h1>
+
+<h2 id="lessentiel">L&#39;essentiel</h2>
+<p>En Première NSI, un élève doit savoir lire, écrire et tester de courts programmes Python construits avec huit briques.</p>
+<table><thead><tr><th>Brique</th><th>À quoi elle sert</th><th>Syntaxe minimale</th></tr></thead><tbody><tr><td>Variable</td><td>Mémoriser une valeur sous un nom</td><td><code>age = 16</code></td></tr><tr><td>Types de base</td><td>Distinguer entier, décimal, booléen, texte</td><td><code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code></td></tr><tr><td>Condition</td><td>Exécuter un bloc seulement si un test est vrai</td><td><code>if note &gt;= 10:</code></td></tr><tr><td>Boucle <code>for</code></td><td>Répéter un nombre de fois connu à l&#39;avance</td><td><code>for i in range(10):</code></td></tr><tr><td>Boucle <code>while</code></td><td>Répéter tant qu&#39;une condition reste vraie</td><td><code>while n &lt; 1000:</code></td></tr><tr><td>Fonction</td><td>Nommer un calcul pour le réutiliser et le tester</td><td><code>def aire(cote):</code> puis <code>return cote * cote</code></td></tr><tr><td>Liste</td><td>Ranger plusieurs valeurs dans l&#39;ordre, repérées par un indice</td><td><code>notes = [12, 15, 9]</code></td></tr><tr><td>Dictionnaire</td><td>Associer une valeur à une clé</td><td><code>ages = {&quot;Léa&quot;: 16}</code></td></tr></tbody></table>
+<p>Trois règles valent partout :</p>
+<ul><li><p>L&#39;indentation (4 espaces) délimite les blocs ; toute ligne qui ouvre un bloc finit par <code>:</code>.</p></li><li><p><code>=</code> range une valeur dans une variable ; <code>==</code> teste une égalité.</p></li><li><p>La numérotation commence à 0 : le premier élément d&#39;une liste ou d&#39;une chaîne a l&#39;indice 0.</p></li></ul>
+<h2 id="1-variables-et-affectation">1. Variables et affectation</h2>
+<p>Une variable est un nom qui désigne une valeur en mémoire. On la crée avec <code>=</code>, qui se lit « reçoit » et non « est égal à ».</p>
+<pre><code class="language-python">age = 16          # création : age reçoit 16
+age = age + 1     # Python calcule d&#39;abord à droite (17), puis range à gauche
+age += 1          # raccourci de age = age + 1 : age vaut 18
+a, b = 3, 5       # deux affectations en une ligne
+a, b = b, a       # échange : a vaut 5, b vaut 3</code></pre>
+<p>À retenir :</p>
+<ul><li><p><strong>Sens de lecture</strong> : toujours la valeur à droite, le nom à gauche. <code>16 = age</code> est une erreur.</p></li><li><p><strong>Noms autorisés</strong> : lettres, chiffres et <code>_</code>, sans commencer par un chiffre. <code>Age</code> et <code>age</code> sont deux variables différentes.</p></li><li><p><strong>Noms interdits</strong> : les mots réservés du langage (<code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>return</code>, <code>True</code>...).</p></li><li><p><strong>Bon usage</strong> : des noms en minuscules qui disent ce qu&#39;ils contiennent (<code>prix_total</code> plutôt que <code>x</code>).</p></li><li><p><strong>Pas de déclaration de type</strong> : la variable prend le type de la valeur qu&#39;on lui donne, et peut en changer.</p></li></ul>
+<h3 id="afficher-et-saisir">Afficher et saisir</h3>
+<p><code>print()</code> affiche, <code>input()</code> lit ce que tape l&#39;utilisateur. <code>input()</code> renvoie toujours du texte : il faut convertir pour calculer.</p>
+<pre><code class="language-python">prenom = input(&quot;Ton prénom ? &quot;)                # une chaîne
+annee = int(input(&quot;Année de naissance ? &quot;))    # converti en entier
+print(&quot;Bonjour&quot;, prenom)                       # les virgules ajoutent un espace
+print(f&quot;Tu as {2026 - annee} ans cette année&quot;) # f-string : les accolades sont calculées</code></pre>
+<h2 id="2-les-types-de-base">2. Les types de base</h2>
+<p>Python manipule quatre types simples ; <code>type(x)</code> indique celui d&#39;une valeur.</p>
+<table><thead><tr><th>Type</th><th>Nom français</th><th>Exemples</th><th>À retenir</th></tr></thead><tbody><tr><td><code>int</code></td><td>Entier</td><td><code>-3</code>, <code>0</code>, <code>42</code></td><td>Aucune limite de taille</td></tr><tr><td><code>float</code></td><td>Flottant (décimal)</td><td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td><td>Un point, jamais de virgule ; valeur approchée</td></tr><tr><td><code>bool</code></td><td>Booléen</td><td><code>True</code>, <code>False</code></td><td>Majuscule obligatoire</td></tr><tr><td><code>str</code></td><td>Chaîne de caractères</td><td><code>&quot;NSI&quot;</code>, <code>&#39;bonjour&#39;</code></td><td>Entre guillemets ; non modifiable</td></tr></tbody></table>
+<h3 id="opérateurs-sur-les-nombres">Opérateurs sur les nombres</h3>
+<table><thead><tr><th>Opérateur</th><th>Rôle</th><th>Exemple</th><th>Résultat</th></tr></thead><tbody><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>Addition, soustraction, multiplication</td><td><code>3 * 4</code></td><td><code>12</code></td></tr><tr><td><code>/</code></td><td>Division décimale, toujours un <code>float</code></td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr><tr><td><code>//</code></td><td>Quotient de la division entière</td><td><code>7 // 2</code></td><td><code>3</code></td></tr><tr><td><code>%</code></td><td>Reste de la division entière (modulo)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr><tr><td><code>**</code></td><td>Puissance</td><td><code>2 ** 10</code></td><td><code>1024</code></td></tr></tbody></table>
+<p><code>n % 2 == 0</code> teste qu&#39;un nombre est pair : c&#39;est l&#39;usage le plus fréquent du modulo.</p>
+<h3 id="comparaisons-et-booléens">Comparaisons et booléens</h3>
+<ul><li><p>Les comparaisons <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> renvoient <code>True</code> ou <code>False</code>.</p></li><li><p><code>and</code> est vrai si les deux côtés sont vrais ; <code>or</code> si au moins un l&#39;est ; <code>not</code> inverse.</p></li><li><p>L&#39;évaluation est séquentielle : dans <code>a and b</code>, si <code>a</code> est faux, <code>b</code> n&#39;est pas calculé. <code>x != 0 and 10 / x &gt; 2</code> ne plante donc jamais.</p></li></ul>
+<h3 id="le-piège-des-flottants">Le piège des flottants</h3>
+<p>Un flottant est stocké en binaire avec une précision limitée, donc <code>0.1 + 0.2</code> vaut <code>0.30000000000000004</code> et <code>0.1 + 0.2 == 0.3</code> vaut <code>False</code>. On ne teste jamais l&#39;égalité de deux flottants avec <code>==</code>.</p>
+<h3 id="conversions">Conversions</h3>
+<table><thead><tr><th>Écriture</th><th>Résultat</th><th>Remarque</th></tr></thead><tbody><tr><td><code>int(&quot;12&quot;)</code></td><td><code>12</code></td><td>Texte vers entier</td></tr><tr><td><code>int(3.9)</code></td><td><code>3</code></td><td>Coupe la partie décimale, n&#39;arrondit pas</td></tr><tr><td><code>float(&quot;2.5&quot;)</code></td><td><code>2.5</code></td><td>Texte vers flottant</td></tr><tr><td><code>str(12)</code></td><td><code>&quot;12&quot;</code></td><td>Nombre vers texte</td></tr><tr><td><code>int(&quot;abc&quot;)</code></td><td><code>ValueError</code></td><td>Conversion impossible</td></tr></tbody></table>
+<p><code>&quot;3&quot; + 4</code> déclenche une <code>TypeError</code> : on écrit <code>int(&quot;3&quot;) + 4</code> pour obtenir <code>7</code>, ou <code>&quot;3&quot; + str(4)</code> pour obtenir <code>&quot;34&quot;</code>.</p>
+<h3 id="chaînes-de-caractères">Chaînes de caractères</h3>
+<pre><code class="language-python">mot = &quot;Python&quot;
+len(mot)            # 6 : nombre de caractères
+mot[0]              # &#39;P&#39; : le premier caractère a l&#39;indice 0
+mot[-1]             # &#39;n&#39; : le dernier
+mot[0:3]            # &#39;Pyt&#39; : de l&#39;indice 0 inclus à 3 exclu
+mot + &quot; 3&quot;          # &#39;Python 3&#39; : concaténation
+&quot;ha&quot; * 3            # &#39;hahaha&#39; : répétition
+&quot;th&quot; in mot         # True : test de présence
+mot.upper()         # &#39;PYTHON&#39;
+&quot;a,b,c&quot;.split(&quot;,&quot;)  # [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;] : découpe en liste</code></pre>
+<p>Une chaîne ne se modifie pas : <code>mot[0] = &quot;J&quot;</code> est une erreur, on construit une nouvelle chaîne (<code>&quot;J&quot; + mot[1:]</code>).</p>
+<h2 id="3-les-instructions-conditionnelles">3. Les instructions conditionnelles</h2>
+<p><code>if</code> exécute un bloc seulement si sa condition vaut <code>True</code> ; <code>elif</code> et <code>else</code>, facultatifs, traitent les autres cas.</p>
+<pre><code class="language-python">note = 13
+if note &gt;= 16:
+    mention = &quot;Très bien&quot;
+elif note &gt;= 14:
+    mention = &quot;Bien&quot;
+elif note &gt;= 12:
+    mention = &quot;Assez bien&quot;   # c&#39;est ce bloc qui s&#39;exécute
+elif note &gt;= 10:
+    mention = &quot;Passable&quot;
+else:
+    mention = &quot;Aucune&quot;</code></pre>
+<p>À retenir :</p>
+<ul><li><p><strong>Un seul bloc s&#39;exécute</strong> : Python teste les conditions de haut en bas et s&#39;arrête à la première vraie. L&#39;ordre des tests compte.</p></li><li><p><strong><code>elif</code> ou plusieurs <code>if</code> ?</strong> Avec <code>elif</code>, les cas s&#39;excluent. Avec des <code>if</code> successifs, chaque test est fait, et plusieurs blocs peuvent s&#39;exécuter.</p></li><li><p><strong><code>else</code> n&#39;a jamais de condition</strong> : il récupère tout ce qui reste.</p></li><li><p><strong>Syntaxe</strong> : deux-points en fin de ligne, bloc décalé de 4 espaces. Le bloc se termine quand l&#39;indentation revient à gauche.</p></li><li><p><strong>Conditions composées</strong> : <code>if age &gt;= 12 and age &lt; 18:</code> ou, plus court, <code>if 12 &lt;= age &lt; 18:</code>.</p></li></ul>
+<h3 id="conditions-imbriquées-et-booléens-directs">Conditions imbriquées et booléens directs</h3>
+<p>Un <code>if</code> peut en contenir un autre, avec un niveau d&#39;indentation de plus.</p>
+<pre><code class="language-python">if age &gt;= 18:
+    if permis:              # inutile d&#39;écrire permis == True
+        print(&quot;Peut conduire&quot;)
+    else:
+        print(&quot;Majeur sans permis&quot;)
+else:
+    print(&quot;Mineur&quot;)</code></pre>
+<p>Une condition est une valeur booléenne comme une autre : on peut la stocker ou la renvoyer.</p>
+<pre><code class="language-python">annee = 2028
+bissextile = (annee % 4 == 0 and annee % 100 != 0) or annee % 400 == 0   # True</code></pre>
+<h2 id="4-les-boucles">4. Les boucles</h2>
+<p><code>for</code> répète un bloc un nombre de fois connu à l&#39;avance (boucle bornée) ; <code>while</code> le répète tant qu&#39;une condition reste vraie (boucle non bornée).</p>
+<h3 id="la-boucle-for-et-range">La boucle <code>for</code> et <code>range</code></h3>
+<pre><code class="language-python">for i in range(5):
+    print(i)              # affiche 0, 1, 2, 3, 4
+
+total = 0
+for i in range(1, 101):
+    total += i            # total vaut 5050 : somme de 1 à 100
+
+for lettre in &quot;NSI&quot;:
+    print(lettre)         # N, puis S, puis I</code></pre>
+<p><code>range</code> s&#39;arrête toujours <strong>avant</strong> la borne de fin.</p>
+<table><thead><tr><th>Écriture</th><th>Valeurs parcourues</th><th>Nombre de tours</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>5</td></tr><tr><td><code>range(2, 6)</code></td><td>2, 3, 4, 5</td><td>4</td></tr><tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td><td>5</td></tr><tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td><td>5</td></tr></tbody></table>
+<h3 id="la-boucle-while">La boucle <code>while</code></h3>
+<pre><code class="language-python">n = 1                 # 1. initialisation avant la boucle
+while n &lt; 1000:       # 2. condition testée avant chaque tour
+    n = n * 2         # 3. la variable évolue dans la boucle
+print(n)              # 1024, après 10 tours</code></pre>
+<p>Ces trois éléments sont obligatoires. Si l&#39;étape 3 manque, la condition reste vraie pour toujours : c&#39;est une boucle infinie (Ctrl+C pour l&#39;arrêter). Pour justifier qu&#39;une boucle se termine, on montre qu&#39;une quantité entière positive diminue à chaque tour : c&#39;est le variant de boucle.</p>
+<h3 id="choisir-entre-les-deux">Choisir entre les deux</h3>
+<table><thead><tr><th>Situation</th><th>Boucle</th></tr></thead><tbody><tr><td>Répéter 10 fois, parcourir une liste ou une chaîne</td><td><code>for</code></td></tr><tr><td>Continuer jusqu&#39;à un événement (seuil atteint, bonne réponse saisie)</td><td><code>while</code></td></tr></tbody></table>
+<h3 id="deux-schémas-à-connaître">Deux schémas à connaître</h3>
+<p>L&#39;accumulateur (une variable qui grossit à chaque tour) et le compteur (qui augmente de 1 quand un test est vrai) reviennent dans presque tous les exercices.</p>
+<pre><code class="language-python">nb_pairs = 0                  # compteur initialisé AVANT la boucle
+for n in range(1, 21):
+    if n % 2 == 0:
+        nb_pairs += 1         # nb_pairs vaut 10 à la fin</code></pre>
+<h3 id="boucles-imbriquées-et-break">Boucles imbriquées et <code>break</code></h3>
+<p>Une boucle dans une boucle : la boucle intérieure fait tous ses tours à chaque tour de la boucle extérieure.</p>
+<pre><code class="language-python">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, &quot;x&quot;, j, &quot;=&quot;, i * j)    # 3 x 3 = 9 lignes affichées</code></pre>
+<p><code>break</code> sort immédiatement de la boucle en cours. Dans une fonction, <code>return</code> joue le même rôle et il est souvent plus clair.</p>
+<h2 id="5-les-fonctions">5. Les fonctions</h2>
+<p>Une fonction est un bloc d&#39;instructions qui porte un nom, reçoit des paramètres et renvoie un résultat avec <code>return</code>. On la définit une fois, on l&#39;appelle autant de fois qu&#39;on veut.</p>
+<pre><code class="language-python">def moyenne(a, b):                      # définition : a et b sont les paramètres
+    &quot;&quot;&quot;Renvoie la moyenne de deux nombres.&quot;&quot;&quot;
+    return (a + b) / 2
+
+m = moyenne(12, 15)                     # appel : 12 et 15 sont les arguments, m vaut 13.5</code></pre>
+<p>Définir une fonction n&#39;exécute rien : le code ne tourne qu&#39;au moment de l&#39;appel.</p>
+<h3 id="return-nest-pas-print"><code>return</code> n&#39;est pas <code>print</code></h3>
+<p>C&#39;est l&#39;erreur la plus fréquente de l&#39;année.</p>
+<table><thead><tr><th></th><th><code>return valeur</code></th><th><code>print(valeur)</code></th></tr></thead><tbody><tr><td>Effet</td><td>Renvoie la valeur au programme qui a appelé</td><td>Affiche la valeur à l&#39;écran</td></tr><tr><td>Le résultat est réutilisable</td><td>Oui : <code>m = moyenne(12, 15)</code></td><td>Non : la fonction renvoie <code>None</code></td></tr><tr><td>Suite de la fonction</td><td>S&#39;arrête immédiatement</td><td>Continue</td></tr></tbody></table>
+<p>Une fonction sans <code>return</code> renvoie <code>None</code>. Sauf consigne contraire, une fonction de calcul renvoie son résultat et n&#39;affiche rien.</p>
+<h3 id="variables-locales">Variables locales</h3>
+<p>Les paramètres et les variables créées dans une fonction n&#39;existent que pendant son exécution.</p>
+<pre><code class="language-python">def double(x):
+    resultat = 2 * x        # variable locale
+    return resultat
+
+double(5)                   # 10
+print(resultat)             # NameError : resultat n&#39;existe pas en dehors</code></pre>
+<p>Une fonction bien écrite reçoit tout ce dont elle a besoin par ses paramètres, plutôt que de lire des variables définies ailleurs.</p>
+<h3 id="renvoyer-plusieurs-valeurs">Renvoyer plusieurs valeurs</h3>
+<pre><code class="language-python">def division(a, b):
+    return a // b, a % b    # renvoie un tuple (quotient, reste)
+
+q, r = division(17, 5)      # q vaut 3, r vaut 2</code></pre>
+<h3 id="documenter-et-tester">Documenter et tester</h3>
+<p>Le programme demande de savoir spécifier une fonction et la tester. La docstring (texte entre triples guillemets) dit ce que la fonction attend et renvoie ; <code>assert</code> vérifie qu&#39;une condition est vraie et arrête le programme sinon.</p>
+<pre><code class="language-python">def est_pair(n):
+    &quot;&quot;&quot;n : entier. Renvoie True si n est pair, False sinon.&quot;&quot;&quot;
+    assert type(n) == int, &quot;n doit être un entier&quot;    # précondition
+    return n % 2 == 0
+
+assert est_pair(4) == True       # jeu de tests : rien ne s&#39;affiche si tout est correct
+assert est_pair(7) == False
+assert est_pair(0) == True       # penser aux cas limites</code></pre>
+<h3 id="utiliser-des-fonctions-déjà-écrites">Utiliser des fonctions déjà écrites</h3>
+<p>Un module regroupe des fonctions prêtes à l&#39;emploi, qu&#39;on importe en début de programme.</p>
+<pre><code class="language-python">from math import sqrt
+from random import randint
+
+sqrt(49)          # 7.0
+randint(1, 6)     # un entier au hasard entre 1 et 6 inclus</code></pre>
+<h2 id="6-les-listes-tableaux-et-les-tuples">6. Les listes (tableaux) et les tuples</h2>
+<p>Une liste range plusieurs valeurs dans l&#39;ordre ; chacune est repérée par son indice, de 0 à <code>len(liste) - 1</code>. Le programme de NSI parle de « tableaux » : en Python, ce sont les listes.</p>
+<pre><code class="language-python">notes = [12, 15, 9, 18]
+notes[0]            # 12 : premier élément
+notes[-1]           # 18 : dernier élément
+len(notes)          # 4
+notes[2] = 10       # modification : [12, 15, 10, 18]
+notes.append(14)    # ajout à la fin : [12, 15, 10, 18, 14]
+notes.pop()         # retire et renvoie le dernier (14)
+15 in notes         # True
+notes[4]            # IndexError : les indices valides vont de 0 à 3</code></pre>
+<h3 id="opérations-courantes">Opérations courantes</h3>
+<table><thead><tr><th>Écriture</th><th>Effet</th></tr></thead><tbody><tr><td><code>t.append(x)</code></td><td>Ajoute <code>x</code> à la fin</td></tr><tr><td><code>t.pop()</code></td><td>Retire et renvoie le dernier élément ; <code>t.pop(i)</code> celui d&#39;indice <code>i</code></td></tr><tr><td><code>t.insert(i, x)</code></td><td>Insère <code>x</code> à l&#39;indice <code>i</code></td></tr><tr><td><code>t.remove(x)</code></td><td>Retire la première occurrence de <code>x</code></td></tr><tr><td><code>t.sort()</code></td><td>Trie la liste sur place et renvoie <code>None</code></td></tr><tr><td><code>sorted(t)</code></td><td>Renvoie une nouvelle liste triée, sans toucher à <code>t</code></td></tr><tr><td><code>len(t)</code>, <code>min(t)</code>, <code>max(t)</code>, <code>sum(t)</code></td><td>Longueur, minimum, maximum, somme</td></tr><tr><td><code>t1 + t2</code></td><td>Nouvelle liste : les deux mises bout à bout</td></tr><tr><td><code>[0] * 5</code></td><td><code>[0, 0, 0, 0, 0]</code></td></tr></tbody></table>
+<p><code>min</code>, <code>max</code> et <code>sum</code> existent, mais il faut savoir les réécrire avec une boucle : voir la section 9.</p>
+<h3 id="parcourir-une-liste">Parcourir une liste</h3>
+<pre><code class="language-python">for note in notes:              # parcours par valeur : le plus simple pour lire
+    print(note)
+
+for i in range(len(notes)):     # parcours par indice : nécessaire pour modifier
+    notes[i] = notes[i] + 1     # ou pour connaître la position</code></pre>
+<h3 id="construire-une-liste-par-compréhension">Construire une liste par compréhension</h3>
+<pre><code class="language-python">carres = [x ** 2 for x in range(5)]             # [0, 1, 4, 9, 16]
+pairs = [x for x in range(10) if x % 2 == 0]    # [0, 2, 4, 6, 8]</code></pre>
+<h3 id="listes-de-listes-tableaux-à-deux-dimensions">Listes de listes (tableaux à deux dimensions)</h3>
+<pre><code class="language-python">grille = [[1, 2, 3],
+          [4, 5, 6]]
+grille[1]           # [4, 5, 6] : la ligne d&#39;indice 1
+grille[1][2]        # 6 : ligne 1, colonne 2
+len(grille)         # 2 lignes
+len(grille[0])      # 3 colonnes
+
+for ligne in grille:            # deux boucles imbriquées pour tout parcourir
+    for valeur in ligne:
+        print(valeur)</code></pre>
+<p>Pour créer une grille vide, on écrit <code>[[0] * 3 for _ in range(2)]</code>. L&#39;écriture <code>[[0] * 3] * 2</code> est un piège : les 2 lignes sont la même liste, et modifier l&#39;une modifie l&#39;autre.</p>
+<h3 id="copier-une-liste">Copier une liste</h3>
+<pre><code class="language-python">a = [1, 2, 3]
+b = a               # b et a désignent LA MÊME liste
+b[0] = 99           # a vaut aussi [99, 2, 3]
+c = list(a)         # vraie copie, indépendante de a</code></pre>
+<p>Pour la même raison, une fonction qui modifie une liste reçue en paramètre modifie la liste d&#39;origine.</p>
+<h3 id="les-tuples">Les tuples</h3>
+<p>Un tuple est une suite de valeurs non modifiable, entre parenthèses. Il sert à regrouper des valeurs qui vont ensemble.</p>
+<pre><code class="language-python">point = (3, 5)
+point[0]            # 3
+x, y = point        # x vaut 3, y vaut 5
+point[0] = 1        # TypeError : un tuple ne se modifie pas</code></pre>
+<p>Le <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe633annexe1063268pdf-89499.pdf">programme officiel</a> parle de « p-uplets » : en Python, c&#39;est le type <code>tuple</code>. La capacité attendue est d&#39;écrire une fonction qui renvoie un p-uplet de valeurs.</p>
+<h4 id="créer-un-tuple">Créer un tuple</h4>
+<pre><code class="language-python">t = (3, 5, 8)
+coord = 3, 5            # les parenthèses sont facultatives : c&#39;est la virgule qui fait le tuple
+seul = (3,)             # tuple à 1 élément : la virgule finale est obligatoire
+entier = (3)            # sans virgule, c&#39;est simplement l&#39;entier 3
+vide = ()               # tuple vide
+tuple([1, 2])           # (1, 2) : conversion d&#39;une liste en tuple
+list((1, 2))            # [1, 2] : et l&#39;inverse</code></pre>
+<h4 id="ce-qui-marche-comme-pour-une-liste">Ce qui marche comme pour une liste</h4>
+<pre><code class="language-python">t = (3, 5, 8)
+len(t)                  # 3
+t[0]                    # 3 : les indices commencent à 0
+t[-1]                   # 8
+5 in t                  # True
+t + (1,)                # (3, 5, 8, 1) : un NOUVEAU tuple, t n&#39;a pas changé
+for x in t:             # même parcours qu&#39;une liste
+    print(x)</code></pre>
+<h4 id="ce-qui-est-interdit">Ce qui est interdit</h4>
+<p>Un tuple est figé à sa création : ni sa taille ni ses valeurs ne changent.</p>
+<pre><code class="language-python">t[0] = 1                # TypeError : pas de modification
+t.append(1)             # AttributeError : pas de append, pop, remove ni sort</code></pre>
+<p>Pour « modifier » un tuple, on en construit un nouveau et on le range dans la même variable : <code>t = t + (1,)</code>.</p>
+<h4 id="le-déballage">Le déballage</h4>
+<p>On peut répartir les valeurs d&#39;un tuple dans plusieurs variables en une seule affectation.</p>
+<pre><code class="language-python">nom, age, ville = (&quot;Léa&quot;, 16, &quot;Chartres&quot;)    # il faut autant de variables que de valeurs
+a, b = (1, 2, 3)                              # ValueError : trop de valeurs
+
+points = [(0, 0), (3, 4), (6, 8)]
+for x, y in points:                           # déballage directement dans le for
+    print(x + y)                              # 0, puis 7, puis 14
+</code></pre>
+<p>C&#39;est ce mécanisme qui fait fonctionner l&#39;échange <code>a, b = b, a</code> et la boucle <code>for cle, valeur in d.items()</code>.</p>
+<h4 id="une-fonction-qui-renvoie-un-p-uplet">Une fonction qui renvoie un p-uplet</h4>
+<pre><code class="language-python">def min_max(t):
+    &quot;&quot;&quot;Renvoie le plus petit et le plus grand élément de la liste t.&quot;&quot;&quot;
+    mini = t[0]
+    maxi = t[0]
+    for x in t:
+        if x &lt; mini:
+            mini = x
+        if x &gt; maxi:
+            maxi = x
+    return mini, maxi                 # un seul return, un tuple de 2 valeurs
+
+petit, grand = min_max([4, 9, 2])     # petit vaut 2, grand vaut 9</code></pre>
+<h4 id="tuple-ou-liste">Tuple ou liste ?</h4>
+<table><thead><tr><th></th><th>Liste</th><th>Tuple</th></tr></thead><tbody><tr><td>Écriture</td><td><code>[3, 5]</code></td><td><code>(3, 5)</code></td></tr><tr><td>Modifiable</td><td>Oui</td><td>Non</td></tr><tr><td>Taille</td><td>Variable : <code>append</code>, <code>pop</code></td><td>Fixée à la création</td></tr><tr><td>Contenu type</td><td>Des valeurs de même nature (une série de notes)</td><td>Des valeurs différentes qui forment un tout (nom, âge, ville)</td></tr><tr><td>Utilisable comme clé de dictionnaire</td><td>Non</td><td>Oui</td></tr></tbody></table>
+<p>La dernière ligne sert souvent pour repérer une case par ses coordonnées : <code>plateau = {(0, 0): &quot;tour&quot;, (0, 1): &quot;cavalier&quot;}</code>.</p>
+<h4 id="les-p-uplets-nommés">Les p-uplets nommés</h4>
+<p>Le programme cite aussi les p-uplets nommés, où chaque valeur est repérée par un nom plutôt que par un indice. En Première, on les écrit avec un dictionnaire : <code>eleve = {&quot;nom&quot;: &quot;Durand&quot;, &quot;age&quot;: 16}</code>, et <code>eleve[&quot;age&quot;]</code> se lit mieux que <code>eleve[1]</code>.</p>
+<h2 id="7-les-dictionnaires">7. Les dictionnaires</h2>
+<p>Un dictionnaire associe des valeurs à des clés : on retrouve une valeur par sa clé, et non par sa position.</p>
+<pre><code class="language-python">eleve = {&quot;nom&quot;: &quot;Durand&quot;, &quot;age&quot;: 16, &quot;spe&quot;: [&quot;NSI&quot;, &quot;Maths&quot;]}
+eleve[&quot;nom&quot;]                      # &#39;Durand&#39; : lecture par la clé
+eleve[&quot;age&quot;] = 17                 # modification d&#39;une valeur
+eleve[&quot;classe&quot;] = &quot;1G3&quot;           # nouvelle clé : la paire est ajoutée
+&quot;age&quot; in eleve                    # True : in teste les clés, pas les valeurs
+len(eleve)                        # 4 paires clé-valeur
+del eleve[&quot;classe&quot;]               # suppression de la paire
+eleve[&quot;ville&quot;]                    # KeyError : clé absente
+eleve.get(&quot;ville&quot;, &quot;inconnue&quot;)    # &#39;inconnue&#39; : lecture sans risque d&#39;erreur
+vide = {}                         # dictionnaire vide</code></pre>
+<p>À retenir :</p>
+<ul><li><p><strong>Clés uniques</strong> : affecter une clé existante remplace l&#39;ancienne valeur.</p></li><li><p><strong>Clés non modifiables</strong> : chaîne, nombre ou tuple. Une liste ne peut pas être une clé.</p></li><li><p><strong>Valeurs libres</strong> : nombre, chaîne, liste, autre dictionnaire.</p></li></ul>
+<h3 id="parcourir-un-dictionnaire">Parcourir un dictionnaire</h3>
+<pre><code class="language-python">stock = {&quot;pommes&quot;: 12, &quot;poires&quot;: 5, &quot;kiwis&quot;: 0}
+
+for cle in stock:                       # par défaut, on parcourt les clés
+    print(cle, stock[cle])
+
+for valeur in stock.values():           # les valeurs seules
+    print(valeur)
+
+for cle, valeur in stock.items():       # les paires (clé, valeur)
+    print(cle, &quot;-&gt;&quot;, valeur)</code></pre>
+<h3 id="le-schéma-classique-compter">Le schéma classique : compter</h3>
+<pre><code class="language-python">def compter_lettres(texte):
+    &quot;&quot;&quot;Renvoie un dictionnaire {lettre: nombre d&#39;apparitions}.&quot;&quot;&quot;
+    compteur = {}
+    for lettre in texte:
+        if lettre in compteur:
+            compteur[lettre] += 1       # clé déjà vue : on ajoute 1
+        else:
+            compteur[lettre] = 1        # première apparition : on crée la clé
+    return compteur
+
+compter_lettres(&quot;banane&quot;)               # {&#39;b&#39;: 1, &#39;a&#39;: 2, &#39;n&#39;: 2, &#39;e&#39;: 1}</code></pre>
+<p>La même fonction s&#39;écrit plus court avec <code>get</code>, qui renvoie 0 quand la lettre n&#39;a pas encore été vue : le <code>if</code>/<code>else</code> se réduit à <code>compteur[lettre] = compteur.get(lettre, 0) + 1</code>.</p>
+<h3 id="méthodes-à-connaître">Méthodes à connaître</h3>
+<p>Le programme exige <code>keys()</code>, <code>values()</code> et <code>items()</code> ; les autres lignes sont utiles au quotidien. Les exemples partent de <code>stock = {&quot;pommes&quot;: 12, &quot;poires&quot;: 5, &quot;kiwis&quot;: 0}</code>.</p>
+<table><thead><tr><th>Écriture</th><th>Ce qu&#39;elle donne</th><th>Exemple</th></tr></thead><tbody><tr><td><code>d.keys()</code></td><td>Les clés</td><td><code>list(stock.keys())</code> vaut <code>[&#39;pommes&#39;, &#39;poires&#39;, &#39;kiwis&#39;]</code></td></tr><tr><td><code>d.values()</code></td><td>Les valeurs</td><td><code>list(stock.values())</code> vaut <code>[12, 5, 0]</code></td></tr><tr><td><code>d.items()</code></td><td>Les paires, sous forme de tuples (clé, valeur)</td><td>Première paire : <code>(&#39;pommes&#39;, 12)</code></td></tr><tr><td><code>d.get(cle, defaut)</code></td><td>La valeur, ou <code>defaut</code> si la clé est absente</td><td><code>stock.get(&quot;figues&quot;, 0)</code> vaut <code>0</code></td></tr><tr><td><code>d.pop(cle)</code></td><td>Retire la paire et renvoie sa valeur</td><td><code>stock.pop(&quot;kiwis&quot;)</code> renvoie <code>0</code></td></tr><tr><td><code>d.update(autre)</code></td><td>Ajoute les paires de <code>autre</code>, remplace celles qui existent</td><td><code>stock.update({&quot;poires&quot;: 8})</code></td></tr><tr><td><code>sum(d.values())</code>, <code>max(d.values())</code></td><td>Somme, maximum des valeurs</td><td><code>sum(stock.values())</code> vaut <code>17</code></td></tr><tr><td><code>sorted(d)</code></td><td>La liste triée des clés</td><td><code>[&#39;kiwis&#39;, &#39;poires&#39;, &#39;pommes&#39;]</code></td></tr></tbody></table>
+<p>Un dictionnaire garde l&#39;ordre dans lequel les paires ont été ajoutées, mais il n&#39;a pas d&#39;indice : <code>stock[0]</code> cherche la clé <code>0</code> et déclenche une <code>KeyError</code>.</p>
+<h3 id="autres-façons-de-créer-un-dictionnaire">Autres façons de créer un dictionnaire</h3>
+<pre><code class="language-python">carres = {x: x ** 2 for x in range(4)}                      # {0: 0, 1: 1, 2: 4, 3: 9} : par compréhension
+d = dict([(&quot;a&quot;, 1), (&quot;b&quot;, 2)])                              # {&#39;a&#39;: 1, &#39;b&#39;: 2} : depuis une liste de tuples
+en_stock = {nom: q for nom, q in stock.items() if q &gt; 0}    # {&#39;pommes&#39;: 12, &#39;poires&#39;: 5} : filtrage</code></pre>
+<h3 id="chercher-la-clé-de-la-plus-grande-valeur">Chercher la clé de la plus grande valeur</h3>
+<p>C&#39;est l&#39;équivalent de la recherche de maximum dans une liste, et un exercice très fréquent.</p>
+<pre><code class="language-python">def cle_du_max(d):
+    &quot;&quot;&quot;Renvoie la clé associée à la plus grande valeur du dictionnaire d.&quot;&quot;&quot;
+    meilleure = None
+    for cle in d:
+        if meilleure is None or d[cle] &gt; d[meilleure]:
+            meilleure = cle
+    return meilleure
+
+cle_du_max({&quot;pommes&quot;: 12, &quot;poires&quot;: 5, &quot;kiwis&quot;: 0})    # &#39;pommes&#39;</code></pre>
+<h3 id="dictionnaires-imbriqués">Dictionnaires imbriqués</h3>
+<p>Une valeur peut être elle-même un dictionnaire : on enchaîne alors deux paires de crochets.</p>
+<pre><code class="language-python">classe = {&quot;Léa&quot;: {&quot;maths&quot;: 15, &quot;nsi&quot;: 18},
+          &quot;Tom&quot;: {&quot;maths&quot;: 9, &quot;nsi&quot;: 13}}
+classe[&quot;Léa&quot;][&quot;nsi&quot;]                 # 18
+classe[&quot;Tom&quot;][&quot;maths&quot;] = 10          # modification d&#39;une note
+
+for prenom, notes in classe.items():
+    moyenne = sum(notes.values()) / len(notes)
+    print(prenom, moyenne)           # Léa 16.5, puis Tom 11.5</code></pre>
+<h3 id="quatre-pièges">Quatre pièges</h3>
+<ul><li><p><strong>Lire une clé absente</strong> déclenche une <code>KeyError</code>. On teste d&#39;abord <code>if cle in d:</code>, ou on utilise <code>get</code>.</p></li><li><p><strong><code>in</code> ne regarde que les clés</strong> : <code>12 in stock</code> vaut <code>False</code>. Pour chercher une valeur, écrire <code>12 in stock.values()</code>.</p></li><li><p><strong><code>b = a</code> ne copie pas</strong> : comme pour les listes, les deux noms désignent le même dictionnaire. La copie s&#39;écrit <code>b = dict(a)</code>.</p></li><li><p><strong>Ajouter ou supprimer une clé pendant le parcours</strong> du dictionnaire déclenche une <code>RuntimeError</code>. Modifier une valeur existante reste permis.</p></li></ul>
+<h3 id="pourquoi-un-dictionnaire-est-rapide">Pourquoi un dictionnaire est rapide</h3>
+<p>Pour savoir si <code>x</code> est dans une liste, Python compare <code>x</code> à chaque élément, l&#39;un après l&#39;autre. Dans un dictionnaire, il calcule directement l&#39;emplacement à partir de la clé : la recherche prend à peu près le même temps pour 10 clés ou pour 1 million. C&#39;est aussi la raison pour laquelle une clé ne doit pas pouvoir changer.</p>
+<h3 id="liste-ou-dictionnaire">Liste ou dictionnaire ?</h3>
+<table><thead><tr><th></th><th>Liste</th><th>Dictionnaire</th></tr></thead><tbody><tr><td>Accès</td><td>Par indice entier : <code>t[0]</code></td><td>Par clé : <code>d[&quot;nom&quot;]</code></td></tr><tr><td>Création</td><td><code>[12, 15]</code></td><td><code>{&quot;maths&quot;: 12, &quot;nsi&quot;: 15}</code></td></tr><tr><td>Ajout</td><td><code>t.append(x)</code></td><td><code>d[cle] = valeur</code></td></tr><tr><td><code>x in ...</code> teste</td><td>Les valeurs</td><td>Les clés</td></tr><tr><td>Usage type</td><td>Une série de valeurs de même nature</td><td>Une fiche descriptive, un comptage, une correspondance</td></tr></tbody></table>
+<p>Les deux se combinent : une liste de dictionnaires représente une table de données, une ligne par dictionnaire. C&#39;est la forme utilisée dans le chapitre sur les données en tables (fichiers CSV).</p>
+<pre><code class="language-python">eleves = [{&quot;nom&quot;: &quot;Léa&quot;, &quot;note&quot;: 15}, {&quot;nom&quot;: &quot;Tom&quot;, &quot;note&quot;: 9}]
+admis = [e[&quot;nom&quot;] for e in eleves if e[&quot;note&quot;] &gt;= 10]    # [&#39;Léa&#39;]</code></pre>
+<h2 id="8-les-ensembles-sets">8. Les ensembles (sets)</h2>
+<p>Un ensemble (<code>set</code>) est une collection sans doublon et sans ordre : il sert à dédoublonner et à tester rapidement une appartenance. Il ne figure pas parmi les types construits du <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe633annexe1063268pdf-89499.pdf">programme officiel de Première</a>, qui s&#39;arrête aux p-uplets, aux tableaux et aux dictionnaires : c&#39;est un complément utile, pas un attendu.</p>
+<pre><code class="language-python">s = {3, 1, 2, 3, 1}     # les doublons disparaissent : s vaut {1, 2, 3}
+len(s)                  # 3
+2 in s                  # True
+s.add(7)                # ajout ; sans effet si 7 est déjà présent
+s.remove(7)             # retrait ; KeyError si l&#39;élément est absent
+s.discard(42)           # retrait sans erreur si l&#39;élément est absent
+vide = set()            # ensemble vide : {} crée un dictionnaire, pas un ensemble
+s[0]                    # TypeError : pas d&#39;indice, puisqu&#39;il n&#39;y a pas d&#39;ordre</code></pre>
+<p>À retenir :</p>
+<ul><li><p><strong>Pas d&#39;ordre</strong> : l&#39;ordre d&#39;affichage peut varier d&#39;une exécution à l&#39;autre. Pour obtenir une liste ordonnée, écrire <code>sorted(s)</code>.</p></li><li><p><strong>Parcours</strong> : <code>for x in s:</code> fonctionne, sans garantie sur l&#39;ordre de passage.</p></li><li><p><strong>Éléments non modifiables</strong> : nombres, chaînes, tuples. <code>{[1, 2]}</code> déclenche une <code>TypeError</code>, comme une liste utilisée en clé de dictionnaire.</p></li><li><p><strong>Accolades partagées avec le dictionnaire</strong> : <code>{1, 2}</code> est un ensemble, <code>{1: 2}</code> un dictionnaire. Ce sont les deux-points qui font la différence.</p></li></ul>
+<h3 id="opérations-entre-ensembles">Opérations entre ensembles</h3>
+<p>Ce sont celles du cours de mathématiques : union, intersection, différence.</p>
+<pre><code class="language-python">a = {1, 2, 3, 4}
+b = {3, 4, 5}
+a | b           # {1, 2, 3, 4, 5} : union, dans a OU dans b
+a &amp; b           # {3, 4} : intersection, dans a ET dans b
+a - b           # {1, 2} : différence, dans a mais pas dans b
+a ^ b           # {1, 2, 5} : dans un seul des deux
+{1, 2} &lt;= a     # True : {1, 2} est inclus dans a</code></pre>
+<h3 id="à-quoi-ça-sert">À quoi ça sert</h3>
+<pre><code class="language-python">notes = [12, 15, 12, 9, 15]
+len(set(notes))         # 3 : nombre de valeurs distinctes
+sorted(set(notes))      # [9, 12, 15] : liste triée sans doublon
+len(set(&quot;banane&quot;))      # 4 lettres différentes
+
+nsi = {&quot;Léa&quot;, &quot;Tom&quot;, &quot;Inès&quot;}
+maths = {&quot;Tom&quot;, &quot;Inès&quot;, &quot;Hugo&quot;}
+nsi &amp; maths             # {&#39;Tom&#39;, &#39;Inès&#39;} : élèves qui suivent les deux spécialités
+nsi - maths             # {&#39;Léa&#39;} : en NSI mais pas en maths
+len(nsi | maths)        # 4 élèves au total</code></pre>
+<p>Comme pour un dictionnaire, le test <code>x in s</code> est quasi instantané quelle que soit la taille, alors qu&#39;une liste doit être parcourue.</p>
+<h3 id="quel-type-construit-choisir">Quel type construit choisir ?</h3>
+<table><thead><tr><th></th><th>Liste</th><th>Tuple</th><th>Ensemble</th><th>Dictionnaire</th></tr></thead><tbody><tr><td>Écriture</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{&quot;a&quot;: 1}</code></td></tr><tr><td>Vide</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr><tr><td>Modifiable</td><td>Oui</td><td>Non</td><td>Oui</td><td>Oui</td></tr><tr><td>Accès à un élément</td><td>Par indice</td><td>Par indice</td><td>Aucun accès direct</td><td>Par clé</td></tr><tr><td>Ordre</td><td>Oui</td><td>Oui</td><td>Non</td><td>Ordre d&#39;ajout</td></tr><tr><td>Doublons</td><td>Autorisés</td><td>Autorisés</td><td>Impossibles</td><td>Clés uniques</td></tr><tr><td>Ajouter</td><td><code>t.append(x)</code></td><td>Impossible</td><td><code>s.add(x)</code></td><td><code>d[cle] = valeur</code></td></tr><tr><td>Au programme de Première</td><td>Oui</td><td>Oui</td><td>Non</td><td>Oui</td></tr><tr><td>Usage type</td><td>Série de valeurs qui évolue</td><td>Valeurs liées et figées</td><td>Valeurs distinctes, appartenance</td><td>Correspondance clé vers valeur</td></tr></tbody></table>
+<h2 id="9-algorithmes-à-savoir-écrire-et-pièges-classiques">9. Algorithmes à savoir écrire et pièges classiques</h2>
+<p>Quatre parcours de liste sont à savoir écrire sans aide : ils combinent boucle, condition et fonction, et tombent très souvent en évaluation.</p>
+<pre><code class="language-python">def somme(t):
+    total = 0
+    for x in t:
+        total += x
+    return total                # moyenne : somme(t) / len(t)
+
+def maximum(t):
+    maxi = t[0]                 # on part du premier élément, pas de 0
+    for x in t:
+        if x &gt; maxi:
+            maxi = x
+    return maxi
+
+def recherche(t, cible):
+    &quot;&quot;&quot;Renvoie l&#39;indice de la première occurrence de cible, ou -1 si absente.&quot;&quot;&quot;
+    for i in range(len(t)):
+        if t[i] == cible:
+            return i            # trouvé : on sort tout de suite
+    return -1                   # après la boucle seulement
+
+def compte(t, cible):
+    nb = 0
+    for x in t:
+        if x == cible:
+            nb += 1
+    return nb</code></pre>
+<p>Le programme d&#39;algorithmique de Première ajoute les tris par insertion et par sélection et la recherche dichotomique, construits avec ces mêmes briques.</p>
+<h3 id="lire-un-message-derreur">Lire un message d&#39;erreur</h3>
+<p>La dernière ligne du message donne le type d&#39;erreur, et la ligne indiquée au-dessus dit où chercher.</p>
+<table><thead><tr><th>Erreur</th><th>Cause habituelle</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>Deux-points oublié, parenthèse ou guillemet non fermé, <code>=</code> à la place de <code>==</code> dans un test</td></tr><tr><td><code>IndentationError</code></td><td>Bloc mal aligné, mélange d&#39;espaces et de tabulations</td></tr><tr><td><code>NameError</code></td><td>Variable jamais créée, faute de frappe dans un nom, variable locale utilisée hors de sa fonction</td></tr><tr><td><code>TypeError</code></td><td>Types incompatibles : <code>&quot;3&quot; + 4</code>, ou mauvais nombre d&#39;arguments dans un appel</td></tr><tr><td><code>ValueError</code></td><td>Conversion impossible : <code>int(&quot;abc&quot;)</code></td></tr><tr><td><code>IndexError</code></td><td>Indice hors de la liste : <code>t[len(t)]</code></td></tr><tr><td><code>KeyError</code></td><td>Clé absente du dictionnaire</td></tr><tr><td><code>ZeroDivisionError</code></td><td>Division par zéro</td></tr></tbody></table>
+<h3 id="les-erreurs-qui-ne-déclenchent-aucun-message">Les erreurs qui ne déclenchent aucun message</h3>
+<p>Le programme tourne mais donne un résultat faux : ce sont les plus longues à trouver.</p>
+<ul><li><p><strong><code>print</code> à la place de <code>return</code></strong> : la fonction affiche le bon résultat mais renvoie <code>None</code>.</p></li><li><p><strong><code>return</code> placé dans la boucle</strong> : la fonction s&#39;arrête au premier tour. Le <code>return</code> final se place au niveau du <code>for</code>, pas à l&#39;intérieur.</p></li><li><p><strong>Borne de <code>range</code></strong> : <code>range(1, 10)</code> s&#39;arrête à 9. Pour aller jusqu&#39;à 10, écrire <code>range(1, 11)</code>.</p></li><li><p><strong><code>input()</code> non converti</strong> : <code>&quot;5&quot; * 2</code> vaut <code>&quot;55&quot;</code>, pas <code>10</code>.</p></li><li><p><strong><code>/</code> à la place de <code>//</code></strong> : <code>10 / 2</code> vaut <code>5.0</code>, un flottant, inutilisable comme indice.</p></li><li><p><strong>Accumulateur initialisé dans la boucle</strong> : il repart de 0 à chaque tour.</p></li><li><p><strong><code>b = a</code> pris pour une copie de liste</strong> : les deux noms désignent la même liste.</p></li><li><p><strong><code>t.sort()</code> affecté</strong> : <code>t = t.sort()</code> remplace la liste par <code>None</code>.</p></li></ul>
+<p>Pour déboguer, on ajoute des <code>print</code> dans la boucle pour suivre les variables, ou on exécute le programme pas à pas sur <a href="https://pythontutor.com">Python Tutor</a>.</p>
+</main><a id="clubHome" href="/" aria-label="Retour au Club des curieux" style="position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));right:12px;z-index:2147483000;display:flex;align-items:center;gap:5px;padding:10px 15px 10px 12px;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92"><span style="color:#f2b100;font-size:15px">★</span>Club</a></body></html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annales du brevet de Brune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : un meuble à tiroirs d'écolière. Papier Seyès en en-tête, une couleur par matière, encre bleue. */
+:root{
+  --paper:#f3f5fb;
+  --surface:#ffffff;
+  --ink:#17224d;
+  --ink-soft:#56618c;
+  --line:#d6dcef;
+  --accent:#2b47d6;
+  --on-accent:#ffffff;
+  --margin:#e0457b;
+  --good:#17805a;
+  --good-bg:#e2f5ec;
+  --bad:#c0352b;
+  --bad-bg:#fdeae7;
+  --maths:#2b47d6;
+  --fr:#c8324f;
+  --hg:#a16400;
+  --sci:#0c7f72;
+  --rule:rgba(43,71,214,.13);
+  --rule-strong:rgba(43,71,214,.26);
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1430;--surface:#182048;--ink:#eef1ff;--ink-soft:#a9b2d8;--line:#2e3a70;
+    --accent:#93a6ff;--on-accent:#0f1430;--margin:#ff7aa5;
+    --good:#5fd6a0;--good-bg:#12382d;--bad:#ff9186;--bad-bg:#41201f;
+    --maths:#93a6ff;--fr:#ff8fa3;--hg:#f0b651;--sci:#5fd6c5;
+    --rule:rgba(147,166,255,.12);--rule-strong:rgba(147,166,255,.24);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1430;--surface:#182048;--ink:#eef1ff;--ink-soft:#a9b2d8;--line:#2e3a70;
+  --accent:#93a6ff;--on-accent:#0f1430;--margin:#ff7aa5;
+  --good:#5fd6a0;--good-bg:#12382d;--bad:#ff9186;--bad-bg:#41201f;
+  --maths:#93a6ff;--fr:#ff8fa3;--hg:#f0b651;--sci:#5fd6c5;
+  --rule:rgba(147,166,255,.12);--rule-strong:rgba(147,166,255,.24);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* En-tête : réglure Seyès */
+.top{
+  background:
+    linear-gradient(to right,transparent 43px,var(--margin) 43px,var(--margin) 44.5px,transparent 44.5px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule-strong) 31px 32px),
+    repeating-linear-gradient(to bottom,transparent 0 7px,var(--rule) 7px 8px),
+    repeating-linear-gradient(to right,transparent 0 31px,var(--rule) 31px 32px),
+    var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{padding:28px 16px 22px 60px;display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-.02em}
+.countdown{align-self:flex-start;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Onglets */
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+.tab{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 6px;font-weight:700;font-size:15px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+main{padding:20px 0 40px}
+.view{display:none;flex-direction:column;gap:16px}
+.view.on{display:flex}
+.lead{color:var(--ink-soft);max-width:60ch}
+.tally{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .3s}
+
+/* Tiroirs */
+.cabinet{display:flex;flex-direction:column;gap:10px}
+.drawer{background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--c);border-radius:12px;overflow:hidden}
+.drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px}
+.drawer>summary::-webkit-details-marker,.year>summary::-webkit-details-marker{display:none}
+.label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--paper)}
+.label b{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--c);line-height:1.15}
+.label span{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.handle{flex:none;width:44px;height:16px;border:2.5px solid var(--ink-soft);border-radius:99px;opacity:.75;transition:transform .2s}
+.drawer[open]>summary .handle{transform:translateY(5px);border-color:var(--c);opacity:1}
+.inside{border-top:1px dashed var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+.note{font-size:14px;color:var(--ink-soft)}
+.year{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.year>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
+.year>summary .yy{font-family:var(--font-display);font-size:18px}
+.year>summary .chev{margin-left:auto;width:9px;height:9px;border-right:2.5px solid var(--ink-soft);border-bottom:2.5px solid var(--ink-soft);transform:rotate(45deg);transition:transform .2s}
+.year[open]>summary .chev{transform:rotate(-135deg)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;border:1px solid var(--c);color:var(--c)}
+.rows{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.row.done{border-color:var(--good)}
+.row-head{display:flex;align-items:flex-start;gap:10px}
+.row-title{flex:1;min-width:0}
+.row-title b{display:block;font-weight:700}
+.row-title span{font-size:13px;color:var(--ink-soft)}
+.check{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-soft)}
+.check input{width:20px;height:20px;accent-color:var(--good);margin:0}
+.row.done .check{color:var(--good)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;border-radius:8px;padding:8px 12px;border:1.5px solid var(--c);color:var(--c);background:transparent;cursor:pointer}
+.btn.c{background:var(--c);color:var(--surface)}
+.btn::after{content:"↗";font-weight:400;opacity:.8}
+.hubs{display:flex;flex-direction:column;gap:4px;font-size:14px}
+
+/* QCM */
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.subj{text-align:left;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.subj b{font-family:var(--font-display);font-size:17px}
+.subj span{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.qmeta{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.qmeta .score{margin-left:auto}
+.qtext{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.25}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;cursor:pointer}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:var(--good-bg);border-color:var(--good)}
+.opt.ko{background:var(--bad-bg);border-color:var(--bad)}
+.opt.ok::after{content:" ✓";color:var(--good);font-weight:800}
+.opt.ko::after{content:" ✗";color:var(--bad);font-weight:800}
+.expl{border-left:4px solid var(--accent);padding:4px 0 4px 12px;font-size:15px}
+.expl b.v-ok{color:var(--good)} .expl b.v-ko{color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.go{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.big{font-family:var(--font-display);font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.missed{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.missed li{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.missed li b{display:block}
+
+/* Épreuves */
+.exam{display:flex;flex-direction:column;gap:8px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.ex-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ex-h b{font-family:var(--font-display);font-size:18px}
+.ex-h span{margin-left:auto;font-weight:700;font-size:14px;color:var(--c);font-variant-numeric:tabular-nums}
+.ex p{font-size:15px;color:var(--ink-soft)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 30px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+h2{font-size:22px;font-weight:800}
+footer{border-top:1px solid var(--line);padding:16px 0 32px;font-size:13px;color:var(--ink-soft)}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">Brevet 2027 · série générale</span>
+    <h1>Les annales de Brune</h1>
+    <span class="countdown" id="countdown">Première épreuve le 24 juin 2027</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Rubriques">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-annales" data-view="annales" aria-selected="true">Annales</button>
+    <button class="tab" role="tab" id="tab-qcm" data-view="qcm" aria-selected="false">QCM</button>
+    <button class="tab" role="tab" id="tab-epreuves" data-view="epreuves" aria-selected="false">Épreuves</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="view on" id="view-annales" aria-labelledby="tab-annales">
+    <p class="lead">Ouvre un tiroir, choisis une année, fais le sujet en temps limité, puis ouvre le corrigé. Coche chaque sujet terminé.</p>
+    <div class="tally"><span id="tally-text">0 sujet fait</span><div class="bar"><i id="tally-bar" style="width:0%"></i></div></div>
+    <div class="cabinet" id="cabinet"></div>
+  </section>
+
+  <section class="view" id="view-qcm" aria-labelledby="tab-qcm">
+    <div id="qcm-home" style="display:flex;flex-direction:column;gap:16px">
+      <p class="lead">Dix questions tirées au hasard, avec la correction expliquée après chaque réponse. Choisis une matière.</p>
+      <div class="subjects" id="subjects"></div>
+    </div>
+    <div id="qcm-play"></div>
+  </section>
+
+  <section class="view" id="view-epreuves" aria-labelledby="tab-epreuves">
+    <h2>Les cinq épreuves de juin 2027</h2>
+    <p class="lead">Écrits les 24, 25 et 28 juin 2027, le matin. Les sciences et les mathématiques se suivent le lundi 28 juin.</p>
+    <div class="exam">
+      <div class="ex" style="--c:var(--fr)"><div class="ex-h"><b>Français</b><span>3 h · coef. 2</span></div><p>Grammaire et compréhension d’un texte (1 h 10), dictée (20 min), puis rédaction : sujet d’imagination ou de réflexion (1 h 30).</p></div>
+      <div class="ex" style="--c:var(--maths)"><div class="ex-h"><b>Mathématiques</b><span>2 h · coef. 2</span></div><p>20 minutes d’automatismes sans calculatrice (6 points), puis des problèmes avec calculatrice (14 points).</p></div>
+      <div class="ex" style="--c:var(--hg)"><div class="ex-h"><b>Histoire-géographie et EMC</b><span>2 h · coef. 1,5 + 0,5</span></div><p>Analyse de documents, repères historiques et géographiques, développement construit. L’EMC est notée à part, à partir d’une situation pratique.</p></div>
+      <div class="ex" style="--c:var(--sci)"><div class="ex-h"><b>Sciences</b><span>1 h · coef. 2</span></div><p>Deux disciplines parmi physique-chimie, SVT et technologie. Le choix est annoncé environ deux mois avant l’examen.</p></div>
+      <div class="ex" style="--c:var(--accent)"><div class="ex-h"><b>Oral</b><span>15 min · coef. 2</span></div><p>5 minutes d’exposé et 10 minutes d’entretien sur un projet : histoire des arts, EPI ou parcours éducatif.</p></div>
+    </div>
+    <h2>Comment la note est calculée</h2>
+    <ul class="facts">
+      <li>Les épreuves finales comptent pour 60 % de la note, le contrôle continu de 3<sup>e</sup> pour 40 %.</li>
+      <li>Le brevet est obtenu à partir de 10/20.</li>
+      <li>Mentions : assez bien à 12, bien à 14, très bien à 16, félicitations du jury à 18.</li>
+      <li>Nouveauté 2027 : au moins 2 points par épreuve portent sur la maîtrise de la langue (orthographe, syntaxe, vocabulaire, organisation).</li>
+      <li>Les sujets portent sur les programmes du cycle 4 (5<sup>e</sup>, 4<sup>e</sup>, 3<sup>e</sup>), et sur le nouveau programme de 3<sup>e</sup> en EMC et en technologie.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Les boutons ouvrent les sites qui publient les annales : APMEP, L’Etudiant, académie de Besançon, Freemaths, Groupe Réussite, éduscol. Leurs corrigés sont des propositions de correction rédigées par des enseignants.</span>
+    <span>Les coches et les scores sont gardés sur cet appareil seulement.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Données : annales ---------- */
+var P="https://www.apmep.fr/IMG/pdf/";
+var LE="https://www.letudiant.fr/college/brevet/";
+var FM="https://www.freemaths.fr/sujets-dnb-college/brevet-serie-generale/";
+function ap(id,t,d,s,c){var l=[["s","Sujet",P+s]];if(c)l.push(["c","Corrigé",P+c]);return {id:id,t:t,d:d,src:"APMEP",links:l};}
+
+var ANNALES=[
+{id:"maths",name:"Mathématiques",c:"maths",note:"Les sujets 2026 ont le format actuel, avec les automatismes sans calculatrice. Les années précédentes restent très utiles pour la partie problèmes.",
+ years:[
+  {y:2026,tag:"Format actuel",items:[
+    ap("m26-metro","Métropole","30 juin 2026","DNB_generale_Sujet_2026-06-30_Metropole_FK-v2.pdf","DNB_generale_Corrige_2026-06-30_Metropole_MD-v4.pdf"),
+    ap("m26-ag","Antilles, Guyane","30 juin 2026","DNB_generale_Sujet_2026-06-30_Antilles-Guyane_DV-v2.pdf","DNB_generale_Corrige_2026-06-30_Antilles-Guyane_JG-v2.pdf"),
+    ap("m26-etr","Centres étrangers","18 juin 2026","DNB_generale_Sujet_2026-06-18_Centres-etrangers_DV-v3.pdf","DNB_generale_Corrige_2026-06-18_Centres-etrangers_HP-v3.pdf"),
+    ap("m26-asie","Asie","15 juin 2026","DNB_generale_Sujet_2026-06-15_Asie_DV-v3.pdf","DNB_gene_Corrige_2026-06-15_Asie_MD.pdf"),
+    ap("m26-an","Amérique du Nord","juin 2026","Brevet_Ameri_Nord_3_06_2026_DV.pdf","Corrige_Brevet_Ameri_Nord_3_06_2026_FH-2.pdf"),
+    ap("m26-poly","Polynésie","26 juin 2026","Brevet_Polynesie_26_juin_2026_DV-3.pdf","DNB_generale_Corrige_2026-06-26_Polynesie_FK-v2.pdf"),
+    ap("m26-sept","Métropole, session de remplacement","10 septembre 2026","DNB_generale_Sujet_2026-09-10_Metropole_FB.pdf","DNB_corrige_metropole_antilles_guyane_10-09-2026_FB.pdf")
+  ]},
+  {y:2025,items:[
+    ap("m25-metro","Métropole, Antilles-Guyane","26 juin 2025","Brevet_Me_tropole_26_06_2025_FK.pdf","Corrige_Brevet_Metropole_26_06_2025_DV.pdf"),
+    ap("m25-etr","Centres étrangers","16 juin 2025","Brevet_etranger_16_06_2025_DV.pdf","Corrige_brevet_Etranger_2025_DV.pdf"),
+    ap("m25-asie","Asie","9 juin 2025","Brevet_Asie_9_06_2025_JCS_FH2.pdf","Corrige__Brevet_Asie_9_06_2025_LGFK.pdf"),
+    ap("m25-an","Amérique du Nord","4 juin 2025","Brevet_Am_du_Nord_4_06_2025_DV_JCS_PS.pdf","Corrige_brevet_Am_du_Nord_juin_2025_DV.pdf"),
+    ap("m25-poly","Polynésie","26 juin 2025","Brevet_Polynesie_26_06_2025_DV_2.pdf","Corrige__Brevet_Polyne_sie_26_06_2025_FK.pdf"),
+    ap("m25-sept","Métropole, session de remplacement","10 septembre 2025","Brevet_Metropole_sept_2025_DV.pdf","Corrige_Brevet_Metro_sept_2025_DV.pdf")
+  ]},
+  {y:2024,items:[
+    ap("m24-metro","Métropole, Antilles-Guyane","1er juillet 2024","Brevet_Metropole_1_07_2024_DV.pdf","Corrige_brevet_Metropole_1_07_2024_DV.pdf"),
+    ap("m24-etr","Centres étrangers","10 juin 2024","Brevet_Centres_Etrangers_juin_2024_FK.pdf","Corrige__Brevet_Centres_Etrangers_juin_2024_FK.pdf"),
+    ap("m24-asie","Asie","18 juin 2024","Brevet_Asie_18_06_2024_DV.pdf","Corrige__Asie_18_06_2024_FK.pdf"),
+    ap("m24-an","Amérique du Nord","29 mai 2024","Brevet_Ameri_Nord_mai_2024_FK.pdf","Corrige_Brevet_Am_du_No_29_05_2024_DV.pdf"),
+    ap("m24-poly","Polynésie","27 juin 2024","Brevet_Polynesie_27_06_2024_DV-2.pdf","Corrige_Brevet_Polynesie_27_06_2024_DV.pdf"),
+    ap("m24-sept","Métropole, session de remplacement","19 septembre 2024","Brevet_19_09_2024_Metro_Ant__DV_3.pdf","Corrige_Brevet_19_09_2024_Metro_Ant__FH.pdf")
+  ]},
+  {y:2023,items:[
+    ap("m23-metro","Métropole, Antilles-Guyane","26 juin 2023","Brevet_Metropole_26_juin_2023_FK.pdf","Corrige_Brevevet_Metropole_26_06_2023_DV.pdf"),
+    ap("m23-etr","Centres étrangers","14 juin 2023","Brevet_Etranger_gr_I_14_juin_2023_DV.pdf","Corrige_Brevet_Etranger_14_06_2023_DV.pdf"),
+    ap("m23-asie","Asie","19 juin 2023","DNB_Asie_19_juin_2023_FH.pdf","Corrige_Asie_19_juin_2023_DV.pdf"),
+    ap("m23-an","Amérique du Nord","31 mai 2023","Brevet_Ameri_Nord_mai_2023_DV.pdf","Corrige_Amerique_Nord_Mai_2023_v3_adreluefk.pdf"),
+    ap("m23-poly","Polynésie","23 juin 2023","Brevet_Polynesie_23_06_2023_FH_2.pdf","Corrige_Brevet_Polynesie_juin_2023_DV.pdf"),
+    ap("m23-sept","Métropole, session de remplacement","18 septembre 2023","Brevet_Metropole_18_sept_2023_DV.pdf","Corrige_Brevet_Metropole_18_sept_2023_JCS.pdf")
+  ]}
+ ],
+ hubs:[["Toutes les annales de maths depuis 2018 (APMEP)","https://www.apmep.fr/Annales-du-Brevet-cycle-4"]]
+},
+{id:"fr",name:"Français",c:"fr",note:"L’épreuve se fait en trois temps. Pour la dictée, demande à quelqu’un de te lire le texte.",
+ years:[
+  {y:2026,items:[
+    {id:"f26-metro",t:"Métropole",d:"26 juin 2026",src:"Freemaths, L’Etudiant",links:[
+      ["s","Grammaire et compréhension",FM+"francais-grammaire/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-grammaire-metropole-2026-sujet.pdf"],
+      ["s","Dictée",FM+"francais-dictee/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-dictee-metropole-2026-sujet.pdf"],
+      ["s","Rédaction",FM+"francais-redaction/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-redaction-metropole-2026-sujet.pdf"],
+      ["c","Corrigé",LE+"sujets-corriges-du-brevet-de-francais-2026.html"]]}
+  ]},
+  {y:2025,items:[
+    {id:"f25-metro",t:"Métropole",d:"juin 2025",src:"L’Etudiant, Groupe Réussite",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-de-francais-2025.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-francais-2025.html"],
+      ["c","Corrigé en PDF","https://groupe-reussite.fr/ressources/wp-content/uploads/2026/06/corrige-brevet-francais-metropole-2025.pdf"]]}
+  ]},
+  {y:2024,items:[
+    {id:"f24-metro",t:"Métropole",d:"juillet 2024",src:"L’Etudiant",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-de-francais-2024.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-francais-2024.html"]]}
+  ]},
+  {y:2023,items:[
+    {id:"f23-metro",t:"Métropole",d:"juin 2023",src:"L’Etudiant",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-de-francais-2023.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-francais-2023.html"]]}
+  ]}
+ ],
+ hubs:[["Sujets des centres étrangers avec corrigés (Groupe Réussite)","https://groupe-reussite.fr/ressources/annales-brevet-francais/"],
+       ["Toutes les annales de français (digiSchool)","https://www.digischool.fr/college/annales/troisieme/francais"]]
+},
+{id:"hg",name:"Histoire-géo et EMC",c:"hg",note:"Trois exercices : documents, repères et développement construit, puis EMC.",
+ years:[
+  {y:2026,items:[
+    {id:"h26-metro",t:"Métropole",d:"29 juin 2026",src:"Freemaths, L’Etudiant",links:[
+      ["s","Sujet",FM+"histoire-geographie-emc/annees/annee-2026/metropole/sujet-et-correction/brevet-histoire-geographie-emc-metropole-2026-sujet.pdf"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-d-histoire-geographie-2026-et-enseignement-moral-et-civique-dnb.html"]]}
+  ]},
+  {y:2025,items:[
+    {id:"h25-metro",t:"Métropole",d:"juin 2025",src:"L’Etudiant",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-dhistoire-geographie-2025-et-enseignement-moral-et-civique-dnb.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-dhistoire-geographie-2025-et-enseignement-moral-et-civique-dnb.html"]]}
+  ]},
+  {y:2024,items:[
+    {id:"h24-metro",t:"Métropole",d:"juillet 2024",src:"L’Etudiant",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-dhistoire-geographie-2024-et-enseignement-moral-et-civique-dnb.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-dhistoire-geographie-2024-et-enseignement-moral-et-civique-dnb.html"]]}
+  ]},
+  {y:2023,items:[
+    {id:"h23-metro",t:"Métropole",d:"juin 2023",src:"L’Etudiant",links:[
+      ["s","Sujet",LE+"sujets-et-corriges-du-brevet-d-histoire-geographie-2023-et-enseignement-moral-et-civique-dnb.html"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-d-histoire-geographie-2023-et-enseignement-moral-et-civique-dnb.html"]]}
+  ]}
+ ],
+ hubs:[["Sujets des centres étrangers avec corrigés (Groupe Réussite)","https://groupe-reussite.fr/ressources/annales-brevet-histoire-geographie/"],
+       ["Toutes les annales d’histoire-géo (digiSchool)","https://www.digischool.fr/college/annales/troisieme/histoire-geographie-emc"]]
+},
+{id:"sci",name:"Sciences",c:"sci",note:"Deux disciplines sur trois tombent chaque année. Entraîne-toi sur les trois tant que le choix 2027 n’est pas annoncé.",
+ years:[
+  {y:2026,tag:"Physique-chimie + SVT",items:[
+    {id:"s26-metro",t:"Métropole",d:"29 juin 2026",src:"Académie de Besançon, L’Etudiant",links:[
+      ["s","Sujet","https://svt.ac-besancon.fr/wp-content/uploads/sites/104/2026/06/26GENSCMEAG1_v1.pdf"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-sciences-2026-dnb-physique-chimie-et-svt.html"]]}
+  ]},
+  {y:2025,items:[
+    {id:"s25-metro",t:"Métropole",d:"juin 2025",src:"Académie de Besançon, L’Etudiant",links:[
+      ["s","Sujet","https://svt.ac-besancon.fr/wp-content/uploads/sites/104/2025/08/25GENSCMEAG1_1_1_.pdf"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-sciences-2025-dnb.html"]]}
+  ]},
+  {y:2024,tag:"Physique-chimie + technologie",items:[
+    {id:"s24-metro",t:"Métropole",d:"juillet 2024",src:"Académie de Besançon, L’Etudiant",links:[
+      ["s","Sujet","https://svt.ac-besancon.fr/wp-content/uploads/sites/104/2024/07/24GENSCMEAG1.pdf"],
+      ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-sciences-2024-dnb.html"]]}
+  ]}
+ ],
+ hubs:[["Banque de 62 sujets de sciences, 2017 à 2026 (académie de Besançon)","https://svt.ac-besancon.fr/sujets-dnb/"]]
+}
+];
+var OFFICIAL=["Annales officielles depuis 2018 (éduscol)","https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales"];
+
+/* ---------- Données : QCM ---------- */
+var Q={
+maths:{name:"Mathématiques",c:"maths",q:[
+{q:"Développe (x + 3)(x − 2).",o:["x² + x − 6","x² − x − 6","x² + 5x − 6","x² + x + 6"],e:"x×x + x×(−2) + 3×x + 3×(−2) = x² − 2x + 3x − 6 = x² + x − 6."},
+{q:"Factorise x² − 9.",o:["(x − 3)(x + 3)","(x − 3)²","(x − 9)(x + 1)","x(x − 9)"],e:"Identité remarquable a² − b² = (a − b)(a + b), avec a = x et b = 3."},
+{q:"Un triangle rectangle a des côtés de l’angle droit de 3 cm et 4 cm. Combien mesure l’hypoténuse ?",o:["5 cm","7 cm","12 cm","25 cm"],e:"Théorème de Pythagore : 3² + 4² = 9 + 16 = 25, et √25 = 5."},
+{q:"Résous l’équation 3x − 5 = 10.",o:["x = 5","x = 3","x = 15","x = 5/3"],e:"3x = 10 + 5 = 15, donc x = 15 ÷ 3 = 5."},
+{q:"On lance un dé équilibré à 6 faces. Quelle est la probabilité d’obtenir un nombre pair ?",o:["1/2","1/3","1/6","2/3"],e:"Trois issues favorables (2, 4, 6) sur six issues possibles : 3/6 = 1/2."},
+{q:"Quelle expression est celle d’une fonction linéaire ?",o:["f(x) = 4x","f(x) = 4x + 1","f(x) = x²","f(x) = 4"],e:"Une fonction linéaire s’écrit f(x) = ax. Avec un terme ajouté (ax + b), elle est affine."},
+{q:"Augmenter un prix de 20 %, c’est le multiplier par :",o:["1,2","0,2","20","1,02"],e:"100 % + 20 % = 120 % = 1,2."},
+{q:"Diminuer un prix de 25 %, c’est le multiplier par :",o:["0,75","0,25","1,25","0,025"],e:"100 % − 25 % = 75 % = 0,75."},
+{q:"Dans un triangle rectangle, le cosinus d’un angle aigu est égal à :",o:["côté adjacent ÷ hypoténuse","côté opposé ÷ hypoténuse","côté opposé ÷ côté adjacent","hypoténuse ÷ côté adjacent"],e:"CAH : Cosinus = Adjacent ÷ Hypoténuse. Le sinus est opposé ÷ hypoténuse, la tangente opposé ÷ adjacent."},
+{q:"Quelle est la décomposition en facteurs premiers de 60 ?",o:["2² × 3 × 5","2 × 3 × 10","4 × 15","2 × 5 × 6"],e:"60 = 2 × 30 = 2 × 2 × 15 = 2² × 3 × 5. Les nombres 10, 4, 15 et 6 ne sont pas premiers."},
+{q:"Quel est le volume d’un cylindre de rayon r et de hauteur h ?",o:["π × r² × h","2 × π × r × h","π × r × h²","(4/3) × π × r³"],e:"Volume = aire de la base × hauteur = π r² × h. La formule (4/3) π r³ est celle de la boule."},
+{q:"Quelle est la médiane de la série 3 ; 5 ; 7 ; 10 ; 12 ?",o:["7","7,4","5","10"],e:"La série rangée compte 5 valeurs : la médiane est la 3ᵉ, soit 7. La moyenne, elle, vaut 7,4."},
+{q:"Que vaut 10⁻³ ?",o:["0,001","−1000","0,003","−30"],e:"10⁻³ = 1 ÷ 10³ = 1 ÷ 1000 = 0,001."},
+{q:"Quelle est l’image de 2 par la fonction f(x) = 3x − 1 ?",o:["5","7","1","6"],e:"f(2) = 3 × 2 − 1 = 5."},
+{q:"Quel est l’antécédent de 7 par la fonction f(x) = 2x + 1 ?",o:["3","15","4","8"],e:"On résout 2x + 1 = 7 : 2x = 6, donc x = 3."},
+{q:"Quelle est l’écriture scientifique de 45 000 ?",o:["4,5 × 10⁴","45 × 10³","0,45 × 10⁵","4,5 × 10³"],e:"L’écriture scientifique a un seul chiffre non nul avant la virgule : 4,5 × 10⁴."},
+{q:"On agrandit une figure avec un rapport 3. Son aire est multipliée par :",o:["9","3","6","27"],e:"Les longueurs sont multipliées par k, les aires par k², les volumes par k³. Ici 3² = 9."},
+{q:"Calcule 2/3 + 1/6.",o:["5/6","3/9","1/2","3/6"],e:"On met au même dénominateur : 2/3 = 4/6, puis 4/6 + 1/6 = 5/6."},
+{q:"Une voiture parcourt 150 km en 2 h. Quelle est sa vitesse moyenne ?",o:["75 km/h","300 km/h","152 km/h","50 km/h"],e:"v = d ÷ t = 150 ÷ 2 = 75 km/h."},
+{q:"Quelles sont les solutions de (x − 2)(x + 5) = 0 ?",o:["2 et −5","−2 et 5","2 et 5","−10"],e:"Un produit est nul si l’un des facteurs est nul : x − 2 = 0 ou x + 5 = 0."},
+{q:"Dans Scratch, « répéter 4 fois : avancer de 50, tourner de 90° » trace :",o:["un carré","un triangle","un cercle","un rectangle non carré"],e:"Quatre côtés de même longueur et quatre angles droits : c’est un carré."},
+{q:"Lequel de ces nombres est premier ?",o:["59","51","57","63"],e:"51 = 3 × 17, 57 = 3 × 19, 63 = 7 × 9. Seul 59 n’a que deux diviseurs : 1 et lui-même."},
+{q:"Quelle est la moyenne des notes 8 ; 12 ; 13 ; 15 ?",o:["12","12,5","13","11"],e:"(8 + 12 + 13 + 15) ÷ 4 = 48 ÷ 4 = 12."},
+{q:"Que vaut (−3)² ?",o:["9","−9","−6","6"],e:"(−3) × (−3) = 9. Attention : −3² sans parenthèses vaut −9."},
+{q:"Le théorème de Thalès s’utilise quand on a :",o:["deux droites parallèles coupées par deux sécantes","un triangle rectangle","un cercle et son diamètre","deux angles égaux"],e:"Thalès relie les longueurs dans une configuration avec des droites parallèles. Pour le triangle rectangle, c’est Pythagore ou la trigonométrie."},
+{q:"Combien de litres contient 1 m³ ?",o:["1000 L","100 L","10 L","1 L"],e:"1 m³ = 1000 dm³ et 1 dm³ = 1 L."}
+]},
+fr:{name:"Français",c:"fr",q:[
+{q:"Quelle phrase est correctement orthographiée ?",o:["Les fleurs que j’ai cueillies sentent bon.","Les fleurs que j’ai cueilli sentent bon.","Les fleurs que j’ai cueillis sentent bon.","Les fleurs que j’ai cueillie sentent bon."],e:"Avec l’auxiliaire avoir, le participe passé s’accorde avec le COD placé avant le verbe : « que », mis pour « les fleurs », féminin pluriel."},
+{q:"« Cet homme est un lion. » Quelle est la figure de style ?",o:["une métaphore","une comparaison","une hyperbole","une antithèse"],e:"La métaphore rapproche deux éléments sans outil de comparaison."},
+{q:"« Il est fort comme un lion. » Quelle est la figure de style ?",o:["une comparaison","une métaphore","une personnification","une litote"],e:"L’outil « comme » relie le comparé (il) et le comparant (un lion)."},
+{q:"« Nous finîmes notre travail. » À quel temps est le verbe ?",o:["passé simple","imparfait","présent","passé composé"],e:"La terminaison -îmes avec l’accent circonflexe est celle du passé simple à la 1ʳᵉ personne du pluriel."},
+{q:"Quelle est la classe grammaticale du mot « rapidement » ?",o:["adverbe","adjectif","nom","préposition"],e:"Un adverbe est invariable et modifie le sens d’un verbe, d’un adjectif ou d’un autre adverbe. Beaucoup se terminent en -ment."},
+{q:"« Léa mange une pomme. » Quelle est la fonction de « une pomme » ?",o:["COD","sujet","attribut du sujet","complément circonstanciel"],e:"Léa mange quoi ? Une pomme. Le complément se construit sans préposition : c’est un COD."},
+{q:"« Le livre que tu lis est passionnant. » Le groupe « que tu lis » est :",o:["une proposition subordonnée relative","une proposition subordonnée conjonctive","une proposition indépendante","un groupe nominal"],e:"Elle est introduite par le pronom relatif « que » et complète le nom « livre », son antécédent."},
+{q:"Dans un récit au passé, l’imparfait sert surtout à :",o:["décrire et poser le décor","raconter les actions principales","exprimer un ordre","annoncer le futur"],e:"L’imparfait est le temps de la description, de l’habitude et de l’arrière-plan. Le passé simple porte les actions de premier plan."},
+{q:"Quelle forme est le conditionnel présent ?",o:["je pourrais","je pourrai","je pouvais","je pus"],e:"Conditionnel : radical du futur et terminaisons de l’imparfait (-ais). « Je pourrai » est un futur."},
+{q:"« Va, je ne te hais point. » (Corneille) Quelle est la figure de style ?",o:["une litote","une hyperbole","une métaphore","une anaphore"],e:"La litote dit moins pour faire comprendre plus : Chimène laisse entendre qu’elle aime Rodrigue."},
+{q:"Quand le narrateur connaît tout des personnages, le point de vue est :",o:["omniscient","interne","externe","subjectif"],e:"Omniscient : le narrateur sait tout, pensées et passé compris. Interne : on voit par les yeux d’un personnage. Externe : on ne voit que l’extérieur."},
+{q:"Un texte qui cherche à émouvoir et à inspirer la pitié relève du registre :",o:["pathétique","comique","épique","satirique"],e:"Le registre pathétique fait naître la compassion du lecteur devant la souffrance."},
+{q:"Complète : « Il faut que tu … demain. »",o:["viennes","viens","viendras","venais"],e:"Après « il faut que », on emploie le subjonctif présent : que tu viennes."},
+{q:"« Je meurs de faim ! » Quelle est la figure de style ?",o:["une hyperbole","une litote","un euphémisme","une comparaison"],e:"L’hyperbole exagère pour frapper l’esprit."},
+{q:"Mets à la voix passive : « Le chat mange la souris. »",o:["La souris est mangée par le chat.","La souris a mangé le chat.","Le chat a été mangé par la souris.","La souris mangeait le chat."],e:"Le COD devient sujet, le verbe se construit avec « être » au même temps, et le sujet devient complément d’agent."},
+{q:"Complète : « … une belle journée, et elle … bien amusée. »",o:["C’est / s’est","S’est / c’est","Ces / s’est","C’est / ces"],e:"« C’est » peut se remplacer par « cela est ». « S’est » appartient à un verbe pronominal : elle s’est amusée."},
+{q:"Dans une autobiographie :",o:["l’auteur, le narrateur et le personnage principal sont la même personne","le narrateur est toujours inventé","l’auteur raconte la vie d’une autre personne","le récit est toujours à la 3ᵉ personne"],e:"L’auteur raconte sa propre vie, le plus souvent à la 1ʳᵉ personne. Raconter la vie d’un autre, c’est une biographie."},
+{q:"Quel connecteur exprime l’opposition ?",o:["cependant","donc","car","ensuite"],e:"« Cependant » oppose. « Donc » exprime la conséquence, « car » la cause, « ensuite » le temps."},
+{q:"Dans le mot « illisible », l’élément « il- » est :",o:["un préfixe","un suffixe","le radical","une terminaison"],e:"Le préfixe se place avant le radical. Ici il- (variante de in-) donne le sens contraire ; -ible est le suffixe."},
+{q:"« Le vent hurlait dans la nuit. » Quelle est la figure de style ?",o:["une personnification","une comparaison","une antithèse","une énumération"],e:"Le vent reçoit un comportement humain : hurler."},
+{q:"« Si j’avais le temps, je … ce roman. » Quelle forme convient ?",o:["lirais","lirai","lisais","lis"],e:"Si + imparfait dans la subordonnée, conditionnel présent dans la principale."},
+{q:"Quelle phrase contient un attribut du sujet ?",o:["Ce film semble long.","Elle regarde un film.","Il parle à son frère.","Nous partons demain."],e:"« Long » qualifie le sujet par l’intermédiaire du verbe d’état « sembler »."},
+{q:"Dans un sujet de réflexion, un argument doit être accompagné :",o:["d’un exemple précis","d’une rime","d’un dialogue","d’une description du décor"],e:"Chaque paragraphe développe une idée, l’explique et l’illustre par un exemple tiré de tes lectures, de films ou de l’actualité."},
+{q:"Quelle phrase est au discours indirect ?",o:["Il a dit qu’il viendrait.","Il a dit : « Je viendrai. »","« Je viendrai », a-t-il dit.","Viendra-t-il ?"],e:"Au discours indirect, les paroles sont intégrées dans une subordonnée, sans guillemets, et les temps et pronoms changent."}
+]},
+hist:{name:"Histoire",c:"hg",q:[
+{q:"Quelles sont les dates de la Première Guerre mondiale ?",o:["1914-1918","1939-1945","1870-1871","1916-1919"],e:"La guerre commence à l’été 1914 et s’achève par l’armistice du 11 novembre 1918."},
+{q:"En quelle année a lieu la bataille de Verdun ?",o:["1916","1914","1918","1940"],e:"Verdun, de février à décembre 1916, est le symbole de la guerre des tranchées et de la violence de masse."},
+{q:"Quel génocide est commis en 1915 dans l’Empire ottoman ?",o:["le génocide des Arméniens","le génocide des Tutsi","le génocide des Juifs","le génocide des Tsiganes"],e:"En 1915, les Arméniens de l’Empire ottoman sont déportés et massacrés. Le génocide des Juifs et des Tsiganes a lieu pendant la Seconde Guerre mondiale."},
+{q:"En quelle année ont lieu les révolutions russes ?",o:["1917","1905","1924","1933"],e:"En 1917, le tsar est renversé en février, puis les bolcheviks de Lénine prennent le pouvoir en octobre."},
+{q:"Quand Hitler arrive-t-il au pouvoir en Allemagne ?",o:["1933","1923","1936","1939"],e:"Hitler est nommé chancelier en janvier 1933 et installe en quelques mois une dictature totalitaire."},
+{q:"Quelle réforme date du Front populaire, en 1936 ?",o:["les congés payés","le droit de vote des femmes","la Sécurité sociale","l’école gratuite et obligatoire"],e:"Le gouvernement de Léon Blum accorde deux semaines de congés payés et la semaine de 40 heures."},
+{q:"Quelles sont les dates de la Seconde Guerre mondiale ?",o:["1939-1945","1914-1918","1940-1944","1936-1945"],e:"Elle commence avec l’invasion de la Pologne en septembre 1939 et se termine en 1945."},
+{q:"Que se passe-t-il le 18 juin 1940 ?",o:["le général de Gaulle appelle à poursuivre le combat depuis Londres","l’armistice est signé avec l’Allemagne","les Alliés débarquent en Normandie","Paris est libérée"],e:"L’appel du 18 juin, lancé à la radio de Londres, est l’acte fondateur de la France libre et de la Résistance."},
+{q:"Qui dirige le régime de Vichy de 1940 à 1944 ?",o:["le maréchal Pétain","le général de Gaulle","Léon Blum","Jean Moulin"],e:"Pétain obtient les pleins pouvoirs en juillet 1940 et engage la France dans la collaboration avec l’Allemagne nazie."},
+{q:"Quand a lieu le débarquement en Normandie ?",o:["6 juin 1944","8 mai 1945","18 juin 1940","11 novembre 1918"],e:"Le 6 juin 1944, le « jour J », les Alliés débarquent sur les plages normandes."},
+{q:"Que marque le 8 mai 1945 ?",o:["la capitulation de l’Allemagne nazie","le bombardement d’Hiroshima","la libération de Paris","la création de l’ONU"],e:"Le 8 mai 1945 met fin à la guerre en Europe. La guerre s’achève en Asie en septembre, après Hiroshima et Nagasaki en août."},
+{q:"En quelle année les Françaises obtiennent-elles le droit de vote ?",o:["1944","1936","1958","1918"],e:"L’ordonnance du 21 avril 1944 donne le droit de vote aux femmes. Elles votent pour la première fois en 1945."},
+{q:"Quelle institution est créée en France en 1945 ?",o:["la Sécurité sociale","la Ve République","l’Union européenne","le SMIC"],e:"La Sécurité sociale, prévue par le programme du Conseil national de la Résistance, protège contre la maladie, la vieillesse et les accidents du travail."},
+{q:"La guerre froide oppose principalement :",o:["les États-Unis et l’URSS","la France et l’Allemagne","les États-Unis et la Chine","l’URSS et le Japon"],e:"De 1947 à 1991, deux blocs s’affrontent sans guerre directe : l’Ouest derrière les États-Unis, l’Est derrière l’URSS."},
+{q:"En quelle année le mur de Berlin tombe-t-il ?",o:["1989","1961","1991","1975"],e:"Construit en 1961, le mur tombe le 9 novembre 1989. L’URSS disparaît deux ans plus tard, en 1991."},
+{q:"Quel traité crée la Communauté économique européenne (CEE) en 1957 ?",o:["le traité de Rome","le traité de Maastricht","le traité de Versailles","le traité de Lisbonne"],e:"Six pays signent le traité de Rome en 1957. Le traité de Maastricht, en 1992, crée l’Union européenne."},
+{q:"En quelle année la Ve République est-elle fondée ?",o:["1958","1946","1962","1969"],e:"Le général de Gaulle revient au pouvoir en 1958 et fait adopter une nouvelle Constitution par référendum."},
+{q:"En quelle année l’Algérie devient-elle indépendante ?",o:["1962","1954","1958","1945"],e:"La guerre d’Algérie commence en 1954 et se termine en 1962 avec les accords d’Évian."},
+{q:"Quelle loi, portée par Simone Veil, est adoptée en 1975 ?",o:["la légalisation de l’IVG","l’abolition de la peine de mort","le droit de vote à 18 ans","la parité en politique"],e:"La loi Veil autorise l’interruption volontaire de grossesse. Le droit de vote à 18 ans date de 1974, l’abolition de la peine de mort de 1981."},
+{q:"Qui est élu président de la République en 1981 ?",o:["François Mitterrand","Valéry Giscard d’Estaing","Jacques Chirac","Georges Pompidou"],e:"C’est la première alternance de la Ve République : la gauche arrive au pouvoir."}
+]},
+geo:{name:"Géographie",c:"hg",q:[
+{q:"Qu’appelle-t-on la périurbanisation ?",o:["l’extension de la ville sur les campagnes qui l’entourent","le départ des habitants vers l’étranger","la rénovation des centres-villes","la construction de tours dans les banlieues"],e:"Des habitants s’installent dans des communes rurales proches de la ville et vont y travailler chaque jour."},
+{q:"Une aire urbaine regroupe :",o:["une ville-centre, ses banlieues et sa couronne périurbaine","seulement le centre historique","une région entière","toutes les villes d’un département"],e:"C’est l’ensemble des communes dont une grande partie des habitants travaille dans le pôle urbain."},
+{q:"Comment appelle-t-on les déplacements quotidiens entre le domicile et le travail ?",o:["les mobilités pendulaires","les migrations saisonnières","l’exode rural","le tourisme d’affaires"],e:"Comme un pendule, on fait l’aller le matin et le retour le soir."},
+{q:"Lequel de ces territoires n’est pas un département et région d’outre-mer (DROM) ?",o:["la Nouvelle-Calédonie","la Guadeloupe","La Réunion","Mayotte"],e:"Les cinq DROM sont la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte. La Nouvelle-Calédonie a un statut particulier."},
+{q:"Sur quel continent se trouve la Guyane ?",o:["l’Amérique du Sud","l’Afrique","l’Océanie","l’Amérique du Nord"],e:"La Guyane a une frontière avec le Brésil et le Suriname. On y trouve le centre spatial de Kourou."},
+{q:"Combien d’États sont membres de l’Union européenne ?",o:["27","28","19","12"],e:"L’UE compte 27 membres depuis le départ du Royaume-Uni en 2020."},
+{q:"Dans quelle ville française siège le Parlement européen ?",o:["Strasbourg","Paris","Lyon","Lille"],e:"Le Parlement européen siège à Strasbourg. La Commission européenne est à Bruxelles."},
+{q:"Que signifie le sigle ZEE ?",o:["zone économique exclusive","zone d’échanges européens","zone d’emploi étendue","zone écologique d’État"],e:"Un État exploite seul les ressources de la mer jusqu’à 200 milles marins de ses côtes. Grâce à ses outre-mer, la France a la 2ᵉ ZEE du monde."},
+{q:"Combien de régions compte la France métropolitaine, Corse comprise ?",o:["13","22","18","5"],e:"Depuis 2016, il y a 13 régions en métropole et 5 outre-mer, soit 18 au total."},
+{q:"Que permet l’espace Schengen ?",o:["circuler sans contrôle aux frontières entre les pays membres","payer partout en euros","voter dans tous les pays d’Europe","étudier gratuitement à l’étranger"],e:"L’espace Schengen garantit la libre circulation des personnes. L’euro, lui, concerne la zone euro."},
+{q:"Qu’est-ce qu’un espace de faible densité ?",o:["un espace peu peuplé, souvent rural ou montagnard","un espace sans aucune activité","un quartier d’affaires","une zone industrielle"],e:"On y compte en général moins de 30 habitants par km². Ces espaces ont des activités : agriculture, tourisme, parfois industrie."},
+{q:"L’aménagement du territoire a pour but principal de :",o:["réduire les inégalités entre les territoires","agrandir Paris","supprimer les campagnes","fermer les frontières"],e:"L’État, l’Union européenne et les collectivités financent des transports, des équipements et des services pour rééquilibrer les territoires."},
+{q:"Qu’est-ce qu’un technopôle ?",o:["un espace qui réunit recherche, universités et entreprises innovantes","un grand port de commerce","une usine automobile","un centre commercial"],e:"Exemples : Sophia Antipolis près de Nice, ou Paris-Saclay."},
+{q:"Combien d’habitants compte la France environ ?",o:["68 millions","48 millions","88 millions","108 millions"],e:"La France compte un peu plus de 68 millions d’habitants, outre-mer compris."},
+{q:"La métropolisation, c’est :",o:["la concentration des habitants, des emplois et des pouvoirs dans les grandes villes","le départ des habitants vers les campagnes","la création de nouvelles régions","la construction d’autoroutes"],e:"Les métropoles attirent les sièges d’entreprises, les universités et les emplois qualifiés. Paris domine largement en France."},
+{q:"En quelle année les pièces et billets en euros entrent-ils en circulation ?",o:["2002","1992","1957","2010"],e:"L’euro remplace le franc dans les porte-monnaie le 1ᵉʳ janvier 2002."}
+]},
+emc:{name:"EMC",c:"hg",q:[
+{q:"Quelle est la devise de la République française ?",o:["Liberté, Égalité, Fraternité","Liberté, Justice, Solidarité","Travail, Famille, Patrie","Unité, Égalité, Laïcité"],e:"Elle figure dans la Constitution. « Travail, Famille, Patrie » était la devise du régime de Vichy."},
+{q:"En quelle année est votée la loi de séparation des Églises et de l’État ?",o:["1905","1789","1882","1958"],e:"La loi de 1905 fonde la laïcité : l’État ne reconnaît et ne finance aucun culte."},
+{q:"Que garantit la laïcité ?",o:["la liberté de croire ou de ne pas croire, et la neutralité de l’État","l’interdiction de toutes les religions","une religion officielle","l’obligation de pratiquer une religion"],e:"Chacun est libre de ses convictions, et l’État traite toutes les religions de la même façon."},
+{q:"Pour combien de temps le président de la République est-il élu ?",o:["5 ans","7 ans","4 ans","6 ans"],e:"C’est le quinquennat. Le président est élu au suffrage universel direct."},
+{q:"Qui vote les lois en France ?",o:["le Parlement","le président de la République","le Conseil constitutionnel","les maires"],e:"Le Parlement réunit l’Assemblée nationale et le Sénat : c’est le pouvoir législatif."},
+{q:"Qui nomme le Premier ministre ?",o:["le président de la République","l’Assemblée nationale","le Sénat","les électeurs"],e:"Le président nomme le Premier ministre, qui dirige le gouvernement."},
+{q:"De quelle année date la Déclaration des droits de l’homme et du citoyen ?",o:["1789","1848","1948","1958"],e:"Elle est adoptée le 26 août 1789. La Déclaration universelle des droits de l’homme, votée à l’ONU, date de 1948."},
+{q:"À quel âge peut-on voter en France ?",o:["18 ans","16 ans","21 ans","17 ans"],e:"Il faut être majeur, de nationalité française et inscrit sur les listes électorales."},
+{q:"Quels sont les trois pouvoirs séparés dans une démocratie ?",o:["exécutif, législatif, judiciaire","politique, religieux, militaire","national, régional, local","présidentiel, ministériel, municipal"],e:"Le législatif fait les lois, l’exécutif les applique, le judiciaire juge. Leur séparation évite les abus."},
+{q:"À quel âge un jeune Français doit-il se faire recenser ?",o:["16 ans","18 ans","14 ans","20 ans"],e:"Le recensement à 16 ans, en mairie ou en ligne, précède la Journée défense et citoyenneté (JDC)."},
+{q:"Pour combien de temps les conseillers municipaux sont-ils élus ?",o:["6 ans","5 ans","4 ans","7 ans"],e:"Les élections municipales ont lieu tous les 6 ans. Le conseil municipal élit ensuite le maire."},
+{q:"En quelle année la peine de mort est-elle abolie en France ?",o:["1981","1945","1968","2000"],e:"La loi est défendue par Robert Badinter, ministre de la Justice, en 1981."},
+{q:"Quel texte fixe l’organisation de la Ve République ?",o:["la Constitution de 1958","le Code civil","la Déclaration de 1789","le traité de Rome"],e:"La Constitution définit les institutions et les droits fondamentaux. Le Conseil constitutionnel veille à son respect."},
+{q:"Depuis quand le suffrage universel masculin existe-t-il en France ?",o:["1848","1789","1944","1905"],e:"En 1848, tous les hommes majeurs obtiennent le droit de vote. Les femmes l’obtiennent en 1944."}
+]},
+pc:{name:"Physique-chimie",c:"sci",q:[
+{q:"Quelle est la formule chimique de l’eau ?",o:["H₂O","CO₂","O₂","H₂O₂"],e:"Une molécule d’eau contient deux atomes d’hydrogène et un atome d’oxygène."},
+{q:"Un atome est électriquement neutre parce qu’il contient :",o:["autant de protons que d’électrons","autant de protons que de neutrons","seulement des neutrons","plus d’électrons que de protons"],e:"Les protons portent une charge positive, les électrons une charge négative : elles se compensent."},
+{q:"Quelle relation traduit la loi d’Ohm ?",o:["U = R × I","P = U × I","E = P × t","U = R ÷ I"],e:"La tension U (en volts) aux bornes d’une résistance est égale à R (en ohms) multipliée par l’intensité I (en ampères)."},
+{q:"Quelle est l’unité du poids ?",o:["le newton","le kilogramme","le joule","le watt"],e:"Le poids est une force, en newtons : P = m × g. Le kilogramme est l’unité de la masse."},
+{q:"Quelle formule donne l’énergie cinétique ?",o:["Ec = ½ × m × v²","Ec = m × g × h","Ec = m × v","Ec = P × t"],e:"Avec m en kilogrammes et v en mètres par seconde. Si la vitesse double, l’énergie cinétique est multipliée par 4."},
+{q:"Une solution dont le pH vaut 3 est :",o:["acide","basique","neutre","pure"],e:"pH inférieur à 7 : acide. pH égal à 7 : neutre. pH supérieur à 7 : basique."},
+{q:"Qu’est-ce qu’un ion ?",o:["un atome ou groupe d’atomes qui a gagné ou perdu des électrons","un atome sans noyau","une molécule d’eau","un proton isolé"],e:"S’il perd des électrons, il devient un ion positif ; s’il en gagne, un ion négatif."},
+{q:"Lors d’une transformation chimique, la masse totale :",o:["se conserve","augmente toujours","diminue toujours","devient nulle"],e:"Les atomes se réarrangent mais aucun n’apparaît ni ne disparaît."},
+{q:"Quel gaz produit la combustion complète du carbone ?",o:["le dioxyde de carbone","le dioxygène","le dihydrogène","le diazote"],e:"C + O₂ → CO₂. Le dioxygène est consommé, il ne se forme pas."},
+{q:"Quelle est la vitesse de la lumière dans le vide ?",o:["environ 300 000 km/s","environ 340 m/s","environ 300 000 km/h","environ 3 000 km/s"],e:"La valeur 340 m/s est la vitesse du son dans l’air."},
+{q:"Quelle relation donne la puissance électrique ?",o:["P = U × I","P = U ÷ I","P = R × I","P = E × t"],e:"La puissance s’exprime en watts. L’énergie consommée vaut ensuite E = P × t."},
+{q:"Quelle formule donne la masse volumique ?",o:["ρ = m ÷ V","ρ = m × V","ρ = V ÷ m","ρ = m × g"],e:"Par exemple, l’eau a une masse volumique de 1 kg par litre."},
+{q:"Quel test met en évidence les ions chlorure ?",o:["le nitrate d’argent, qui donne un précipité blanc","la soude, qui donne un précipité bleu","l’eau de chaux, qui se trouble","une allumette enflammée"],e:"Le précipité blanc noircit à la lumière. L’eau de chaux sert à détecter le dioxyde de carbone."},
+{q:"Quel est le gaz le plus abondant dans l’air ?",o:["le diazote","le dioxygène","le dioxyde de carbone","l’argon"],e:"L’air contient environ 78 % de diazote et 21 % de dioxygène."},
+{q:"Sur la Lune, comparée à la Terre, la masse d’un objet :",o:["reste la même, mais son poids diminue","diminue, mais son poids reste le même","et son poids diminuent","et son poids restent les mêmes"],e:"La masse ne dépend pas du lieu. Le poids dépend de la pesanteur, environ six fois plus faible sur la Lune."},
+{q:"Quelle conversion d’énergie réalise une pile ?",o:["chimique vers électrique","électrique vers chimique","lumineuse vers électrique","mécanique vers électrique"],e:"Une pile transforme de l’énergie chimique en énergie électrique. Un alternateur convertit de l’énergie mécanique."}
+]},
+svt:{name:"SVT",c:"sci",q:[
+{q:"Quelle molécule porte l’information génétique ?",o:["l’ADN","l’hémoglobine","le glucose","l’insuline"],e:"L’ADN constitue les chromosomes, situés dans le noyau des cellules."},
+{q:"Combien de chromosomes contient une cellule humaine, hors cellules reproductrices ?",o:["46","23","48","92"],e:"46 chromosomes, soit 23 paires. Les gamètes n’en contiennent que 23."},
+{q:"Comment appelle-t-on les différentes versions d’un même gène ?",o:["les allèles","les chromosomes","les gamètes","les caractères"],e:"Exemple : le gène du groupe sanguin existe en trois allèles, A, B et O."},
+{q:"Quelle division produit deux cellules identiques à la cellule de départ ?",o:["la mitose","la méiose","la fécondation","la digestion"],e:"La mitose conserve les 46 chromosomes. La méiose produit les gamètes à 23 chromosomes."},
+{q:"Que rétablit la fécondation ?",o:["le nombre de 46 chromosomes","le nombre de 23 chromosomes","le nombre de 92 chromosomes","aucun chromosome"],e:"Un spermatozoïde (23) et un ovule (23) forment une cellule-œuf à 46 chromosomes."},
+{q:"Quels sont les chromosomes sexuels d’un homme ?",o:["XY","XX","YY","X seul"],e:"Une femme possède deux chromosomes X, un homme un X et un Y."},
+{q:"Quelles cellules produisent les anticorps ?",o:["les lymphocytes B","les globules rouges","les phagocytes","les neurones"],e:"Les lymphocytes B fabriquent des anticorps spécifiques d’un antigène. Les lymphocytes T détruisent les cellules infectées."},
+{q:"Sur quoi repose la vaccination ?",o:["la mémoire immunitaire","la destruction directe des microbes par le vaccin","l’action d’un antibiotique","la fièvre"],e:"Le vaccin prépare l’organisme : des cellules mémoire permettent une réponse plus rapide lors d’un vrai contact avec le microbe."},
+{q:"Contre quels micro-organismes les antibiotiques agissent-ils ?",o:["les bactéries","les virus","les bactéries et les virus","aucun"],e:"Les antibiotiques sont inefficaces contre les virus, comme ceux de la grippe ou du rhume."},
+{q:"Quelle est l’origine d’un séisme ?",o:["une rupture brutale de roches en profondeur","une marée très forte","un changement de température","la rotation de la Terre"],e:"Les contraintes s’accumulent à la limite des plaques, puis les roches cèdent le long d’une faille, à partir du foyer."},
+{q:"Quel gaz émis par les activités humaines renforce le plus l’effet de serre ?",o:["le dioxyde de carbone","le dioxygène","le diazote","l’ozone"],e:"La combustion du pétrole, du gaz et du charbon libère du CO₂, qui réchauffe le climat."},
+{q:"Qui a proposé la théorie de la sélection naturelle ?",o:["Charles Darwin","Louis Pasteur","Gregor Mendel","Marie Curie"],e:"Les individus les mieux adaptés à leur milieu survivent et se reproduisent davantage, ce qui fait évoluer les espèces."},
+{q:"De quoi une plante verte a-t-elle besoin pour la photosynthèse ?",o:["lumière, eau et dioxyde de carbone","lumière, dioxygène et sucre","terre, eau et dioxygène","obscurité et eau"],e:"Grâce à la lumière, la plante fabrique sa matière organique et rejette du dioxygène."},
+{q:"Par où passe un message nerveux moteur ?",o:["du cerveau vers les muscles, par les nerfs","des muscles vers le cerveau, par le sang","des yeux vers le cœur","de l’estomac vers les poumons"],e:"Le message sensitif va des organes des sens au cerveau ; le message moteur va du cerveau aux muscles."},
+{q:"Où est fabriquée l’insuline, qui régule le taux de sucre dans le sang ?",o:["dans le pancréas","dans le foie","dans les reins","dans le cœur"],e:"Le pancréas libère l’insuline dans le sang ; elle fait baisser la glycémie."},
+{q:"Deux êtres vivants appartiennent à la même espèce s’ils :",o:["peuvent se reproduire entre eux et avoir des descendants fertiles","se ressemblent beaucoup","vivent dans le même milieu","mangent la même nourriture"],e:"C’est le critère d’interfécondité. Le cheval et l’âne donnent un mulet stérile : ce sont deux espèces."}
+]},
+tech:{name:"Technologie",c:"sci",q:[
+{q:"Quel est le rôle d’un capteur ?",o:["mesurer une grandeur physique et la transformer en information","produire un mouvement","stocker de l’énergie","afficher un message"],e:"Exemples : capteur de température, de présence, de luminosité."},
+{q:"Lequel de ces composants est un actionneur ?",o:["un moteur","un capteur de lumière","un bouton poussoir","une carte programmable"],e:"Un actionneur convertit l’énergie pour agir : moteur, vérin, lampe, buzzer."},
+{q:"Qu’est-ce qu’un algorithme ?",o:["une suite d’instructions ordonnées pour résoudre un problème","un langage de programmation","un composant électronique","un type de réseau"],e:"L’algorithme décrit les étapes ; le programme le traduit dans un langage."},
+{q:"Quelles sont les fonctions de la chaîne d’information ?",o:["acquérir, traiter, communiquer","alimenter, distribuer, convertir, transmettre","monter, régler, tester","dessiner, fabriquer, vendre"],e:"La chaîne d’énergie, elle, alimente, distribue, convertit et transmet."},
+{q:"À quoi sert une adresse IP ?",o:["identifier un appareil sur un réseau","protéger un mot de passe","augmenter la vitesse d’Internet","stocker des fichiers"],e:"Chaque appareil connecté possède une adresse IP qui permet d’acheminer les données jusqu’à lui."},
+{q:"Dans un programme, « si … alors … sinon » est :",o:["une structure conditionnelle","une boucle","une variable","un capteur"],e:"Le programme teste une condition et choisit entre deux suites d’instructions."},
+{q:"À quoi sert un cahier des charges ?",o:["décrire le besoin, les fonctions et les contraintes d’un objet","lister les prix des magasins","programmer un robot","dessiner le logo d’une marque"],e:"Il fixe ce que l’objet doit faire, avec quels critères et quelles limites, avant de le concevoir."},
+{q:"Quel appareil relie un réseau local à Internet ?",o:["le routeur","le clavier","l’imprimante","l’écran"],e:"Le routeur dirige les données entre les réseaux. La box de la maison joue ce rôle."},
+{q:"Dans un programme, une variable sert à :",o:["garder une valeur en mémoire","répéter une action","allumer un moteur","connecter un capteur"],e:"Exemple : une variable « score » qui augmente de 1 à chaque bonne réponse."},
+{q:"Quelle étape n’appartient pas au cycle de vie d’un objet ?",o:["la publicité télévisée","l’extraction des matières premières","la fabrication","la fin de vie et le recyclage"],e:"Le cycle de vie comprend l’extraction, la fabrication, le transport, l’utilisation et la fin de vie."},
+{q:"Quelle structure permet de répéter plusieurs fois les mêmes instructions ?",o:["une boucle","une condition","une variable","un commentaire"],e:"Par exemple « répéter 10 fois » ou « répéter jusqu’à ce que »."},
+{q:"Quelle source d’énergie est renouvelable ?",o:["le vent","le pétrole","le charbon","le gaz naturel"],e:"Le vent, le soleil et l’eau se renouvellent en permanence. Pétrole, charbon et gaz sont des énergies fossiles."}
+]}
+};
+var ORDER=["maths","fr","hist","geo","emc","pc","svt","tech"];
+
+/* ---------- Mémoire locale ---------- */
+var KEY="brune-brevet-v1";
+var state={done:{},best:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.done)state.done=p.done;if(p&&p.best)state.best=p.best;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+
+/* ---------- Tiroirs ---------- */
+function countItems(sub){var n=0,d=0;sub.years.forEach(function(y){y.items.forEach(function(it){n++;if(state.done[it.id])d++;});});return [d,n];}
+function drawerLabel(sub){var c=countItems(sub);return sub.years.length+" années · "+c[0]+" fait"+(c[0]>1?"s":"")+" sur "+c[1];}
+function renderCabinet(){
+  var h="";
+  ANNALES.forEach(function(sub,si){
+    h+='<details class="drawer" style="--c:var(--'+sub.c+')"'+(si===0?" open":"")+'>';
+    h+='<summary><span class="label"><b>'+esc(sub.name)+'</b><span id="lab-'+sub.id+'">'+esc(drawerLabel(sub))+'</span></span><span class="handle" aria-hidden="true"></span></summary>';
+    h+='<div class="inside"><p class="note">'+esc(sub.note)+'</p>';
+    sub.years.forEach(function(y,yi){
+      h+='<details class="year"'+(yi===0?" open":"")+'><summary><span class="yy">'+y.y+'</span>'+(y.tag?'<span class="pill">'+esc(y.tag)+'</span>':"")+'<span class="chev" aria-hidden="true"></span></summary><div class="rows">';
+      y.items.forEach(function(it){
+        var done=!!state.done[it.id];
+        h+='<div class="row'+(done?" done":"")+'" id="row-'+it.id+'"><div class="row-head"><div class="row-title"><b>'+esc(it.t)+'</b><span>'+esc(it.d)+" · "+esc(it.src)+'</span></div>';
+        h+='<label class="check"><input type="checkbox" id="chk-'+it.id+'" data-id="'+it.id+'"'+(done?" checked":"")+'>Fait</label></div><div class="links">';
+        it.links.forEach(function(l){h+='<a class="btn '+l[0]+'" href="'+esc(l[2])+'" target="_blank" rel="noopener noreferrer">'+esc(l[1])+'</a>';});
+        h+='</div></div>';
+      });
+      h+='</div></details>';
+    });
+    h+='<div class="hubs">';
+    sub.hubs.concat([OFFICIAL]).forEach(function(l){h+='<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>';});
+    h+='</div></div></details>';
+  });
+  $("cabinet").innerHTML=h;
+  updateTally();
+}
+function updateTally(){
+  var d=0,n=0;
+  ANNALES.forEach(function(sub){var c=countItems(sub);d+=c[0];n+=c[1];var el=$("lab-"+sub.id);if(el)el.textContent=drawerLabel(sub);});
+  $("tally-text").textContent=d+" sujet"+(d>1?"s":"")+" fait"+(d>1?"s":"")+" sur "+n;
+  $("tally-bar").style.width=(n?Math.round(100*d/n):0)+"%";
+}
+$("cabinet").addEventListener("change",function(ev){
+  var t=ev.target;if(!t||!t.getAttribute||!t.getAttribute("data-id"))return;
+  var id=t.getAttribute("data-id");
+  if(t.checked)state.done[id]=1;else delete state.done[id];
+  var row=$("row-"+id);if(row)row.classList.toggle("done",t.checked);
+  save();updateTally();
+});
+
+/* ---------- QCM ---------- */
+var SERIES=10;
+var seen={};
+var cur=null;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function allQuestions(key){
+  if(key!=="mix")return Q[key].q.map(function(x,i){return {k:key,i:i,x:x};});
+  var all=[];ORDER.forEach(function(k){Q[k].q.forEach(function(x,i){all.push({k:k,i:i,x:x});});});return all;
+}
+function pick(key){
+  var all=allQuestions(key);
+  var s=seen[key]||(seen[key]={});
+  var fresh=all.filter(function(o){return !s[o.k+o.i];});
+  if(fresh.length<SERIES){seen[key]=s={};fresh=all;}
+  var chosen=shuffle(fresh).slice(0,SERIES);
+  chosen.forEach(function(o){s[o.k+o.i]=1;});
+  return chosen;
+}
+function renderSubjects(){
+  var h="";
+  var total=0;ORDER.forEach(function(k){total+=Q[k].q.length;});
+  function card(key,name,c,n){
+    var b=state.best[key];
+    return '<button class="subj" style="--c:var(--'+c+')" data-key="'+key+'"><b>'+esc(name)+'</b><span>'+n+" questions"+(b!=null?" · record "+b+"/"+SERIES:"")+'</span></button>';
+  }
+  h+=card("mix","Tout mélanger","accent",total);
+  ORDER.forEach(function(k){h+=card(k,Q[k].name,Q[k].c,Q[k].q.length);});
+  $("subjects").innerHTML=h;
+}
+$("subjects").addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest(".subj"):null;if(!b)return;
+  start(b.getAttribute("data-key"));
+});
+function start(key){
+  cur={key:key,list:pick(key),i:0,score:0,missed:[],answered:false,opts:null};
+  $("qcm-home").style.display="none";
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+function renderQuestion(){
+  var o=cur.list[cur.i],x=o.x,sub=Q[o.k];
+  cur.answered=false;
+  cur.opts=shuffle(x.o.map(function(t,idx){return {t:t,ok:idx===0};}));
+  var h='<div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta"><span class="pill">'+esc(sub.name)+'</span><span>Question '+(cur.i+1)+"/"+cur.list.length+'</span><span class="score">Score '+cur.score+'</span></div>';
+  h+='<p class="qtext" id="qtext">'+esc(x.q)+'</p><div class="opts" id="opts">';
+  cur.opts.forEach(function(op,idx){h+='<button class="opt" data-i="'+idx+'">'+esc(op.t)+'</button>';});
+  h+='</div><div id="after" aria-live="polite"></div></div>';
+  $("qcm-play").innerHTML=h;
+}
+$("qcm-play").addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t.classList.contains("opt")&&cur&&!cur.answered){answer(parseInt(t.getAttribute("data-i"),10));return;}
+  var act=t.getAttribute("data-act");
+  if(act==="next"){cur.i++;if(cur.i<cur.list.length)renderQuestion();else renderEnd();window.scrollTo(0,0);}
+  else if(act==="again"){start(cur.key);}
+  else if(act==="home"){cur=null;$("qcm-play").innerHTML="";$("qcm-home").style.display="flex";renderSubjects();window.scrollTo(0,0);}
+});
+function answer(idx){
+  cur.answered=true;
+  var o=cur.list[cur.i],x=o.x,good=cur.opts[idx].ok;
+  var btns=$("opts").querySelectorAll(".opt");
+  for(var i=0;i<btns.length;i++){btns[i].disabled=true;if(cur.opts[i].ok)btns[i].classList.add("ok");else if(i===idx)btns[i].classList.add("ko");}
+  if(good)cur.score++;else cur.missed.push(o);
+  var last=cur.i===cur.list.length-1;
+  $("after").innerHTML='<p class="expl"><b class="'+(good?"v-ok":"v-ko")+'">'+(good?"Bonne réponse.":"Pas tout à fait.")+'</b> '+esc(x.e)+'</p><div class="actions" style="margin-top:14px"><button class="go" data-act="next">'+(last?"Voir mon score":"Question suivante")+'</button></div>';
+  var sc=document.querySelector("#qcm-play .score");if(sc)sc.textContent="Score "+cur.score;
+}
+function renderEnd(){
+  var n=cur.list.length,s=cur.score;
+  var prev=state.best[cur.key];
+  var record=prev==null||s>prev;
+  if(record){state.best[cur.key]=s;save();}
+  var msg=s===n?"Sans faute.":s>=8?"Très solide. Regarde les questions ratées, puis passe aux annales.":s>=5?"La base est là. Reprends les points ci-dessous et refais une série.":"Ces notions sont à revoir dans ton cours avant de refaire une série.";
+  var name=cur.key==="mix"?"Tout mélanger":Q[cur.key].name;
+  var h='<div class="card"><div class="qmeta"><span>'+esc(name)+'</span>'+(record&&prev!=null?'<span class="score">Nouveau record</span>':"")+'</div><div class="big">'+s+"/"+n+'</div><p>'+esc(msg)+'</p>';
+  if(cur.missed.length){
+    h+='<h3 style="font-size:18px">À revoir</h3><ul class="missed">';
+    cur.missed.forEach(function(o){h+='<li><b>'+esc(o.x.q)+'</b>Réponse : '+esc(o.x.o[0])+'. '+esc(o.x.e)+'</li>';});
+    h+='</ul>';
+  }
+  h+='<div class="actions"><button class="go" data-act="again">Nouvelle série</button><button class="ghost" data-act="home">Changer de matière</button></div></div>';
+  $("qcm-play").innerHTML=h;
+}
+
+/* ---------- Onglets ---------- */
+var VIEWS=["annales","qcm","epreuves"];
+function show(v){
+  if(VIEWS.indexOf(v)<0)v="annales";
+  VIEWS.forEach(function(k){
+    $("view-"+k).classList.toggle("on",k===v);
+    $("tab-"+k).setAttribute("aria-selected",k===v?"true":"false");
+  });
+}
+document.querySelector(".tabs").addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest(".tab"):null;if(!b)return;
+  var v=b.getAttribute("data-view");
+  show(v);
+  try{history.replaceState(null,"","#"+v);}catch(e){try{location.hash=v;}catch(e2){}}
+});
+window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
+
+/* ---------- Compte à rebours ---------- */
+(function(){
+  var now=new Date();
+  var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var exam=Date.UTC(2027,5,24);
+  var days=Math.round((exam-today)/86400000);
+  var el=$("countdown");
+  if(days>1)el.textContent="J-"+days+" avant la première épreuve";
+  else if(days===1)el.textContent="Première épreuve demain";
+  else if(days===0)el.textContent="Première épreuve aujourd’hui";
+  else el.textContent="Session de juin 2027";
+})();
+
+renderCabinet();
+renderSubjects();
+show(location.hash.replace("#",""));
+
+window.__brevet={Q:Q,ANNALES:ANNALES};
+})();
+</script>
+<a id="clubHome" href="/" aria-label="Retour au Club des curieux" style="position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));right:12px;z-index:2147483000;display:flex;align-items:center;gap:5px;padding:10px 15px 10px 12px;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92"><span style="color:#f2b100;font-size:15px">★</span>Club</a></body>
+</html>

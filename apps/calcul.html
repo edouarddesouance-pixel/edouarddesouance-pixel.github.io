@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5bff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Calcul Éclair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tonique, ludique, précis — un coach de poche.
+   IDEA: une calculatrice de compétition, gros chiffres et touches franches.
+   PICTURE: le calcul en cours, énorme, au-dessus d'un pavé numérique.
+   COLOUR and TYPE: cobalt dominant, blanc/encre nuit, accent corail, étoiles jaunes ; Rubik.
+   LAYOUT: colonne mobile 520 px, navigation basse, écrans plein cadre. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0f22);--card:light-dark(#eef1fb,#171a35);--card2:light-dark(#e2e7f8,#21254a);
+--ink:light-dark(#11132a,#eef0ff);--mute:light-dark(#575d7c,#a0a6cc);
+--pri:light-dark(#2f5bff,#6f8dff);--priInk:#fff;--acc:#ff5a3c;--ok:#0fa874;--bad:#f0304f;--sun:#ffc21a;--line:light-dark(#d5dbef,#2b3060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+body.playing #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.05;margin:4px 0 2px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:22px 0 10px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 14px}
+.hero{background:var(--pri);color:var(--priInk);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero b{font-size:40px;line-height:1;font-weight:800;display:block}
+.hero p{margin:4px 0 0;opacity:.9}
+.ring{width:96px;height:96px}
+.daily{margin-top:12px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:16px;width:100%;text-align:left}
+.daily .big{flex:none;width:52px;height:52px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.daily strong{display:block;font-size:17px}.daily span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:20px;padding:16px;text-align:left;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile .sym{font-size:36px;font-weight:800;line-height:1;color:var(--pri)}
+.tile strong{display:block;font-size:16px;margin-top:10px}
+.tile small{color:var(--mute);font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--card2);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--pri);border-radius:3px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);min-height:44px;padding-right:12px}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lvl{aspect-ratio:1;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.lvl.on{background:var(--pri);color:var(--priInk)}
+.lvl[disabled]{opacity:.4;cursor:default}
+.stars{font-size:12px;letter-spacing:1px;color:var(--card2);font-weight:400}
+.lvl .stars{color:rgba(255,255,255,.35)}.stars .s{color:var(--sun)}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 16px;text-align:left;width:100%;min-height:64px}
+.row .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--pri);color:var(--priInk);display:grid;place-items:center;font-weight:800;font-size:18px}
+.row .ic.acc{background:var(--acc)}.row .ic.ink{background:var(--ink);color:var(--bg)}
+.row div{flex:1}.row strong{display:block}.row small{color:var(--mute);font-size:13px}
+.row em{font-style:normal;font-weight:700;color:var(--pri);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:40px;min-width:44px;padding:0 14px;border-radius:20px;background:var(--card);font-weight:500}
+.chip.on{background:var(--ink);color:var(--bg)}
+.btn{display:block;width:100%;min-height:54px;border-radius:18px;background:var(--pri);color:var(--priInk);font-weight:700;font-size:17px;margin-top:10px}
+.btn.ghost{background:var(--card);color:var(--ink)}.btn.warn{background:var(--bad);color:#fff}
+/* jeu */
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.gtop .x{width:44px;height:44px;border-radius:14px;background:var(--card);font-size:22px}
+.gtop .meta{font-weight:700;font-size:18px;white-space:nowrap}
+.lives{color:var(--acc);letter-spacing:2px}
+.bar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin:6px 0 0}.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .1s linear}
+.bar.hot i{background:var(--acc)}
+.stage{min-height:clamp(170px,32vh,300px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0}
+.q{font-size:clamp(40px,13vw,64px);font-weight:800;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q sup{font-size:.5em}.q sub{font-size:.45em}
+.q{max-width:100%;overflow:hidden}
+.q.txt{font-size:19px;font-weight:500;line-height:1.45;white-space:normal;text-align:left;max-width:34em}
+.tile .sym sup{vertical-align:super}
+.ans{margin-top:14px;min-width:60%;min-height:68px;border-bottom:4px solid var(--line);font-size:clamp(36px,11vw,54px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;transition:border-color .15s,color .15s}
+.ans.ok{border-color:var(--ok);color:var(--ok)}.ans.bad{border-color:var(--bad);color:var(--bad);animation:shake .3s}
+.fb{min-height:24px;margin-top:8px;color:var(--mute);font-size:15px}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button{min-height:clamp(56px,8.5vh,72px);border-radius:16px;background:var(--card);font-size:26px;font-weight:500;user-select:none}
+.pad button:active{background:var(--card2)}
+.pad .k0{grid-column:span 2}.pad .ok{background:var(--pri);color:var(--priInk);font-weight:700;font-size:20px;grid-column:span 2}
+.pad .fn{font-size:20px;color:var(--mute)}
+.gfoot{display:flex;justify-content:space-between;margin-top:6px}
+.gfoot button{min-height:44px;padding:0 12px;color:var(--mute);font-weight:500}
+/* résultats, stats */
+.score{text-align:center;padding:24px 0 8px}
+.score b{display:block;font-size:72px;line-height:1;font-weight:800;color:var(--pri)}
+.score .stars{font-size:34px;letter-spacing:6px;color:var(--card2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpi{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:800;white-space:nowrap}.kpi small{color:var(--mute);font-size:13px}
+.note{background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:500}
+.note.good{background:var(--ok);color:#fff}
+.err{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.err span:last-child{color:var(--bad);white-space:nowrap}
+.hbar{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.hbar .t{height:12px;border-radius:6px;background:var(--card);overflow:hidden}.hbar .t i{display:block;height:100%;background:var(--pri)}
+.hbar span:last-child{text-align:right;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin-top:8px}
+.days i{display:block;background:var(--pri);border-radius:4px 4px 2px 2px;min-height:3px}
+.days i.z{background:var(--card2)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:500}td,th{padding:8px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right;white-space:nowrap}
+.lesson{background:var(--card);border-radius:20px;padding:18px;margin-top:6px}
+.lesson .ex{font-size:30px;font-weight:800;margin:6px 0 10px;color:var(--pri)}
+.lesson ol{margin:0;padding-left:20px}.lesson li{margin:6px 0}
+textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px/1.4 Rubik,sans-serif;padding:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:12px 16px;margin:8px 0;width:100%;min-height:56px;text-align:left}
+.sw i{flex:none;width:48px;height:28px;border-radius:14px;background:var(--card2);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on i{background:var(--pri)}.sw.on i::after{left:23px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
+nav.tabs button{min-height:62px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button b{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--pri);font-weight:700}
+body.playing nav.tabs{display:none}
+.card{display:block;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:16px 18px}
+.card .ch{display:flex;align-items:center;justify-content:space-between;gap:10px}.card strong{display:block;font-size:19px}.card small{color:var(--mute);font-size:14px}
+.card .ch>span{font-size:28px;color:var(--mute)}.card .go{flex:1;text-align:left;min-height:44px}
+.card .i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card2);font-weight:700;font-style:italic;font-family:Georgia,serif}
+.meth{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}.exs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.exs small{display:block;font-size:12px}.exs b{font-size:16px;white-space:nowrap}
+.act{display:grid;grid-template-columns:3fr 7fr;gap:18px;margin:6px 0 4px}.act small{color:var(--mute);font-size:13px}
+.ab{display:flex;align-items:flex-end;gap:5px;height:56px}.ab i{flex:1;background:var(--pri);border-radius:4px}.ab i.z{background:var(--card2)}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="Navigation"><div>
+<button data-act="nav" data-v="home"><b>⌂</b>Accueil</button>
+<button data-act="nav" data-v="lessons"><b>✦</b>Astuces</button>
+<button data-act="nav" data-v="stats"><b>▮</b>Stats</button>
+<button data-act="nav" data-v="settings"><b>⚙</b>Réglages</button>
+</div></nav>
+<script>
+{
+/* ---------- utilitaires ---------- */
+let rng=Math.random;
+const rand=(a,b)=>Math.floor(rng()*(b-a+1))+a;
+const pick=a=>a[Math.floor(rng()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fmt=n=>String(Math.round(n*1000)/1000).replace('.',',').replace('-','−');
+const f1=n=>fmt(Math.round(n*10)/10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seeded(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261);
+
+/* ---------- données ---------- */
+const OPS=[
+ {id:'add',name:'Addition',sym:'+',g:'Les bases'},{id:'sub',name:'Soustraction',sym:'−',g:'Les bases'},
+ {id:'mul',name:'Multiplication',sym:'×',g:'Les bases'},{id:'div',name:'Division',sym:'÷',g:'Les bases'},
+ {id:'mix',name:'Mixte',sym:'±',g:'Les bases'},{id:'tab',name:'Tables',sym:'9×',g:'Les bases'},
+ {id:'sq',name:'Carrés et racines',sym:'√',g:'Avancé'},{id:'pow',name:'Puissances',sym:'x<sup style="font-size:.55em">n</sup>',g:'Avancé'},
+ {id:'log',name:'Logarithmes',sym:'log',g:'Avancé'},{id:'fact',name:'Factorielles',sym:'n!',g:'Avancé'},
+ {id:'sum',name:'Sommes',sym:'Σ',g:'Avancé'},{id:'eq',name:'Équations',sym:'x=?',g:'Avancé'},
+ {id:'life',name:'Entraînement quotidien',sym:'⌂',g:'Vie courante'},{id:'pct',name:'Pourcentages',sym:'%',g:'Vie courante'},{id:'prob',name:'Problèmes par niveau',sym:'€',g:'Vie courante'}];
+const SLOW={prob:3,eq:1.5,log:1.5,fact:1.4,sum:1.5,pow:1.3};
+const opName=id=>(OPS.find(o=>o.id===id)||{name:'Astuce'}).name;
+const R={
+ add:[[1,9,1,9],[10,99,1,9],[10,50,10,50],[10,99,10,99],[100,999,10,99],[100,999,100,999],[1000,9999,100,999],[1000,9999,1000,9999]],
+ sub:[[2,18,1,9],[10,99,1,9],[20,99,10,50],[10,99,10,99],[100,999,10,99],[100,999,100,999],[1000,9999,100,999],[1000,9999,1000,9999]],
+ mul:[[2,5,2,5],[2,10,2,10],[2,12,2,12],[11,19,2,9],[20,99,2,9],[11,25,11,25],[100,999,2,9],[20,99,11,99],[100,999,11,99],[1000,9999,2,9]],
+ div:[[2,5,1,5],[2,10,1,10],[2,12,2,12],[2,9,11,30],[2,9,20,99],[11,20,2,12],[2,9,100,999],[11,25,11,25],[11,99,11,99],[100,999,2,99]],
+ pct:[[50,10],[25,20],[5,75],[15,30,40],[1,2,4,60],[35,45,55,65],[120,150,200],[7,8,9,11],[17,23,33],[0.5,2.5,12.5,37.5]],
+ pctMax:[200,200,400,400,500,800,500,1000,1000,1000]};
+function gen(op,L){
+ if(op==='mix')op=pick(['add','sub','mul','div']);
+ const r=R[op]?R[op][Math.min(L,R[op].length)-1]:null;
+ if(op==='add'){
+  if(L>=9){const k=L===9?[10,99]:[100,999];const t=[rand(...k),rand(...k),rand(...k)];return{q:t.join(' + '),a:t[0]+t[1]+t[2]}}
+  const a=rand(r[0],r[1]),b=rand(r[2],r[3]);return{q:`${a} + ${b}`,a:a+b}}
+ if(op==='sub'){
+  if(L>=9){const k=L===9?[10,99]:[100,999];const a=rand(...k),b=rand(...k);return{q:`${a} − ${b}`,a:a-b}}
+  let a=rand(r[0],r[1]),b=rand(r[2],r[3]);if(b>a)[a,b]=[b,a];return{q:`${a} − ${b}`,a:a-b}}
+ if(op==='mul'){const a=rand(r[0],r[1]),b=rand(r[2],r[3]);return rng()<.5?{q:`${a} × ${b}`,a:a*b}:{q:`${b} × ${a}`,a:a*b}}
+ if(op==='div'){const d=rand(r[0],r[1]),q=rand(r[2],r[3]);return{q:`${d*q} ÷ ${d}`,a:q}}
+ if(op==='sq'){
+  if(L>=8){const n=L===8?rand(2,20):L===9?rand(11,40):rand(31,99);return{q:`√${n*n}`,a:n}}
+  const n=[()=>rand(1,10),()=>rand(11,20),()=>rand(21,30),()=>rand(1,9)*10+5,()=>rand(31,50),()=>rand(51,99),()=>rand(100,130)][L-1]();
+  return{q:`${n}<sup>2</sup>`,a:n*n}}
+ if(op==='pct'){const p=pick(R.pct[L-1]);const num=Math.round(p*10),den=1000,g=gcd(num,den),n=num/g,d=den/g;
+  const m=rand(1,Math.max(1,Math.floor(R.pctMax[L-1]/d)));const base=m*d;return{q:`${fmt(p)} % de ${base}`,a:base*n/d}}
+ if(op==='pow')return genPow(L);if(op==='log')return genLog(L);if(op==='fact')return genFact(L);
+ if(op==='sum')return genSum(L);if(op==='eq')return genEq(L);if(op==='prob')return genProb(L);
+ return gen('add',L);
+}
+const sup=x=>`<sup>${x}</sup>`,sb=x=>`<sub>${x}</sub>`,neg=n=>n<0?'−'+(-n):''+n;
+const co=a=>a===1?'':a===-1?'−':neg(a);
+const pm=b=>b<0?' − '+(-b):' + '+b;
+function powPick(bs,max,mn){const b=pick(bs);let e=mn;while(b**(e+1)<=max)e++;return{b,e:rand(mn,e)}}
+function genPow(L){
+ if(L===1){const b=rng()<.5?2:10,e=b===2?rand(0,6):rand(0,4);return{q:b+sup(e),a:b**e}}
+ if(L===2){const b=rand(2,12);return{q:b+sup(2),a:b*b}}
+ if(L===3){const b=rand(2,10);return{q:b+sup(3),a:b**3}}
+ if(L===4){const{b,e}=powPick([2,3,4,5],1024,2);return{q:b+sup(e),a:b**e}}
+ if(L===5){if(rng()<.5){const e=rand(7,12);return{q:2+sup(e),a:2**e}}const b=rand(11,25);return{q:b+sup(2),a:b*b}}
+ if(L===6){const{b,e}=powPick([3,4,5,6,7,8,9],100000,2);return{q:b+sup(e),a:b**e}}
+ if(L===7){const b=rand(2,5),e=rand(2,b===2?7:4);return{q:`(−${b})`+sup(e),a:(-b)**e}}
+ if(L===8){const b=pick([2,3,5,10]),m=rand(2,9),n=rand(2,6),t=rand(0,2);
+  if(t===0)return{q:`${b}${sup(m)} × ${b}${sup(n)} = ${b}${sup('?')}`,a:m+n,ne:1,h:'Trouvez l’exposant'};
+  if(t===1)return{q:`(${b}${sup(m)})${sup(n)} = ${b}${sup('?')}`,a:m*n,ne:1,h:'Trouvez l’exposant'};
+  return{q:`${b}${sup(m+n)} ÷ ${b}${sup(n)} = ${b}${sup('?')}`,a:m,ne:1,h:'Trouvez l’exposant'}}
+ if(L===9){const[b,e]=pick([[2,1],[2,2],[2,3],[4,1],[5,1],[10,1],[10,2],[10,3],[20,1],[25,1]]);return{q:b+sup('−'+e),a:1/b**e,h:'Réponse décimale'}}
+ const[b,f,a]=pick([[4,'1/2',2],[9,'1/2',3],[49,'1/2',7],[8,'1/3',2],[27,'1/3',3],[8,'2/3',4],[27,'2/3',9],[16,'3/4',8],[4,'3/2',8],[9,'3/2',27],[25,'3/2',125],[32,'2/5',4],[64,'2/3',16],[81,'3/4',27],[100,'3/2',1000],[16,'5/4',32],[125,'2/3',25]]);
+ return{q:b+sup(f),a}}
+function genLog(L){
+ const lg=(b,x)=>`log${sb(b)}(${x})`;
+ if(L===1){const n=rand(0,6);return{q:lg(10,10**n),a:n}}
+ if(L===2){const n=rand(0,10);return{q:lg(2,2**n),a:n}}
+ if(L===3){const b=pick([3,5]),n=rand(0,b===3?6:4);return{q:lg(b,b**n),a:n}}
+ if(L===4){const{b,e}=powPick([2,3,4,5,6,7,8,9],100000,1);return{q:lg(b,b**e),a:e}}
+ if(L===5){if(rng()<.5){const n=rand(1,4);return{q:lg(10,'0,'+'0'.repeat(n-1)+'1'),a:-n}}const n=rand(1,6);return{q:lg(2,'1/'+2**n),a:-n}}
+ if(L===6){const t=rand(0,2);if(t===0){const n=rand(-3,8);return{q:`ln(e${sup(neg(n))})`,a:n}}const b=rand(2,20);return t===1?{q:lg(b,1),a:0}:{q:lg(b,b),a:1}}
+ if(L===7){const[b,r,m]=pick([[4,2,2],[9,3,2],[25,5,2],[16,2,4],[8,2,3]]);let k=rand(1,m*4);if(m===3)k=rand(1,4)*3;return{q:lg(b,r**k),a:k/m,h:'Réponse décimale possible'}}
+ if(L===8){const n=rand(2,4),x=pick([2,4,5,20,25,50].filter(v=>v<10**n)),y=10**n/x;
+  return rng()<.5?{q:`${lg(10,x)} + ${lg(10,y)}`,a:n}:{q:`${lg(10,x*10**n)} − ${lg(10,x)}`,a:n}}
+ if(L===9){const[b,a,m]=pick([[2,4,2],[2,8,3],[2,16,4],[3,9,2],[3,27,3],[5,25,2],[10,100,2],[10,1000,3]]);const k=rand(2,6);return{q:lg(b,a+sup(k)),a:m*k}}
+ const ps=[2,3,5,7],p=pick(ps),q=pick(ps.filter(v=>v!==p)),m=rand(2,5),n=rand(2,5);
+ return{q:`${lg(p,q+sup(m))} × ${lg(q,p+sup(n))}`,a:m*n}}
+function genFact(L){
+ const f=n=>n<2?1:n*f(n-1),C=(n,k)=>f(n)/(f(k)*f(n-k));
+ if(L<=3){const n=rand(0,[5,7,10][L-1]);return{q:n+'!',a:f(n)}}
+ if(L===4){const n=rand(5,30);return{q:`${n}! ÷ ${n-1}!`,a:n}}
+ if(L===5){const n=rand(4,15);return{q:`${n}! ÷ ${n-2}!`,a:n*(n-1)}}
+ if(L===6){const n=rand(6,12);return{q:`${n}! ÷ ${n-3}!`,a:n*(n-1)*(n-2)}}
+ if(L===7){const n=rand(4,30);return{q:`C(${n}, 2)`,a:C(n,2),h:'Combinaisons de 2 parmi n'}}
+ if(L===8){const n=rand(5,15);return{q:`C(${n}, 3)`,a:C(n,3),h:'Combinaisons de 3 parmi n'}}
+ if(L===9){const n=rand(5,12),k=rand(2,4);return{q:`A(${n}, ${k})`,a:f(n)/f(n-k),h:'Arrangements : n × (n−1) × …'}}
+ const n=rand(8,20),k=rand(2,4),kk=rng()<.5?k:n-k;return{q:`C(${n}, ${kk})`,a:C(n,k),h:'Combinaisons'}}
+function genSum(L){
+ const gauss=n=>n*(n+1)/2;
+ if(L<=3){const n=L===1?rand(4,10):L===2?rand(11,30):pick([40,50,60,80,100,200,1000]);return{q:`1 + 2 + … + ${n}`,a:gauss(n)}}
+ if(L===4){const n=rand(4,15);return{q:`1 + 3 + 5 + … + ${2*n-1}`,a:n*n}}
+ if(L===5){const a=rand(5,30),b=a+rand(4,14);return{q:`${a} + ${a+1} + … + ${b}`,a:(a+b)*(b-a+1)/2}}
+ if(L===6){const n=rand(5,25);return{q:`2 + 4 + 6 + … + ${2*n}`,a:n*(n+1)}}
+ if(L===7){const n=rand(5,50),t=rand(0,2),S=`Σ${sb('k=1')}${sup(n)} `;return t===0?{q:S+'k',a:gauss(n)}:t===1?{q:S+'2k',a:2*gauss(n)}:{q:S+'(k + 1)',a:gauss(n)+n}}
+ if(L===8){const n=rand(3,10);return{q:`Σ${sb('k=1')}${sup(n)} k${sup(2)}`,a:n*(n+1)*(2*n+1)/6}}
+ if(L===9){if(rng()<.6){const n=rand(4,12);return{q:`1 + 2 + 4 + … + ${2**n}`,a:2**(n+1)-1}}const n=rand(3,6);return{q:`1 + 3 + 9 + … + ${3**n}`,a:(3**(n+1)-1)/2}}
+ const a=rand(1,20),d=rand(2,9),n=rand(5,20),l=a+(n-1)*d;return{q:`${a} + ${a+d} + ${a+2*d} + … + ${l}`,a:n*(a+l)/2}}
+function genEq(L){
+ const h='x = ?',E=(q,x)=>({q,a:x,ne:1,h});
+ if(L===1){const x=rand(1,30),a=rand(1,30);return E(`x + ${a} = ${x+a}`,x)}
+ if(L===2){const x=rand(10,60),a=rand(1,30);return E(`x − ${a} = ${x-a}`,x)}
+ if(L===3){const a=rand(2,12),x=rand(2,12);return E(`${a}x = ${a*x}`,x)}
+ if(L===4){const a=rand(2,9),x=a*rand(2,12);return E(`x ÷ ${a} = ${x/a}`,x)}
+ if(L===5){const a=rand(2,9),x=rand(1,12),b=rand(1,30);return E(`${a}x + ${b} = ${a*x+b}`,x)}
+ if(L===6){const a=rand(2,9)*(rng()<.3?-1:1),x=rand(-10,10)||3,b=rand(-30,30)||5;return E(`${co(a)}x${pm(b)} = ${neg(a*x+b)}`,x)}
+ if(L===7){const a=rand(2,9),x=rand(-5,12),b=rand(-9,9)||4;return E(`${a}(x${pm(b)}) = ${neg(a*(x+b))}`,x)}
+ if(L===8){let a=rand(2,9),c=rand(1,9);if(a===c)a++;const x=rand(-10,10),b=rand(-20,20),d=(a-c)*x+b;return E(`${co(a)}x${pm(b)} = ${co(c)}x${pm(d)}`,x)}
+ if(L===9){if(rng()<.5){const x=rand(2,25);return{q:`x${sup(2)} = ${x*x}`,a:x,ne:1,h:'x > 0'}}const x=rand(2,20);return E(`√x = ${x}`,x*x)}
+ if(rng()<.5){const b=pick([2,3,5,10]),{e}=powPick([b],100000,1);return E(`${b}${sup('x')} = ${b**e}`,e)}
+ const a=rand(2,6),x=a*rand(-5,10),b=rand(1,20);return E(`x ÷ ${a} + ${b} = ${neg(x/a+b)}`,x)}
+const eur=x=>{const[i,dd]=(Number.isInteger(x)?String(x):x.toFixed(2)).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+(dd?','+dd:'')+' €'};
+const PB=[
+ [1,L=>{const k=rand(2,5),p=rand(2,12),N=L===1?k+1:rand(k+1,3*(k+1));return{q:`Pour ${k} produits achetés, le ${k+1}ᵉ est gratuit. Un produit coûte ${eur(p)}. Combien payez-vous pour ${N} produits (en €) ?`,a:(N-Math.floor(N/(k+1)))*p}}],
+ [1,()=>{const c=rand(2,4),p=rand(3,15),b=pick([20,50,100].filter(v=>v>c*p));return{q:`Vous achetez ${c} articles à ${eur(p)} et payez avec un billet de ${b} €. Combien vous rend-on (en €) ?`,a:b-c*p}}],
+ [1,()=>{const n=rand(2,8),x=rand(5,60);return{q:`Une addition de ${eur(n*x)} est partagée à parts égales entre ${n} personnes. Combien paie chacun (en €) ?`,a:x}}],
+ [1,()=>{const p1=pick([2,4,6]),u=rand(4,20)*5,p2=pick([2,3,4,5,6,8,10].filter(v=>v!==p1));return{q:`Une recette pour ${p1} personnes demande ${p1*u} g de farine. Combien de grammes pour ${p2} personnes ?`,a:p2*u}}],
+ [1,()=>{const h=rand(7,18),m=rand(0,11)*5,d=rand(4,36)*5,e=h*60+m+d,f=t=>`${Math.floor(t/60)} h ${String(t%60).padStart(2,'0')}`;return{q:`Un train part à ${f(h*60+m)} et arrive à ${f(e)}. Combien de minutes dure le trajet ?`,a:d}}],
+ [2,()=>{const p=rand(1,20)*20,r=pick([10,20,25,30,40,50]);return{q:`Un article à ${eur(p)} est soldé à −${r} %. Quel est son nouveau prix (en €) ?`,a:p*(100-r)/100}}],
+ [2,()=>{const p=rand(2,100)*5;return{q:`Un prix hors taxes de ${eur(p)} avec une TVA de 20 %. Quel est le prix TTC (en €) ?`,a:p*1.2}}],
+ [2,()=>{const k1=rand(2,4),u=rand(2,16)/2,k2=rand(2,8);return k1===k2?PB[7][1]():{q:`${k1} kg de pommes coûtent ${eur(k1*u)}. Combien coûtent ${k2} kg (en €) ?`,a:k2*u}}],
+ [2,()=>{let s,m;do{s=pick([30,40,45,50,60,80,90,100,120]);m=pick([15,20,30,40,45,90,120])}while(s*m%60);return{q:`Une voiture roule à ${s} km/h pendant ${m} minutes. Quelle distance parcourt-elle (en km) ?`,a:s*m/60}}],
+ [2,()=>{const c=rand(4,8),k=rand(2,16)*50;return{q:`Une voiture consomme ${c} L aux 100 km. Combien de litres pour ${k} km ?`,a:c*k/100}}],
+ [2,()=>{let a,b,m,x;do{a=rand(8,18);b=rand(8,18);m=rand(10,16);x=3*m-a-b}while(x<0||x>20);return{q:`Vous avez eu ${a} et ${b}. Quelle note faut-il au 3ᵉ devoir pour avoir ${m} de moyenne ?`,a:x}}],
+ [3,()=>{const s=rand(5,15),k=rand(2,5);return{q:`Un père a ${k} fois l’âge de son fils. Ensemble, ils ont ${s*(k+1)} ans. Quel âge a le fils ?`,a:s}}],
+ [3,()=>{const p=rand(1,20)*20,r=pick([5,10,15,20,25,50]);return{q:`Un prix passe de ${eur(p)} à ${eur(p*(100+r)/100)}. Quelle est la hausse (en %) ?`,a:r}}],
+ [3,()=>{const p=rand(1,20)*20,r=pick([10,20,25,50]);return{q:`Après une remise de ${r} %, un article coûte ${eur(p*(100-r)/100)}. Quel était son prix initial (en €) ?`,a:p}}],
+ [3,()=>{const c=pick([1000,2000,5000,10000]),t=rand(1,5),n=rand(2,5);return{q:`${eur(c)} placés à ${t} % par an (intérêts simples) pendant ${n} ans. Combien d’intérêts gagnez-vous (en €) ?`,a:c*t*n/100}}],
+ [3,()=>{const p=rand(1,10)*50;return{q:`Un article à ${eur(p)} subit une remise de 20 %, puis une seconde de 10 % sur le nouveau prix. Prix final (en €) ?`,a:Math.round(p*72)/100}}],
+ [3,()=>{const[a,b,r]=pick([[6,3,2],[12,4,3],[10,15,6],[20,5,4],[6,12,4],[4,12,3],[30,20,12],[3,6,2],[8,8,4],[9,18,6]]);return{q:`Un robinet remplit une cuve en ${a} h, un autre en ${b} h. Ensemble, en combien d’heures la remplissent-ils ?`,a:r}}]];
+function genProb(L){const t=L<=3?1:L<=6?2:3;const pool=PB.filter(p=>p[0]===t&&rng()<1),low=PB.filter(p=>p[0]<t);
+ const src=low.length&&rng()<.3?low:pool;const r=pick(src)[1](L);r.t=1;return r}
+const r2=x=>Math.round(x*100)/100,nb=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ').replace('.',',');
+const THEMES=[
+{id:'logis',t:'Art de vivre – Logis',x:[
+ {id:'depot',t:'Dépôt de garantie',i:'Dépôt = loyer hors charges × nombre de mois (1 mois en location vide, 2 en meublé). On rend le dépôt moins les retenues justifiées.',g:()=>{const l=rand(20,120)*10,m=rng()<.5?1:2,r=rand(4,40)*5;return{q:`Loyer hors charges : ${eur(l)}. Location ${m===1?'vide (dépôt : 1 mois)':'meublée (dépôt : 2 mois)'}. Le propriétaire retient ${eur(r)} de réparations. Combien vous rend-il (en €) ?`,a:l*m-r}}},
+ {id:'m2',t:'Prix au mètre carré',i:'Prix au m² = prix ÷ surface. Pour retrouver un prix : surface × prix au m².',g:()=>{const s=rand(18,120),p=rand(20,120)*100;return rng()<.6?{q:`Un appartement de ${s} m² est vendu ${eur(s*p)}. Quel est le prix au m² (en €) ?`,a:p}:{q:`Le m² se vend ${eur(p)} dans ce quartier. Combien coûte un logement de ${s} m² (en €) ?`,a:s*p}}},
+ {id:'coloc',t:'Répartition en coloc',i:'Au prorata de la surface : part = loyer × surface de la chambre ÷ total des surfaces des chambres.',g:()=>{const ch=[rand(9,20),rand(9,20),rand(9,20)],T=ch[0]+ch[1]+ch[2],k=rand(4,12),L=T*k*5,j=rand(0,2);return{q:`Loyer de ${eur(L)} partagé au prorata des chambres : ${ch.join(' m², ')} m². Combien paie l’occupant de la chambre de ${ch[j]} m² (en €) ?`,a:ch[j]*k*5}}},
+ {id:'charges',t:'Régularisation des charges',i:'Solde = charges réelles − provisions versées (mensualité × 12). Positif : vous devez payer ; négatif : on vous rembourse.',g:()=>{const p=rand(5,20)*10,d=rand(-30,30)*10;return{q:`Vous versez ${eur(p)} de provisions par mois. Les charges réelles de l’année s’élèvent à ${eur(p*12+d)}. Quel est le solde à payer (en €, négatif si remboursé) ?`,a:d}}},
+ {id:'travaux',t:'Planificateur travaux',i:'Peinture nécessaire = surface × nombre de couches ÷ rendement. On arrondit toujours le nombre de pots au-dessus.',g:()=>{const s=rand(20,90),c=2,rd=pick([10,12]),pot=pick([2.5,5]);const L=s*c/rd;return{q:`${s} m² de murs, 2 couches, 1 L couvre ${rd} m². Les pots font ${fmt(pot)} L. Combien de pots faut-il acheter ?`,a:Math.ceil(L/pot)}}},
+ {id:'notaire',t:'Frais de notaire',i:'Coût total = prix × (1 + taux des frais). Dans l’ancien, environ 7 à 8 %.',g:()=>{const p=rand(8,60)*5000,t=pick([7,7.5,8]);return{q:`Achat d’un bien ancien à ${eur(p)}, frais de notaire de ${fmt(t)} %. Coût total (en €) ?`,a:r2(p*(1+t/100))}}},
+ {id:'endet',t:'Capacité d’emprunt',i:'Mensualité maximale = revenus nets mensuels × taux d’endettement maximal (35 % en France).',g:()=>{const r=rand(15,80)*100;return{q:`Revenus nets du foyer : ${eur(r)} par mois. Taux d’endettement maximal : 35 %. Mensualité maximale (en €) ?`,a:r2(r*.35)}}}]},
+{id:'quot',t:'Élite du quotidien',x:[
+ {id:'offert',t:'Produit offert',i:'Sur chaque groupe « n achetés + 1 offert », on paie n produits. Nombre payé = total − nombre de groupes complets.',g:()=>{const k=rand(2,5),p=rand(2,12),N=rng()<.4?k+1:rand(k+1,3*(k+1));return{q:`J’achète ${k} produits à ${eur(p)}, le ${k+1}ᵉ est gratuit. Combien je paie pour ${N} produits (en €) ?`,a:(N-Math.floor(N/(k+1)))*p}}},
+ {id:'monnaie',t:'Rendu de monnaie',i:'Monnaie = somme donnée − total des achats. Additionnez d’abord les prix ronds.',g:()=>{const a=rand(150,1500)/100,b=rand(150,1500)/100,t=r2(a+b),bi=pick([20,50].filter(v=>v>t));return{q:`Vos courses : ${eur(a)} et ${eur(b)}. Vous payez avec ${bi} €. Combien vous rend-on (en €) ?`,a:r2(bi-t)}}},
+ {id:'pourb',t:'Pourboire',i:'10 % = diviser par 10 ; 15 % = 10 % + la moitié ; 20 % = 10 % × 2.',g:()=>{const a=rand(4,40)*4,p=pick([10,15,20]);return{q:`Addition de ${eur(a)}, vous laissez ${p} % de pourboire. Combien payez-vous au total (en €) ?`,a:r2(a*(1+p/100))}}},
+ {id:'kilo',t:'Prix au kilo',i:'Prix au kg = prix ÷ poids en kg (750 g = 0,75 kg).',g:()=>{const g=pick([250,400,500,750]),k=rand(8,40)/2,p=r2(k*g/1000);return{q:`Un paquet de ${g} g coûte ${eur(p)}. Quel est le prix au kilo (en €) ?`,a:k}}},
+ {id:'addition',t:'Partage d’addition',i:'Retirez les extras personnels, partagez le reste, puis rajoutez l’extra à celui qui l’a pris.',g:()=>{const n=rand(3,6),x=rand(12,40),e=rand(3,12);return{q:`Addition de ${eur(n*x+e)} pour ${n} personnes. Paul a pris un dessert à ${eur(e)} en plus ; le reste est partagé à parts égales. Combien paie Paul (en €) ?`,a:x+e}}},
+ {id:'duree',t:'Durée d’un trajet',i:'Passez par l’heure ronde suivante : minutes jusqu’à l’heure pile, puis heures entières, puis minutes restantes.',g:()=>{const h=rand(6,18),m=rand(0,11)*5,d=rand(4,40)*5,e=h*60+m+d,f=t=>`${Math.floor(t/60)} h ${String(t%60).padStart(2,'0')}`;return{q:`Départ à ${f(h*60+m)}, arrivée à ${f(e)}. Combien de minutes dure le trajet ?`,a:d}}},
+ {id:'recette',t:'Adapter une recette',i:'Quantité pour 1 personne, puis × nombre de personnes voulues.',g:()=>{const p1=pick([2,4,6]),u=rand(4,20)*5,p2=pick([3,5,8,10,12]);return{q:`Une recette pour ${p1} personnes demande ${p1*u} g de farine. Combien de grammes pour ${p2} personnes ?`,a:p2*u}}}]},
+{id:'foyer',t:'Entretien du foyer',x:[
+ {id:'elec',t:'Coût d’un appareil électrique',i:'kWh = puissance (kW) × heures. Coût = kWh × prix du kWh.',g:()=>{const w=pick([500,1000,1500,2000,2500]),h=rand(1,4),j=pick([10,20,30]),p=pick([.2,.25]);return{q:`Un appareil de ${nb(w)} W fonctionne ${h} h par jour pendant ${j} jours. Le kWh coûte ${eur(p)}. Coût (en €) ?`,a:r2(w/1000*h*j*p)}}},
+ {id:'eau',t:'Facture d’eau',i:'Coût = volume consommé × prix du m³, plus l’abonnement fixe.',g:()=>{const v=rand(4,20)*10,p=rand(30,50)/10,ab=rand(3,8)*10;return{q:`Consommation de ${v} m³ à ${eur(p)} le m³, plus ${eur(ab)} d’abonnement. Facture annuelle (en €) ?`,a:r2(v*p+ab)}}},
+ {id:'fioul',t:'Plein de fioul',i:'Coût = litres × prix au litre. Astuce : 1 000 L à 1,15 € = 1 150 €.',g:()=>{const l=rand(5,30)*100,p=rand(95,140)/100;return{q:`Commande de ${nb(l)} L de fioul à ${eur(p)} le litre. Montant (en €) ?`,a:r2(l*p)}}},
+ {id:'parquet',t:'Pose de parquet',i:'Surface × 1,10 pour 10 % de chutes, divisée par la surface d’un paquet, arrondie au-dessus.',g:()=>{const a=rand(6,12)/2,b=rand(6,10)/2,pq=pick([1.5,2,2.5]);return{q:`Pièce de ${fmt(a)} m × ${fmt(b)} m. On prévoit 10 % de chutes. Paquets de ${fmt(pq)} m². Combien de paquets ?`,a:Math.ceil(r2(a*b*1.1)/pq-1e-9)}}},
+ {id:'doses',t:'Doses de lessive',i:'Nombre de lavages = contenance ÷ dose (en mL). Puis ÷ lavages par semaine.',g:()=>{const d=pick([50,75,100]),w=rand(2,5),s=rand(4,12);return{q:`Un bidon de ${fmt(d*w*s/1000)} L, dose de ${d} mL, ${w} lavages par semaine. Combien de semaines dure-t-il ?`,a:s}}},
+ {id:'abos',t:'Abonnements',i:'Additionnez les mensualités (9,99 ≈ 10 − 0,01), puis × 12.',g:()=>{const a=[pick([4.99,5.99,7.99]),pick([8.99,9.99,10.99]),pick([12.99,13.49,17.99])];return{q:`Trois abonnements à ${a.map(eur).join(', ')} par mois. Coût annuel (en €) ?`,a:r2((a[0]+a[1]+a[2])*12)}}},
+ {id:'led',t:'Passage aux LED',i:'Économie = (ancienne − nouvelle puissance) en kW × heures × prix du kWh.',g:()=>{const o=pick([40,60,75,100]),n=pick([6,8,10]),h=rand(2,6),q=rand(2,10);return{q:`${q} ampoules de ${o} W remplacées par des LED de ${n} W, allumées ${h} h par jour pendant 100 jours, kWh à 0,25 €. Économie (en €, au centime) ?`,a:r2((o-n)*q/1000*h*100*.25)}}}]},
+{id:'fin',t:'Expert de la finance',x:[
+ {id:'simples',t:'Intérêts simples',i:'Intérêts = capital × taux × durée en années.',g:()=>{const c=rand(1,20)*500,t=rand(1,6),n=rand(1,5);return{q:`${eur(c)} placés à ${t} % par an en intérêts simples pendant ${n} ans. Intérêts gagnés (en €) ?`,a:r2(c*t*n/100)}}},
+ {id:'composes',t:'Intérêts composés',i:'Capital final = capital × (1 + taux)ⁿ. À 10 % : × 1,1 puis × 1,1…',g:()=>{const c=rand(1,20)*1000,t=pick([5,10,20]),n=rand(2,3);return{q:`${eur(c)} placés à ${t} % par an, intérêts composés, pendant ${n} ans. Capital final (en €) ?`,a:r2(c*(1+t/100)**n)}}},
+ {id:'remises',t:'Remises successives',i:'Deux remises se multiplient : −20 % puis −10 % = × 0,8 × 0,9 = × 0,72 (soit −28 %, pas −30 %).',g:()=>{const p=rand(2,40)*25,a=pick([10,20,30]),b=pick([10,20,50]);return{q:`Un article à ${eur(p)} : remise de ${a} %, puis ${b} % sur le nouveau prix. Prix final (en €) ?`,a:r2(p*(1-a/100)*(1-b/100))}}},
+ {id:'tva',t:'TVA',i:'TTC = HT × 1,2 ; HT = TTC ÷ 1,2 (TVA à 20 %).',g:()=>{if(rng()<.5){const h=rand(2,200)*5;return{q:`Prix hors taxes : ${eur(h)}, TVA 20 %. Prix TTC (en €) ?`,a:h*1.2}}const h=rand(2,200)*5;return{q:`Prix TTC : ${eur(h*1.2)}, TVA 20 %. Prix hors taxes (en €) ?`,a:h}}},
+ {id:'marge',t:'Taux de marge',i:'Taux de marge = (vente − achat) ÷ achat. Taux de marque = (vente − achat) ÷ vente.',g:()=>{const a=rand(2,40)*20,t=pick([10,20,25,40,50,60,100]),v=a*(1+t/100);return rng()<.6?{q:`Acheté ${eur(a)}, revendu ${eur(v)} HT. Taux de marge (en % du prix d’achat) ?`,a:t}:{q:`Acheté ${eur(a)}, on veut un taux de marge de ${t} %. Prix de vente HT (en €) ?`,a:v}}},
+ {id:'rdt',t:'Rendement locatif',i:'Rendement brut = loyer annuel (mensuel × 12) ÷ prix d’achat × 100.',g:()=>{const p=rand(10,50)*10000,r=pick([3,3.6,4,4.2,4.8,5,5.4,6,7.2]);return{q:`Bien acheté ${eur(p)}, loué ${eur(r2(p*r/100/12))} par mois. Rendement brut annuel (en %) ?`,a:r}}},
+ {id:'inverse',t:'Pourcentage inverse',i:'Prix initial = prix final ÷ (1 − remise). Après −20 % : ÷ 0,8.',g:()=>{const p=rand(1,25)*20,r=pick([10,20,25,50]);return{q:`Après une remise de ${r} %, un article coûte ${eur(p*(100-r)/100)}. Prix initial (en €) ?`,a:p}}}]},
+{id:'voy',t:'Voyages et transports',x:[
+ {id:'dist',t:'Distance parcourue',i:'Distance = vitesse × temps (en heures). 45 min = 0,75 h.',g:()=>{let s,m;do{s=pick([30,40,50,60,80,90,100,120,130]);m=pick([15,20,30,40,45,90,150])}while(s*m%60);return{q:`À ${s} km/h pendant ${m} minutes, quelle distance parcourez-vous (en km) ?`,a:s*m/60}}},
+ {id:'vmoy',t:'Vitesse moyenne',i:'Vitesse = distance ÷ temps en heures. 1 h 30 = 1,5 h.',g:()=>{const t=pick([[30,.5],[45,.75],[90,1.5],[120,2],[150,2.5],[180,3]]),v=pick([40,60,80,90,100,120]);return{q:`${nb(v*t[1])} km parcourus en ${Math.floor(t[0]/60)} h ${String(t[0]%60).padStart(2,'0')}. Vitesse moyenne (en km/h) ?`,a:v}}},
+ {id:'carbu',t:'Budget carburant',i:'Litres = distance × consommation ÷ 100. Coût = litres × prix au litre.',g:()=>{const d=rand(2,16)*50,c=rand(5,8),p=rand(160,200)/100;return{q:`Trajet de ${d} km, consommation ${c} L/100 km, carburant à ${eur(p)} le litre. Coût (en €, au centime) ?`,a:r2(d*c/100*p)}}},
+ {id:'devise',t:'Conversion de devises',i:'Euros = montant en devise ÷ taux (1 € = x devise). Devise = euros × taux.',g:()=>{const t=pick([1.1,1.2,1.25,0.85,0.9]),e=rand(2,50)*10;return rng()<.5?{q:`1 € = ${fmt(t)} $. Combien de dollars pour ${eur(e)} ?`,a:r2(e*t)}:{q:`1 € = ${fmt(t)} $. Combien d’euros valent ${nb(r2(e*t))} $ ?`,a:e}}},
+ {id:'decal',t:'Décalage horaire',i:'Heure d’arrivée locale = heure de départ + durée du vol + décalage (négatif vers l’ouest).',g:()=>{const[v,dz]=pick([['New York',-6],['Montréal',-6],['Tokyo',8],['Dubaï',3],['Londres',-1],['Los Angeles',-9]]),h=rand(6,14),d=rand(1,12),a=((h+d+dz)%24+24)%24;return{q:`Départ de Paris à ${h} h pour ${v} (${dz>0?'+':'−'}${Math.abs(dz)} h par rapport à Paris), vol de ${d} h. Heure locale d’arrivée (0 à 23) ?`,a}}},
+ {id:'covoit',t:'Covoiturage',i:'Coût total = carburant + péages, divisé par le nombre de passagers (conducteur compris).',g:()=>{const d=rand(4,12)*50,c=6,p=1.8,pe=rand(5,40),n=rand(2,4);return{q:`Trajet de ${d} km à 6 L/100 km, gazole à 1,80 €/L, ${eur(pe)} de péage, partagé entre ${n} personnes. Part de chacun (en €, au centime) ?`,a:r2((d*c/100*p+pe)/n)}}},
+ {id:'peage',t:'Allers-retours',i:'Coût mensuel = coût d’un trajet × 2 (aller-retour) × nombre de jours.',g:()=>{const t=rand(5,30)/2,j=rand(15,22);return{q:`Un péage coûte ${eur(t)} par trajet. Vous faites l’aller-retour ${j} jours par mois. Coût mensuel (en €) ?`,a:r2(t*2*j)}}}]}];
+
+const EXI={};THEMES.forEach(th=>th.x.forEach(x=>{EXI[x.id]=Object.assign({th:th.id},x)}));
+const LESSONS=[
+ {id:'m11',t:'Multiplier par 11',r:'Écartez les deux chiffres et placez leur somme au milieu (avec retenue si elle dépasse 9).',ex:'43 × 11 = 473',s:['4 _ 3','4 + 3 = 7 au milieu','Résultat : 473 (pour 87 × 11 : 8+7=15, on reporte 1 → 957)'],g:()=>{const a=rand(12,99);return{q:`${a} × 11`,a:a*11}}},
+ {id:'sq5',t:'Carré d’un nombre finissant par 5',r:'Multipliez les dizaines par le nombre suivant, puis accolez 25.',ex:'65² = 4225',s:['Dizaines : 6','6 × 7 = 42','On accole 25 → 4225'],g:()=>{const n=rand(1,12)*10+5;return{q:`${n}<sup>2</sup>`,a:n*n}}},
+ {id:'m5',t:'Multiplier par 5',r:'Multipliez par 10 puis divisez par 2.',ex:'68 × 5 = 340',s:['68 × 10 = 680','680 ÷ 2 = 340'],g:()=>{const a=rand(6,499)*2;return{q:`${a} × 5`,a:a*5}}},
+ {id:'m25',t:'Multiplier par 25',r:'Multipliez par 100 puis divisez par 4.',ex:'36 × 25 = 900',s:['36 × 100 = 3600','3600 ÷ 4 = 900'],g:()=>{const a=rand(2,60)*(rng()<.7?4:2);return{q:`${a} × 25`,a:a*25}}},
+ {id:'m9',t:'Multiplier par 9',r:'Multipliez par 10 puis retirez le nombre une fois.',ex:'47 × 9 = 423',s:['47 × 10 = 470','470 − 47 = 423'],g:()=>{const a=rand(12,99);return{q:`${a} × 9`,a:a*9}}},
+ {id:'m99',t:'Multiplier par 99',r:'Multipliez par 100 puis retirez le nombre une fois.',ex:'34 × 99 = 3366',s:['34 × 100 = 3400','3400 − 34 = 3366'],g:()=>{const a=rand(12,99);return{q:`${a} × 99`,a:a*99}}},
+ {id:'comp',t:'Soustraire à 100, 1000, 10 000',r:'Chaque chiffre est complété à 9, sauf le dernier, complété à 10.',ex:'1000 − 387 = 613',s:['3 → 6 (complément à 9)','8 → 1 (complément à 9)','7 → 3 (complément à 10)'],g:()=>{const b=pick([100,1000,10000]);const x=rand(Math.ceil(b/10)+1,b-1);return x%10===0?{q:`${b} − ${x+1}`,a:b-x-1}:{q:`${b} − ${x}`,a:b-x}}},
+ {id:'round',t:'Additionner en arrondissant',r:'Arrondissez à la dizaine supérieure, additionnez, puis corrigez.',ex:'48 + 37 = 85',s:['48 ≈ 50 (on a ajouté 2)','50 + 37 = 87','87 − 2 = 85'],g:()=>{const a=rand(2,9)*10-rand(1,3),b=rand(11,89);return{q:`${a} + ${b}`,a:a+b}}},
+ {id:'n100',t:'Deux nombres proches de 100',r:'Calculez les écarts à 100. Gauche : un nombre moins l’écart de l’autre. Droite : produit des écarts sur 2 chiffres.',ex:'97 × 94 = 9118',s:['Écarts : 3 et 6','97 − 6 = 91','3 × 6 = 18 → 9118'],g:()=>{const a=rand(88,99),b=rand(88,99);return{q:`${a} × ${b}`,a:a*b}}},
+ {id:'d5',t:'Diviser par 5',r:'Multipliez par 2 puis divisez par 10.',ex:'435 ÷ 5 = 87',s:['435 × 2 = 870','870 ÷ 10 = 87'],g:()=>{const a=rand(3,199)*5;return{q:`${a} ÷ 5`,a:a/5}}},
+ {id:'teen',t:'Multiplier deux nombres entre 11 et 19',r:'Ajoutez les unités du second au premier, × 10, puis ajoutez le produit des unités.',ex:'14 × 13 = 182',s:['14 + 3 = 17 → 170','4 × 3 = 12','170 + 12 = 182'],g:()=>{const a=rand(11,19),b=rand(11,19);return{q:`${a} × ${b}`,a:a*b}}},
+ {id:'n50',t:'Carrés proches de 50',r:'Centaines : 25 plus l’écart à 50. Fin : carré de l’écart sur 2 chiffres.',ex:'47² = 2209',s:['Écart : −3','25 − 3 = 22 → 2200','3² = 9 → 2209'],g:()=>{const n=rand(41,59);return{q:`${n}<sup>2</sup>`,a:n*n}}},
+ {id:'gauss',t:'Somme de 1 à n (Gauss)',r:'1 + 2 + … + n = n × (n + 1) ÷ 2.',ex:'1 + … + 100 = 5050',s:['100 × 101 = 10 100','10 100 ÷ 2 = 5050'],g:()=>{const n=rand(5,100);return{q:`1 + 2 + … + ${n}`,a:n*(n+1)/2}}},
+ {id:'odd',t:'Somme des nombres impairs',r:'La somme des n premiers impairs vaut n². Le dernier impair est 2n − 1.',ex:'1 + 3 + … + 19 = 100',s:['19 = 2 × 10 − 1, donc n = 10','10² = 100'],g:()=>{const n=rand(4,30);return{q:`1 + 3 + … + ${2*n-1}`,a:n*n}}},
+ {id:'logx',t:'Un logarithme est un exposant',r:'log_b(x) répond à la question : « b puissance combien donne x ? »',ex:'log₂(32) = 5',s:['2⁵ = 32','donc log₂(32) = 5'],g:()=>{const b=pick([2,3,5,10]);let e=1;while(b**(e+1)<=100000)e++;const k=rand(0,e);return{q:`log<sub>${b}</sub>(${b**k})`,a:k}}},
+ {id:'factq',t:'Simplifier des factorielles',r:'n! ÷ (n − k)! ne garde que les k plus grands facteurs.',ex:'10! ÷ 8! = 90',s:['10! = 10 × 9 × 8!','On simplifie 8! : 10 × 9 = 90'],g:()=>{const n=rand(5,20),k=rand(1,2);return{q:`${n}! ÷ ${n-k}!`,a:k===1?n:n*(n-1)}}},
+ {id:'same',t:'Même dizaine, unités qui font 10',r:'Dizaine × (dizaine + 1), puis produit des unités sur 2 chiffres.',ex:'43 × 47 = 2021',s:['4 × 5 = 20','3 × 7 = 21','On accole → 2021'],g:()=>{const t=rand(1,9),u=rand(1,9);return{q:`${t*10+u} × ${t*10+10-u}`,a:(t*10+u)*(t*10+10-u)}}}];
+
+/* ---------- état persistant ---------- */
+const KEY='calcul-eclair-v1';
+const DEF=()=>({ex:{},ld:{},lv:{},stars:{},best:{},hist:[],tot:{q:0,ok:0,ms:0},byOp:{},days:{},set:{sound:true,auto:true,goal:50}});
+let S=DEF();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(DEF(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const maxLv=op=>S.lv[op]||1;
+const starsOf=(op,l)=>S.stars[op+'-'+l]||0;
+const starTxt=n=>[0,1,2].map(i=>i<n?'<span class="s">★</span>':'★').join('');
+function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+
+/* ---------- son ---------- */
+let ac=null;
+function beep(ok){if(!S.set.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=ok?880:220;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(ok?.12:.25));o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.26)}catch(e){}}
+
+/* ---------- vues ---------- */
+const app=document.getElementById('app');
+let view='home',ctx={},G=null,timer=null;
+function go(v,c){view=v;ctx=c||{};clearInterval(timer);timer=null;if(v!=='game')G=null;render();window.scrollTo(0,0)}
+function render(){document.body.classList.toggle('playing',view==='game');
+ const tab={op:'home',tables:'home',result:'home',lesson:'lessons',library:'home',theme:'home'}[view]||view;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+ app.innerHTML=V[view]();if(view==='game')drawGame()}
+const back=(v,label)=>`<button class="back" data-act="nav" data-v="${v}">← ${label}</button>`;
+const V={game:()=>''};
+V.home=()=>{const t=S.days[today()]||0,goal=S.set.goal,p=Math.min(1,t/goal),C=2*Math.PI*40;
+ const dk='daily-'+today(),dd=S.best[dk];
+ return `<h1>Calcul Éclair</h1><p class="sub">Calcul mental gratuit, sans publicité ni compte.</p>
+ <section class="hero"><svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="Rubik,sans-serif">${Math.round(p*100)}%</text></svg>
+ <div><b>${t}<span style="font-size:20px;font-weight:500"> / ${goal}</span></b><p>bonnes réponses aujourd’hui</p><p>Série : ${streak()} jour${streak()>1?'s':''}</p></div></section>
+ <button class="daily" data-act="daily"><span class="big">20</span><span style="flex:1"><strong>Défi du jour</strong><span>${dd?`Fait : ${dd.ok}/20 en ${fmt(dd.s)} s — rejouer`:'20 calculs mixtes de difficulté croissante'}</span></span><span aria-hidden="true">→</span></button>
+ ${['Les bases','Avancé','Vie courante'].map(gr=>`<h2>${gr}</h2><div class="grid">${OPS.filter(o=>o.g===gr).map(o=>{const life=o.id==='life';if(life){const n=Object.values(S.ex).reduce((s,e)=>s+e.n,0);return `<button class="tile" data-act="op" data-op="life"><span class="sym">${o.sym}</span><span><strong>${o.name}</strong><small>${THEMES.length} thèmes · ${THEMES.reduce((s,t)=>s+t.x.length,0)} exercices · ${n} tentative${n>1?'s':''}</small></span></button>`}const m=o.id==='tab'?null:maxLv(o.id);
+  const tot=o.id==='tab'?0:[...Array(10)].reduce((s,_,i)=>s+starsOf(o.id,i+1),0);
+  return `<button class="tile" data-act="op" data-op="${o.id}"><span class="sym">${o.sym}</span><span><strong>${o.name}</strong><small>${o.id==='tab'?'de 2 à 20':`Niveau ${m} · ${tot}/30 ★`}</small>${o.id==='tab'?'':`<span class="meter"><i style="width:${tot/30*100}%"></i></span>`}</span></button>`}).join('')}</div>`).join('')}
+ <p class="foot">Astuce : dans Chrome, menu ⋮ → « Ajouter à l’écran d’accueil » pour l’installer comme une application.</p>`};
+V.op=()=>{const op=ctx.op,o=OPS.find(x=>x.id===op),m=maxLv(op),sel=ctx.sel||m;
+ const b=k=>S.best[k]!=null?S.best[k]:'—';
+ return `${back('home','Accueil')}<h1>${o.name}</h1><p class="sub">20 calculs par niveau. 80 % de réussite débloquent le suivant.</p>
+ <div class="levels">${[...Array(10)].map((_,i)=>{const l=i+1,lock=l>m;return `<button class="lvl ${l===m?'on':''}" data-act="level" data-l="${l}" ${lock?'disabled aria-label="Niveau '+l+' verrouillé"':''}>${lock?'<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><rect x="2" y="9" width="14" height="10" rx="3" fill="currentColor"/><path d="M5 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>':l}<span class="stars">${lock?'':starTxt(starsOf(op,l))}</span></button>`}).join('')}</div>
+ <h2>Autres modes</h2><div>Niveau utilisé :</div><div class="chips">${[...Array(m)].map((_,i)=>`<button class="chip ${i+1===sel?'on':''}" data-act="sel" data-l="${i+1}">${i+1}</button>`).join('')}</div>
+ <div class="list">
+ <button class="row" data-act="play" data-mode="chrono"><span class="ic">60</span><div><strong>Contre la montre</strong><small>Un maximum de bonnes réponses en 60 secondes</small></div><em>${b(`chrono-${op}-${sel}`)}</em></button>
+ <button class="row" data-act="play" data-mode="survie"><span class="ic acc">3♥</span><div><strong>Survie</strong><small>3 vies, temps par calcul décroissant, 10 « figer le temps »</small></div><em>${b(`survie-${op}-${sel}`)}</em></button>
+ <button class="row" data-act="play" data-mode="libre"><span class="ic ink">∞</span><div><strong>Entraînement libre</strong><small>Sans limite, à votre rythme</small></div></button></div>`};
+V.tables=()=>`${back('home','Accueil')}<h1>Tables de multiplication</h1><p class="sub">Chaque table : 12 calculs dans le désordre.</p>
+ <div class="levels">${[...Array(19)].map((_,i)=>{const n=i+2,k=`tab-${n}`;return `<button class="lvl" data-act="tab" data-n="${n}">${n}<span class="stars">${S.best[k]!=null?S.best[k]+'/12':''}</span></button>`}).join('')}</div>
+ <h2>Mélanges</h2><div class="list">
+ <button class="row" data-act="tab" data-n="m9"><span class="ic">2–9</span><div><strong>Tables de 2 à 9</strong><small>20 calculs</small></div><em>${S.best['tab-m9']!=null?S.best['tab-m9']+'/20':''}</em></button>
+ <button class="row" data-act="tab" data-n="m12"><span class="ic">2–12</span><div><strong>Tables de 2 à 12</strong><small>20 calculs</small></div><em>${S.best['tab-m12']!=null?S.best['tab-m12']+'/20':''}</em></button>
+ <button class="row" data-act="tab" data-n="m20"><span class="ic acc">2–20</span><div><strong>Tables de 2 à 20</strong><small>20 calculs</small></div><em>${S.best['tab-m20']!=null?S.best['tab-m20']+'/20':''}</em></button></div>`;
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function agg(ids){const e=ids.map(i=>S.ex[i]).filter(Boolean);const n=e.reduce((s,x)=>s+x.n,0),q=e.reduce((s,x)=>s+x.q,0);
+ return{n,q,ok:e.reduce((s,x)=>s+x.ok,0),t:q?e.reduce((s,x)=>s+x.ms,0)/q/1000:null,sc:n?e.reduce((s,x)=>s+x.sc,0)/n:null}}
+const statRow=(a,tent)=>`<div class="exs ${tent?'four':''}"><span><small>⌀ Temps</small><b>${a.t==null?'—':f1(a.t)+' s'}</b></span><span><small>⌀ Score</small><b>${a.sc==null?'—':Math.round(a.sc)+' %'}</b></span>${tent?`<span><small>Tentatives</small><b>${a.n||'—'}</b></span>`:''}<span><small>Justes</small><b>${a.q?a.ok+'/'+a.q:'—'}</b></span></div>`;
+V.library=()=>{const w=[2,1,0].map(k=>{let s=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-7*k-i-7);s+=S.ld[dk(d)]||0}return s});
+ const dd=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return S.ld[dk(d)]||0});const mw=Math.max(1,...w),md=Math.max(1,...dd);
+ return `${back('home','Accueil')}<h1>Entraînement quotidien</h1><p class="sub">Calculs de la vie réelle, 6 variations au hasard par exercice.</p>
+ <div class="act"><div><div class="ab">${w.map(v=>`<i style="height:${v?Math.max(12,v/mw*100):6}%" class="${v?'':'z'}"></i>`).join('')}</div><small>3 semaines précédentes</small></div><div><div class="ab">${dd.map(v=>`<i style="height:${v?Math.max(12,v/md*100):6}%" class="${v?'':'z'}"></i>`).join('')}</div><small>7 derniers jours</small></div></div>
+ <h2>Bibliothèque d’entraînement</h2><div class="list">${THEMES.map(th=>{const a=agg(th.x.map(x=>x.id));return `<button class="card" data-act="theme" data-th="${th.id}"><span class="ch"><strong>${th.t}</strong><span aria-hidden="true">›</span></span><small>${th.x.length} exercices · ${a.n} tentative${a.n>1?'s':''}</small>${statRow(a,false)}</button>`}).join('')}</div>`};
+V.theme=()=>{const th=THEMES.find(t=>t.id===ctx.th)||THEMES[0];return `${back('library','Bibliothèque')}<h1>${th.t}</h1><p class="sub">Touchez un exercice pour lancer 6 variations ; « i » affiche la méthode.</p><div class="list">${th.x.map(x=>{const a=agg([x.id]);return `<div class="card"><span class="ch"><button class="go" data-act="ex" data-id="${x.id}"><strong>${x.t}</strong><small>6 variations au hasard</small></button><button class="i" data-act="info" data-id="${x.id}" aria-expanded="false" aria-label="Méthode">i</button></span><p class="meth" id="in-${x.id}" hidden>${x.i}</p>${statRow(a,true)}</div>`}).join('')}</div>`};
+V.lessons=()=>`<h1>Astuces de calcul</h1><p class="sub">Une méthode, un exemple, puis 10 calculs pour l’ancrer.</p><div class="list">${LESSONS.map(l=>`<button class="row" data-act="lesson" data-id="${l.id}"><div><strong>${l.t}</strong><small>${l.ex}</small></div><em>${S.best['les-'+l.id]!=null?S.best['les-'+l.id]+'/10':'→'}</em></button>`).join('')}</div>`;
+V.lesson=()=>{const l=LESSONS.find(x=>x.id===ctx.id);return `${back('lessons','Astuces')}<h1>${l.t}</h1>
+ <div class="lesson"><p style="margin:0">${l.r}</p><div class="ex">${l.ex}</div><ol>${l.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+ <button class="btn" data-act="lplay" data-id="${l.id}">S’entraîner : 10 calculs</button>`};
+V.result=()=>{const r=ctx;return `<div class="score">${r.stars!=null?`<div class="stars">${starTxt(r.stars)}</div>`:''}<b>${r.big}</b><div class="sub" style="margin:6px 0 0">${esc(r.label)}</div></div>
+ <div class="kpis"><div class="kpi"><b>${r.ok}/${r.n}</b><small>justes</small></div><div class="kpi"><b>${r.n?Math.round(r.ok/r.n*100):0} %</b><small>précision</small></div><div class="kpi"><b>${f1(r.avg)} s</b><small>par calcul</small></div></div>
+ ${r.msg?`<div class="note ${r.good?'good':''}">${r.msg}</div>`:''}
+ ${r.errs.length?`<h2>À revoir</h2>${r.errs.slice(0,12).map(e=>`<div class="err"><span>${e.q} = <b>${fmt(e.a)}</b></span><span>${e.u===''?'passé':fmt(e.u)}</span></div>`).join('')}`:''}
+ ${r.next?`<button class="btn" data-act="replay" data-next="1">Niveau suivant</button>`:''}
+ <button class="btn ${r.next?'ghost':''}" data-act="replay">Rejouer</button><button class="btn ghost" data-act="nav" data-v="${r.from||'home'}">Terminer</button>`};
+V.stats=()=>{const t=S.tot,acc=t.q?Math.round(t.ok/t.q*100):0;
+ const ds=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return S.days[k]||0});
+ const mx=Math.max(1,...ds);
+ return `<h1>Statistiques</h1><p class="sub">Enregistrées sur cet appareil uniquement.</p>
+ <div class="kpis"><div class="kpi"><b>${t.q}</b><small>calculs</small></div><div class="kpi"><b>${acc} %</b><small>précision</small></div><div class="kpi"><b>${t.q?f1(t.ms/t.q/1000):'—'} s</b><small>moyenne</small></div></div>
+ <h2>14 derniers jours</h2><div class="days" role="img" aria-label="Bonnes réponses par jour">${ds.map(v=>`<i class="${v?'':'z'}" style="height:${v/mx*100}%" title="${v}"></i>`).join('')}</div>
+ <h2>Précision par opération</h2>${OPS.filter(o=>S.byOp[o.id]).map(o=>{const b=S.byOp[o.id],p=Math.round(b.ok/b.q*100);return `<div class="hbar"><span>${o.name}</span><span class="t"><i style="width:${p}%"></i></span><span>${p} %</span></div>`}).join('')||'<p class="sub">Jouez une partie pour voir vos résultats ici.</p>'}
+ <h2>Dernières parties</h2>${S.hist.length?`<table class="stack"><thead><tr><th>Partie</th><th>Score</th><th>Temps moyen</th></tr></thead><tbody>${S.hist.slice(0,15).map(h=>`<tr><td>${esc(h.l)}</td><td class="n">${h.ok}/${h.n}</td><td class="n">${fmt(h.avg)} s</td></tr>`).join('')}</tbody></table>`:'<p class="sub">Aucune partie pour l’instant.</p>'}`};
+V.settings=()=>`<h1>Réglages</h1><p class="sub">Calcul Éclair est gratuit, hors ligne une fois chargé, sans publicité.</p>
+ <button class="sw ${S.set.sound?'on':''}" data-act="tog" data-k="sound"><span>Sons</span><i></i></button>
+ <button class="sw ${S.set.auto?'on':''}" data-act="tog" data-k="auto"><span>Validation automatique d’une bonne réponse</span><i></i></button>
+ <h2>Objectif quotidien</h2><div class="chips">${[20,50,100,200].map(g=>`<button class="chip ${S.set.goal===g?'on':''}" data-act="goal" data-g="${g}">${g}</button>`).join('')}</div>
+ <h2>Sauvegarde</h2><p class="sub">Copiez ce code pour transférer votre progression sur un autre appareil, ou collez-en un pour la restaurer.</p>
+ <textarea id="bk" aria-label="Code de sauvegarde"></textarea><div class="grid"><button class="btn ghost" data-act="copy">Copier le code</button><button class="btn ghost" data-act="restore">Restaurer</button></div><div id="bkmsg" class="fb"></div>
+ <h2>Réinitialiser</h2><button class="btn warn" data-act="reset">${ctx.confirm?'Confirmer : tout effacer':'Effacer toute la progression'}</button>`;
+
+/* ---------- jeu ---------- */
+function start(cfg){
+ rng=cfg.mode==='daily'?seeded(hash(today())):Math.random;
+ G={fz:10,frozen:false,cfg,i:0,ok:0,n:0,ms:0,errs:[],input:'',lives:3,t0:Date.now(),qt:0,lock:false,run:0,limit:10000};
+ view='game';ctx={};render();next();
+ timer=setInterval(tick,100)}
+function total(){const m=G.cfg.mode;return m==='daily'||m==='level'||m==='tabmix'?20:m==='tab'?12:m==='lesson'?10:m==='ex'?6:null}
+function makeQ(){const c=G.cfg;
+ if(c.mode==='daily'){const op=['add','sub','mul','div'][G.i%4];return gen(op,Math.min(8,3+Math.floor(G.i/5)))}
+ if(c.mode==='ex'){const r=EXI[c.id].g();r.t=1;return r}
+ if(c.mode==='lesson')return LESSONS.find(l=>l.id===c.id).g();
+ if(c.mode==='tab'){if(!G.order){G.order=[...Array(12)].map((_,i)=>i+1).sort(()=>rng()-.5)}const b=G.order[G.i];return rng()<.5?{q:`${c.n} × ${b}`,a:c.n*b}:{q:`${b} × ${c.n}`,a:c.n*b}}
+ if(c.mode==='tabmix'){const a=rand(2,c.top),b=rand(2,c.top<=12?c.top:12);return{q:`${a} × ${b}`,a:a*b}}
+ return gen(c.op,c.l)}
+function next(){if(!G)return;const T=total();if(T&&G.i>=T)return finish();
+ let q;do{q=makeQ()}while(G.cur&&q.q===G.cur.q&&G.i>0&&G.cfg.mode!=='daily');
+ G.cur=q;G.input='';G.qt=Date.now();G.lock=false;
+ if(G.cfg.mode==='survie')G.limit=Math.max(4000,10000-G.ok*250)*(SLOW[G.cfg.op]||1);G.frozen=false;
+ drawGame()}
+function drawGame(){if(!G||!G.cur)return;const c=G.cfg,T=total();
+ if(!document.getElementById('q'))app.innerHTML=`<div class="gtop"><button class="x" data-act="quit" aria-label="Quitter">×</button><span class="meta" id="meta"></span><span class="meta" id="sc"></span></div><div class="bar" id="bar"><i></i></div>
+ <div class="stage"><div class="q" id="q"></div><div class="ans" id="ans" aria-live="polite"></div><div class="fb" id="fb"></div></div>
+ <div class="pad">${['7','8','9','⌫','4','5','6','−','1','2','3',','].map(k=>`<button data-act="key" data-k="${k}" class="${'⌫−,'.includes(k)?'fn':''}">${k}</button>`).join('')}<button data-act="key" data-k="0" class="k0">0</button><button data-act="key" data-k="ok" class="ok">OK</button></div>
+ <div class="gfoot"><button data-act="skip">Passer</button>${c.mode==='survie'?`<button data-act="freeze" id="fz">Figer le temps (${G.fz})</button>`:''}${c.mode==='libre'?'<button data-act="end">Terminer</button>':''}</div>`;
+ const qe=document.getElementById('q');qe.className='q'+(G.cur.t?' txt':'');qe.style.fontSize='';qe.innerHTML=G.cur.q+(G.cur.t||G.cur.ne?'':' =');
+ if(!G.cur.t){let fs=parseFloat(getComputedStyle(qe).fontSize)||0;while(fs>18&&qe.scrollWidth>qe.clientWidth+1){fs-=2;qe.style.fontSize=fs+'px'}}
+ document.getElementById('fb').textContent=G.cur.h||'';
+ const fz=document.getElementById('fz');if(fz)fz.textContent=`Figer le temps (${G.fz})`;
+ const a=document.getElementById('ans');a.textContent=G.input.replace('-','−')||' ';
+ document.getElementById('meta').innerHTML=c.mode==='survie'?`<span class="lives">${'♥'.repeat(G.lives)}${'♡'.repeat(3-G.lives)}</span>`:T?`${Math.min(G.i+1,T)} / ${T}`:c.mode==='chrono'?'':`${G.n} calculs`;
+ document.getElementById('sc').textContent=`${G.ok} ✓`;tick()}
+function tick(){if(!G)return;const bar=document.getElementById('bar');if(!bar)return;const now=Date.now();let p,hot=false;const T=total(),c=G.cfg;
+ if(c.mode==='chrono'){const left=60000-(now-G.t0);p=left/60000;hot=left<10000;document.getElementById('meta').textContent=Math.max(0,Math.ceil(left/1000))+' s';if(left<=0)return finish()}
+ else if(c.mode==='survie'){if(G.lock)return;if(G.frozen){G.qt=now-G.frozenAt;bar.classList.remove('hot');return}const left=G.limit-(now-G.qt);p=left/G.limit;hot=p<.35;if(left<=0){return wrong(true)}}
+ else if(T)p=G.i/T;else p=0;
+ bar.classList.toggle('hot',hot);bar.firstChild.style.width=Math.max(0,p*100)+'%'}
+function val(s){return s===''||s==='-'?NaN:Number(s.replace(',','.'))}
+function press(k){if(!G||G.lock)return;
+ if(k==='ok'){if(G.input==='')return;return Math.abs(val(G.input)-G.cur.a)<1e-9?right():wrong(false)}
+ if(k==='⌫')G.input=G.input.slice(0,-1);
+ else if(k==='−'){G.input=G.input.startsWith('-')?G.input.slice(1):'-'+G.input}
+ else if(k===','){if(!G.input.includes(','))G.input+=(G.input===''||G.input==='-'?'0':'')+','}
+ else if(G.input.replace(/[-,]/g,'').length<9)G.input+=k;
+ const a=document.getElementById('ans');a.className='ans';a.textContent=G.input.replace('-','−')||' ';
+ if(S.set.auto&&Math.abs(val(G.input)-G.cur.a)<1e-9&&!G.input.endsWith(','))right()}
+function record(ok,u){const dt=Date.now()-G.qt;G.n++;G.ms+=dt;G.i++;
+ const op=G.cfg.op||(G.cfg.mode==='ex'?'life':G.cfg.mode==='lesson'?'les':G.cfg.mode==='daily'?'mix':'tab');
+ S.tot.q++;S.tot.ms+=dt;const b=S.byOp[op]||(S.byOp[op]={q:0,ok:0});b.q++;
+ if(ok){G.ok++;S.tot.ok++;b.ok++;S.days[today()]=(S.days[today()]||0)+1}else G.errs.push({q:G.cur.q,a:G.cur.a,u})}
+function right(){G.lock=true;record(true);beep(true);const a=document.getElementById('ans');a.className='ans ok';
+ document.getElementById('fb').textContent='';setTimeout(next,180)}
+function wrong(timeout){G.lock=true;const u=timeout?'':val(G.input);record(false,isNaN(u)?'':u);beep(false);
+ const a=document.getElementById('ans');a.className='ans bad';a.textContent=fmt(G.cur.a);
+ document.getElementById('fb').textContent=timeout?'Temps écoulé':G.input===''?'Réponse':'Vous avez répondu '+G.input.replace('-','−');
+ if(G.cfg.mode==='survie'){G.lives--;if(G.lives<=0){drawLives();return setTimeout(finish,900)}drawLives()}
+ setTimeout(()=>{if(G){document.getElementById('fb').textContent='';next()}},1100)}
+function drawLives(){const m=document.getElementById('meta');if(m)m.innerHTML=`<span class="lives">${'♥'.repeat(Math.max(0,G.lives))}${'♡'.repeat(3-Math.max(0,G.lives))}</span>`}
+function finish(){if(!G)return;clearInterval(timer);timer=null;const g=G,c=g.cfg;G=null;
+ const avg=g.n?g.ms/g.n/1000:0,pc=g.n?g.ok/g.n:0;let label,big=g.ok+'',stars=null,msg='',good=false,next=false,from='home',key=null,better=(v,o)=>o==null||v>o;
+ if(c.mode==='level'){label=`${opName(c.op)} · niveau ${c.l}`;big=Math.round(pc*100)+' %';
+  stars=pc>=1&&avg<(2+c.l*.8)*(SLOW[c.op]||1)?3:pc>=.9?2:pc>=.8?1:0;const k=c.op+'-'+c.l;if(stars>(S.stars[k]||0))S.stars[k]=stars;from='op';
+  if(stars>0&&c.l<10){if(maxLv(c.op)<=c.l){S.lv[c.op]=c.l+1;msg=`Niveau ${c.l+1} débloqué.`;good=true}next=true}
+  else if(stars===0)msg=`Il faut 16 bonnes réponses sur 20 pour passer au niveau suivant.`;else{msg='Dernier niveau réussi : vous maîtrisez cette opération.';good=true}}
+ else if(c.mode==='chrono'){label=`Contre la montre · ${opName(c.op)} niv. ${c.l}`;key=`chrono-${c.op}-${c.l}`;from='op'}
+ else if(c.mode==='survie'){label=`Survie · ${opName(c.op)} niv. ${c.l}`;key=`survie-${c.op}-${c.l}`;from='op'}
+ else if(c.mode==='libre'){label=`Libre · ${opName(c.op)} niv. ${c.l}`;from='op'}
+ else if(c.mode==='daily'){label='Défi du jour';big=g.ok+'/20';const k='daily-'+today(),o=S.best[k],s=Math.round(g.ms/100)/10;
+  if(!o||g.ok>o.ok||g.ok===o.ok&&s<o.s){S.best[k]={ok:g.ok,s};if(o){msg='Nouveau record du jour.';good=true}}}
+ else if(c.mode==='tab'||c.mode==='tabmix'){label=c.mode==='tab'?`Table de ${c.n}`:`Tables de 2 à ${c.top}`;big=g.ok+'/'+(c.mode==='tab'?12:20);key=c.mode==='tab'?`tab-${c.n}`:`tab-m${c.top}`;from='tables'}
+ else if(c.mode==='ex'){const x=EXI[c.id],e=S.ex[c.id]||(S.ex[c.id]={n:0,q:0,ok:0,ms:0,sc:0});e.n++;e.q+=g.n;e.ok+=g.ok;e.ms+=g.ms;e.sc+=Math.round(pc*100);S.ld[today()]=(S.ld[today()]||0)+1;label=x.t;big=g.ok+'/6';from='theme';if(pc===1){msg='Sans faute.';good=true}}
+ else if(c.mode==='lesson'){const l=LESSONS.find(x=>x.id===c.id);label=l.t;big=g.ok+'/10';key='les-'+c.id;from='lessons'}
+ if(key){if(better(g.ok,S.best[key])){if(S.best[key]!=null){msg='Nouveau record : '+g.ok+'.';good=true}S.best[key]=g.ok}else msg='Record : '+S.best[key]+'.'}
+ if(g.n){S.hist.unshift({l:label,ok:g.ok,n:g.n,avg:Math.round(avg*10)/10,d:today()});S.hist=S.hist.slice(0,60)}
+ save();lastCfg=c;go('result',{label,big,stars,ok:g.ok,n:g.n,avg,errs:g.errs,msg,good,next,from,op:c.op,th:c.th})}
+let lastCfg=null;
+
+/* ---------- événements ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
+ switch(d.act){
+ case'nav':go(d.v,d.v==='op'||d.v==='theme'?{op:ctx.op||lastCfg&&lastCfg.op,th:ctx.th||lastCfg&&lastCfg.th}:{});break;
+ case'op':go(d.op==='tab'?'tables':d.op==='life'?'library':'op',{op:d.op});break;
+ case'theme':go('theme',{th:d.th});break;
+ case'info':{const el=document.getElementById('in-'+d.id);el.hidden=!el.hidden;b.setAttribute('aria-expanded',!el.hidden)}break;
+ case'ex':start({mode:'ex',id:d.id,th:EXI[d.id].th});break;
+ case'sel':ctx.sel=+d.l;render();break;
+ case'level':start({mode:'level',op:ctx.op,l:+d.l});break;
+ case'play':start({mode:d.mode,op:ctx.op,l:ctx.sel||maxLv(ctx.op)});break;
+ case'tab':start(d.n[0]==='m'?{mode:'tabmix',top:+d.n.slice(1)}:{mode:'tab',n:+d.n});break;
+ case'lesson':go('lesson',{id:d.id});break;
+ case'lplay':start({mode:'lesson',id:d.id});break;
+ case'daily':start({mode:'daily'});break;
+ case'key':press(d.k);break;
+ case'skip':if(G&&!G.lock){G.input='';wrong(false)}break;
+ case'end':finish();break;
+ case'freeze':if(G&&!G.lock&&!G.frozen&&G.fz>0){G.fz--;G.frozen=true;G.frozenAt=Date.now()-G.qt;b.textContent=`Temps figé (${G.fz})`}break;
+ case'quit':{const c=G&&G.cfg;G=null;go(c&&c.mode==='ex'?'theme':c&&c.op&&c.mode!=='daily'?'op':c&&c.mode==='lesson'?'lessons':c&&(c.mode==='tab'||c.mode==='tabmix')?'tables':'home',{op:c&&c.op,th:c&&c.th})}break;
+ case'replay':{const c=Object.assign({},lastCfg);if(d.next)c.l++;start(c)}break;
+ case'tog':S.set[d.k]=!S.set[d.k];save();render();break;
+ case'goal':S.set.goal=+d.g;save();render();break;
+ case'copy':{const t=document.getElementById('bk');t.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));t.select();
+  const m=document.getElementById('bkmsg');try{navigator.clipboard.writeText(t.value).then(()=>m.textContent='Code copié.',()=>m.textContent='Code affiché : sélectionnez-le et copiez-le.')}catch(_){m.textContent='Code affiché : sélectionnez-le et copiez-le.'}}break;
+ case'restore':{const m=document.getElementById('bkmsg');try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('bk').value.trim()))));if(!o.tot)throw 0;S=Object.assign(DEF(),o);save();m.textContent='Progression restaurée.'}catch(_){m.textContent='Code invalide.'}}break;
+ case'reset':if(ctx.confirm){S=DEF();save();go('home')}else{ctx.confirm=true;render()}break;
+ }});
+document.addEventListener('keydown',e=>{if(view!=='game'||!G)return;const k=e.key;
+ if(/^[0-9]$/.test(k))press(k);else if(k==='Backspace')press('⌫');else if(k==='Enter')press('ok');else if(k==='-')press('−');else if(k===','||k==='.')press(',');else if(k==='Escape')document.querySelector('[data-act=quit]').click();else return;e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.__CE={gen,LESSONS,R,THEMES};
+render();
+}
+</script>
+<a id="clubHome" href="/" aria-label="Retour au Club des curieux" style="position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));right:12px;z-index:2147483000;display:flex;align-items:center;gap:5px;padding:10px 15px 10px 12px;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92"><span style="color:#f2b100;font-size:15px">★</span>Club</a></body>
+</html>
