@@ -1,4 +1,4 @@
-const V='club-27b2a60a51',PRE=["/", "/index.html", "/manifest.json", "/apps/brevet.html", "/apps/calcul.html", "/apps/gwg.html", "/apps/hanzi.html", "/apps/maths.html", "/apps/nsi.html", "/apps/premiere.html", "/apps/strokes.js", "/apps/virgule.html", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"];
+const V='club-0bccb0eaf6',PRE=["/", "/index.html", "/manifest.json", "/apps/brevet.html", "/apps/calcul.html", "/apps/gwg.html", "/apps/hanzi.html", "/apps/maths.html", "/apps/nsi.html", "/apps/premiere.html", "/apps/strokes.js", "/apps/virgule.html", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('club-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

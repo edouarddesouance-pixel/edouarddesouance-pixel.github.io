@@ -116,7 +116,7 @@ function kid(id){const k=KIDS.find(x=>x.id===id),st=streak(id),dn=S.days[id][tod
  A.innerHTML=`<main style="--c:${k.c}"><button class="back" data-go="home">← Le tableau de famille</button>
  <section class="card hero${k.tri?' tri':''}"><div class="row"><div class="big">${st.n}</div><div><h1 style="font-size:30px">${k.n}</h1><p class="mut">jour${st.n>1?'s':''} d'affilée</p></div></div><span class="wk">${week(id).map(w=>`<i class="${w.d?'d':w.j?'j':''}${w.t?' t':''}"></i>`).join('')}</span></section>
  <section class="card"><h2>Ma séance du jour · ${k.min} min</h2><p class="mut">Choisis une de tes applis, fais ta séance, puis reviens ici la valider.</p>
- ${k.apps.map(a=>`<a class="app" href="${a[2]}"><span class="ic">${a[3]}</span><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span></a>`).join('')}
+ ${k.apps.map(a=>`<a class="app" href="${a[2]}?k=${k.id}"><span class="ic">${a[3]}</span><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span></a>`).join('')}
  ${k.apps.filter(a=>a[4]).map(a=>`<p class="mut">Pour envoyer une photo de copie ou demander un exercice inédit à Claude : <a href="${a[4]}" target="_blank" rel="noopener">${esc(a[0])} avec Claude</a> (s'ouvre dans le navigateur).</p>`).join('')}<div class="surp"><b>Surprise du jour</b><br>${esc(surprise(id))}</div>
  <button class="btn" data-done="${id}"${dn?' disabled':''}>${dn?'✓ Séance validée':'J\'ai fini ma séance'}</button>
  ${dn?`<button class="btn ghost" data-undo="${id}">Annuler (erreur)</button>`:''}</section>
