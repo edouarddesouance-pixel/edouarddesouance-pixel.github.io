@@ -42,6 +42,8 @@
   /* ---------- 2. Claude en direct ---------- */
   var KEY = 'club-ai-key', API = 'https://api.anthropic.com/v1/messages', MAXIMG = 5;
   var MODELS = { quick: 'claude-haiku-5-5', 'default': 'claude-sonnet-5-5', complex: 'claude-opus-5-5' };
+  /* versions des applis dans Claude : la correction y passe par l'abonnement (utilisées tant qu'aucune clé n'est saisie) */
+  var CLAUDE = { maths: 'https://claude.ai/artifact/CvAKoJH8emXERL1MNDuDDY', premiere: 'https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72', copie: 'https://claude.ai/artifact/UfwC8WQUqkgW98YfLE87as' };
   var key = function () { return (raw.get(KEY) || '').trim() };
   var err = function (code, message, text) { var e = { code: code, message: String(message || code) }; if (text) e.text = text; return e };
 
@@ -184,12 +186,12 @@
   function settingsHTML() {
     var on = !!key();
     return '<div id="clubAI" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:2px solid var(--line)">'
-      + '<label class="lb" for="clubKey">Correction des copies par Claude</label>'
-      + '<p class="mut" id="clubAIst" role="status">' + (on ? '✓ Activée sur cet appareil.' : 'Pas encore activée sur cet appareil.') + '</p>'
+      + '<label class="lb" for="clubKey">Correction par Claude dans l\'appli (facultatif)</label>'
+      + '<p class="mut" id="clubAIst" role="status">' + (on ? '✓ Clé enregistrée : la correction se fait dans l\'appli.' : 'Sans clé : la correction des copies s\'ouvre dans Claude, avec l\'abonnement.') + '</p>'
       + '<input id="clubKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (on ? 'Coller une nouvelle clé pour la remplacer' : 'Coller ici la clé API Anthropic (sk-ant-…)') + '" style="' + FIELD + '">'
       + '<button class="btn ghost" type="button" data-club-ai="save">' + (on ? 'Tester la clé' : 'Enregistrer et tester') + '</button>'
       + (on ? '<button class="btn ghost" type="button" data-club-ai="del">Supprimer la clé de cet appareil</button>' : '')
-      + '<p class="mut">La clé se crée sur console.anthropic.com : c\'est un compte séparé de l\'abonnement Claude, payé à l\'usage. Elle reste sur cet appareil. Elle sert à corriger les copies en photo, à créer des exercices inédits et au tuteur.</p></div>';
+      + '<p class="mut">Avec une clé API Anthropic (console.anthropic.com, compte séparé de l\'abonnement, payé à l\'usage), les copies en photo, les exercices inédits et le tuteur fonctionnent sans quitter l\'appli. La clé reste sur cet appareil.</p></div>';
   }
   var FR = {
     not_granted: 'Clé refusée par Anthropic : vérifie qu\'elle est complète et toujours active.',
@@ -202,13 +204,13 @@
     catch (e) { return { ok: false, msg: FR[e.code] || ('Le test a échoué (' + e.message + ').') } }
     try { await run('Réponds seulement : OK', { modelTier: 'complex', cache: false }) }
     catch (e) { return { ok: false, msg: FR[e.code] || ('La clé fonctionne, mais pas le modèle de correction (' + e.message + ').') } }
-    return { ok: true, msg: '✓ Clé valide : la correction par Claude est active sur cet appareil.' };
+    return { ok: true, msg: '✓ Clé valide : la correction se fait maintenant dans l\'appli.' };
   }
   document.addEventListener('click', async function (e) {
     var b = e.target.closest && e.target.closest('[data-club-ai]'); if (!b) return;
     var box = document.getElementById('clubAI'), inp = document.getElementById('clubKey');
     var say = function (t) { var s = document.getElementById('clubAIst'); if (s) s.textContent = t };
-    if (b.dataset.clubAi === 'del') { raw.del(KEY); box.outerHTML = settingsHTML(); say('Clé supprimée de cet appareil.'); return }
+    if (b.dataset.clubAi === 'del') { raw.del(KEY); box.outerHTML = settingsHTML(); say('Clé supprimée : la correction des copies s\'ouvre de nouveau dans Claude.'); return }
     var v = (inp.value || '').replace(/\s+/g, '');
     if (v) {
       if (v.indexOf('sk-ant-') !== 0) return say('Cela ne ressemble pas à une clé Anthropic : elle commence par « sk-ant- ».');
@@ -219,5 +221,12 @@
     box.outerHTML = settingsHTML(); say(r.msg);
   });
 
-  window.clubAI = { on: function () { return !!key() }, settingsHTML: settingsHTML };
+  window.clubAI = {
+    on: function () { return !!key() }, settingsHTML: settingsHTML, claude: CLAUDE,
+    /* lien d'une appli dans le menu d'un enfant : « Ma copie en photo » s'ouvre dans Claude tant qu'il n'y a pas de clé */
+    link: function (a, k) {
+      if (a[2] === '/apps/copie.html' && !key()) return 'href="' + CLAUDE.copie + '" target="_blank" rel="noopener"';
+      return 'href="' + a[2] + '?k=' + k.id + '"';
+    }
+  };
 })();

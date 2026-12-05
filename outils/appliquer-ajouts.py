@@ -8,7 +8,7 @@ remplacés par ceux de l'artefact. club.js et apps/copie.html vivent dans ce dé
 Ce que fait le script (sans effet si c'est déjà fait) :
  1. charge /club.js dans chaque page : une sauvegarde par enfant + Claude en direct (clé API d'un parent) ;
  2. page d'accueil : lien ?k=<enfant> vers les applis, entrée « Ma copie en photo », réglage de la clé ;
- 3. Prépa Maths et Prépa Première : message adapté quand la clé n'est pas encore saisie ;
+ 3. Prépa Maths et Prépa Première : sans clé, bouton vers la version Claude pour la photo de copie ;
  4. Virgule : plus de test de départ, un nouveau profil part d'un niveau moyen ;
  5. service worker : club.js et copie.html dans le cache hors ligne, nouvelle version.
 """
@@ -32,13 +32,14 @@ for p in pages:
     t = rd(p)
     if TAG not in t: t = sub(t, MAN, TAG + MAN, p)
     if p in ('apps/maths.html', 'apps/premiere.html'):
-        t = sub(t, "ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté.",
-                "ne sont pas encore activés sur cet appareil : un parent doit enregistrer la clé dans « Réglages parents », sur la page d'accueil du Club.", p)
+        url = {'apps/maths.html': 'https://claude.ai/artifact/CvAKoJH8emXERL1MNDuDDY', 'apps/premiere.html': 'https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72'}[p]
+        t = sub(t, "ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté. ${noClaude}</p>`",
+                "se font dans la version Claude de l'appli, avec le compte connecté sur cette tablette. ${noClaude}</p><a class=\"file club-photo\" href=\"" + url + "\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;padding:6px 12px;text-align:center\">Prendre ma copie en photo : ouvrir dans Claude</a>`", p)
     if p == 'apps/virgule.html':
         # pas de test de départ : un nouveau profil part d'un niveau moyen (6e et 5e tenues pour connues, à vérifier ; on apprend à partir de la 4e)
         t = sub(t, 'screens.home = function () {', "screens.home = function () { if (P && !P.placed && P.stats.sessions === 0) { const r0 = {}; ['O', 'C', 'G'].forEach(k => [6, 5].forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); save(); }", 'virgule niveau moyen')
     if p == 'index.html':
-        t = sub(t, '<a class="app" href="${a[2]}">', '<a class="app" href="${a[2]}?k=${k.id}">', 'lien enfant')
+        t = sub(t, '<a class="app" href="${a[2]}">', """<a class="app" ${window.clubAI?clubAI.link(a,k):'href="'+a[2]+'"'}>""", 'lien enfant')
         t = sub(t, 'const BADGES=', "const COPIE=['Ma copie en photo','Toutes les matières, corrigée par Claude','/apps/copie.html','✎'];KIDS.forEach(k=>k.apps.push(COPIE));const BADGES=", 'menu copie')
         t = sub(t, '<p class="mut">Tableau gardé sur cette tablette.</p>', '<p class="mut">Tableau gardé sur cette tablette.</p>${window.clubAI?clubAI.settingsHTML():\'\'}', 'réglages')
         t = sub(t, '${k.apps.filter(a=>a[4]).map(', '${(window.clubAI&&clubAI.on()?[]:k.apps.filter(a=>a[4])).map(', 'lien Claude')
