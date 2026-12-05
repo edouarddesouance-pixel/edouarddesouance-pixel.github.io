@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <meta charset="utf-8">
@@ -610,7 +610,7 @@ function renderQuestion(){
   var o=cur.list[cur.i],x=o.x,sub=Q[o.k];
   cur.answered=false;
   cur.opts=shuffle(x.o.map(function(t,idx){return {t:t,ok:idx===0};}));
-  var h='<div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta"><span class="pill">'+esc(sub.name)+'</span><span>Question '+(cur.i+1)+"/"+cur.list.length+'</span><span class="score">Score '+cur.score+'</span></div>';
+  var h='<div class="actions"><button class="ghost" data-act="home">← Changer de matière</button></div><div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta"><span class="pill">'+esc(sub.name)+'</span><span>Question '+(cur.i+1)+"/"+cur.list.length+'</span><span class="score">Score '+cur.score+'</span></div>';
   h+='<p class="qtext" id="qtext">'+esc(x.q)+'</p><div class="opts" id="opts">';
   cur.opts.forEach(function(op,idx){h+='<button class="opt" data-i="'+idx+'">'+esc(op.t)+'</button>';});
   h+='</div><div id="after" aria-live="polite"></div></div>';

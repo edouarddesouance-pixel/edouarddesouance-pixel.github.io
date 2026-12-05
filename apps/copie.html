@@ -152,7 +152,7 @@ $('#go').addEventListener('click',async()=>{if(busy||!SMP)return;
  try{const r=await SMP.json(prompt(mat,cl,type,prec,files.length),{modelTier:'default',images:files.slice(),signal:ctl.signal,cache:false});
   if(!r||typeof r!=='object'||Array.isArray(r))throw{code:'invalid_json'};
   const x={d:new Date().toLocaleDateString('fr-FR'),mat,cl,type,r};
-  if(r.lisible!==false){H.unshift(x);H=H.slice(0,8);ls.set(hk(),JSON.stringify(H));hist();files=[];thumbs();$('#prec').value=''}
+  if(r.lisible!==false){H.unshift(x);H=H.slice(0,8);ls.set(hk(),JSON.stringify(H));hist();files=[];thumbs();$('#prec').value='';try{window.clubLog&&clubLog.done()}catch(e){}}
   render(x,true)}
  catch(e){const c=e&&e.code;show('#err',c in MSG?MSG[c]:'La correction a échoué. Vérifie la connexion, puis réessaie.')}
  finally{setBusy(false)}});

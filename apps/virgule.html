@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <meta charset="utf-8">
@@ -2385,6 +2385,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
   function load() {
     try { const s = localStorage.getItem(KEY); if (s) DB = JSON.parse(s); localStorage.setItem(KEY + '.t', '1'); }
     catch (e) { storageOK = false; }
+    if (window.clubKid) { /*club-profil*/ if (!DB.profiles.length) { const p0 = E.newProfile(window.clubKid.n, '🦊'); DB.profiles.push(p0); DB.cur = p0.id; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* rien */ } } else if (!DB.cur && DB.profiles.length === 1) DB.cur = DB.profiles[0].id; }
     P = DB.profiles.find(p => p.id === DB.cur) || null;
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* facultatif */ }
   }
@@ -2476,7 +2477,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
     if (due) return `${plural(due, 'notion')} à revoir aujourd'hui, pour ne rien oublier.`;
     return 'Prêt pour la séance du jour ? Une dizaine de questions, pas plus.';
   }
-  screens.home = function () {
+  screens.home = function () { if (P && P.stats.q === 0 && P.xp === 0) { const known = { 'Sixième': [], 'Cinquième': [6], 'Quatrième': [6, 5], 'Troisième': [6, 5, 4], 'Seconde': [6, 5, 4], 'Première': [6, 5, 4], 'Terminale': [6, 5, 4] }[(window.clubKid || {}).cl] || [6, 5], tag = 'auto:' + known.join(''); if (P.auto !== tag) { P.sk = {}; const r0 = {}; ['O', 'C', 'G'].forEach(k => known.forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); P.auto = tag; save(); } }
     if (!P) return go('profiles');
     const day = E.today(), c = E.counts(P), g = E.grid(P), d = P.days[day], due = E.dueList(P, day).length, nb = Object.keys(P.badges).length;
     const needTest = !P.placed && P.stats.sessions === 0;

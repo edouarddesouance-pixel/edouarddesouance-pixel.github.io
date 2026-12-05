@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<html lang="fr"><head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d">
 <title>Prépa Première</title>
@@ -1322,7 +1322,7 @@ const fresh=()=>({v:1,ts:0,g:{},days:{},errs:[],tags:{},red:{},trap:{},gp:[],dia
 const migrate=()=>{if(!S.dsm||typeof S.dsm!=='object')S.dsm={};if(!S.diagm)S.diagm={};if(!S.py)S.py={};if(S.ds&&!S.dsm.ma)S.dsm.ma=S.ds;S.ds=null;if(S.diag&&!S.diagm.ma)S.diagm.ma=S.diag;S.diag=0;if(!S.sr||typeof S.sr!=='object')S.sr={};if(!S.fi)S.fi={};if(!S.srm){for(const e of S.errs||[]){if(!GALL[e.g])continue;const k=GALL[e.g].bank?'q:'+e.g+':'+e.s:'g:'+e.g;if(!S.sr[k])S.sr[k]={st:0,due:dkey(),l:e.l||1}}S.srm=1}setSubj(S.subj||Object.keys(SUBJ)[0])};
 let S=fresh();
 try{const x=JSON.parse(localStorage.getItem('pm1')||'null');if(x&&x.v===1)S=Object.assign(fresh(),x)}catch(e){}
-migrate();
+migrate();if(!S.subj&&window.clubKid){const c0=Object.values(SUBJ).find(x=>x.n===window.clubKid.cl);if(c0){S.subj=c0.k;setSubj(c0.k)}}/*club-classe*/
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'accueil',mode=null,Q=null,SMP=null,smpDone=!window.claude,imgOK=false,imgDone=false,imgMax=5,genBusy=false,stDoc=null,suiviDoc=null,chain=Promise.resolve(),saveT=null,sync='Progression gardée sur cet appareil',parent=null;
 const today=()=>S.days[dkey()]||{q:0,ok:0,tr:0,rd:0,ms:0};
 const day=()=>S.days[dkey()]||(S.days[dkey()]={q:0,ok:0,tr:0,rd:0,ms:0});
@@ -1336,7 +1336,7 @@ const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:
 function chkImg(){if(!SMP)return;imgDone=false;SMP.limits().then(l=>{imgOK=!!(l&&l.images);if(imgOK&&l.images.maxCount)imgMax=l.images.maxCount}).catch(()=>{imgOK=false}).then(()=>{imgDone=true;render()})}
 function photoUI(id,info,label,noClaude,noImg){
  if(!smpDone)return `<p class="hint">Connexion à Claude en cours…</p>`;
- if(!SMP)return `<p class="note">La correction par Claude et l'envoi de photos ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté. ${noClaude}</p>`;
+ if(!SMP)return `<p class="note">La correction par Claude et l'envoi de photos se font dans la version Claude de l'appli, avec le compte connecté sur cette tablette. ${noClaude}</p><a class="file club-photo" href="https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 12px;text-align:center">Prendre ma copie en photo : ouvrir dans Claude</a>`;
  if(imgOK)return `<label class="file"><input type="file" id="${id}" accept="image/*" multiple><span>${label}</span></label><p class="hint" id="${info}"></p>`;
  if(!imgDone)return `<p class="hint">Vérification de l'envoi de photos…</p>`;
  return `<p class="note">L'envoi de photos à Claude n'est pas disponible sur cet écran. ${noImg}</p><button class="ghost" data-act="imgchk">Vérifier à nouveau</button>`}
@@ -1608,7 +1608,7 @@ function tutProb(){const p=findP(mode.id),src=f=>p.g?p[f]:plain(p[f]);openTutor(
 function tutPy(){const p=PYX.find(x=>x.id===mode.id),o=mode.out;openTutor({title:p.t,chips:['Mon programme ne passe pas un test, pourquoi ?','Je ne sais pas par où commencer','Explique-moi l\'erreur affichée'],text:`Exercice de programmation Python : ${strip(p.e)}\nFonction attendue : ${p.fn}\nTests : ${p.tests.map(t=>`${p.fn}(${t[0].map(x=>JSON.stringify(x)).join(', ')}) doit renvoyer ${JSON.stringify(t[1])}`).join(' ; ')}\n\nCode actuel de l'élève :\n${mode.code}\n${o?`\nRésultat de la dernière exécution : ${o.err?o.err:o.res.map((r,i)=>`test ${i+1} ${r[0]?'réussi':'échoué (obtenu '+r[1]+')'}`).join(', ')}`:''}`,ref:p.sol})}
 
 // ---------- Python ----------
-const PYV='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const PYV=location.origin+'/pyodide/';
 const HARN=['import json, sys, io','_out = io.StringIO()','_old = sys.stdout','sys.stdout = _out','_res = []','_err = None','ns = {}','try:','    exec(SRC, ns)','except Exception as e:','    _err = type(e).__name__ + " : " + str(e)','tests = json.loads(TESTS)','def _close(a, b):','    if isinstance(b, float) or isinstance(a, float):','        try:','            return abs(a - b) <= 1e-6 * max(1, abs(b))','        except Exception:','            return False','    if isinstance(b, list) and isinstance(a, (list, tuple)):','        return len(a) == len(b) and all(_close(x, y) for x, y in zip(a, b))','    return a == b','if _err is None:','    if FN not in ns:','        _err = "La fonction " + FN + " n\'est pas définie."','    else:','        for args, exp in tests:','            try:','                got = ns[FN](*args)','                _res.append([_close(got, exp), repr(got)])','            except Exception as e:','                _res.append([False, type(e).__name__ + " : " + str(e)])','sys.stdout = _old','json.dumps({"err": _err, "res": _res, "out": _out.getvalue()[-2000:]})'].join('\n');
 let pyW=null,pyReady=false;
 function pyWorker(){const src=`importScripts(${JSON.stringify(PYV+'pyodide.js')});let py=null;const H=${JSON.stringify(HARN)};onmessage=async e=>{try{if(!py){py=await loadPyodide({indexURL:${JSON.stringify(PYV)}});postMessage({ready:true})}py.globals.set('SRC',e.data.code);py.globals.set('TESTS',e.data.tests);py.globals.set('FN',e.data.fn);postMessage({r:py.runPython(H)})}catch(err){postMessage({err:String(err&&err.message||err).slice(-600)})}}`;

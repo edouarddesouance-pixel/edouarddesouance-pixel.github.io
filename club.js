@@ -1,7 +1,9 @@
 /* Le Club des curieux : script commun à toutes les pages du site.
    1. Une sauvegarde par enfant dans chaque appli (clés localStorage préfixées kid:<enfant>:).
-   2. Claude en direct, sans passer par claude.ai : correction des copies en photo, exercices inédits, tuteur.
-      La clé API est saisie par un parent dans « Réglages parents » et reste sur l'appareil. */
+   2. Journal d'activité (temps actif, séances terminées) et validation automatique de la journée.
+   3. Bouton « Retour » commun, boutons flottants, corrections de lisibilité.
+   4. Claude en direct si un parent saisit une clé API ; sinon la correction s'ouvre dans Claude.
+   5. Réglages parents : sauvegarde globale des progressions, lien vers le suivi. */
 (function () {
   'use strict';
   var P = Storage.prototype, G = P.getItem, S = P.setItem, R = P.removeItem, L = null;
@@ -14,8 +16,8 @@
 
   /* ---------- 1. une sauvegarde par enfant ---------- */
   var KIDS = {
-    paul: ['Paul', 'Sixième', '#0055a4'], thais: ['Thaïs', 'Quatrième', '#e3542c'],
-    brune: ['Brune', 'Troisième', '#c23b6e'], gaspard: ['Gaspard', 'Première', '#0f8a74']
+    paul: ['Paul', 'Sixième', '#0055a4', 15], thais: ['Thaïs', 'Quatrième', '#e3542c', 15],
+    brune: ['Brune', 'Troisième', '#c23b6e', 15], gaspard: ['Gaspard', 'Première', '#0f8a74', 20]
   };
   var kid = null;
   try {
@@ -37,7 +39,79 @@
       if (b && b.lastChild && b.lastChild.nodeType === 3) b.lastChild.textContent = 'Club · ' + KIDS[kid][0];
     });
   }
-  window.clubKid = kid ? { id: kid, n: KIDS[kid][0], cl: KIDS[kid][1], c: KIDS[kid][2] } : null;
+  window.clubKid = kid ? { id: kid, n: KIDS[kid][0], cl: KIDS[kid][1], c: KIDS[kid][2], min: KIDS[kid][3] } : null;
+
+  /* ---------- journal d'activité, validation automatique de la journée ----------
+     club-log : temps actif et séances terminées, par jour, par enfant et par appli (lu par la page parents).
+     La journée est validée quand une séance est terminée ET que le temps prévu sur la carte est atteint. */
+  var LOGK = 'club-log', AUTOK = 'club-auto';
+  var day = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) };
+  var json = function (k, dflt) { try { var x = JSON.parse(raw.get(k) || 'null'); return x == null ? dflt : x } catch (e) { return dflt } };
+  var readLog = function () { var x = json(LOGK, null); return x && x.v === 1 && x.d ? x : { v: 1, d: {} } };
+  var appId = inApp ? location.pathname.slice(6).replace(/\.html$/, '') : null;
+  function toast(msg) {
+    var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = msg;
+    d.style.cssText = 'position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483001;max-width:90vw;padding:12px 18px;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center';
+    (document.body || document.documentElement).appendChild(d); setTimeout(function () { d.remove() }, 5000);
+  }
+  if (inApp && kid && L) {
+    var active = 0, mark = 0, lastTouch = Date.now();
+    var bump = function (sec, ses) {
+      var x = readLog(), t = day(), a = (x.d[t] = x.d[t] || {}), u = (a[kid] = a[kid] || {}), e = (u[appId] = u[appId] || { s: 0, n: 0 });
+      e.s += sec; e.n += ses;
+      var ks = Object.keys(x.d).sort(); while (ks.length > 120) delete x.d[ks.shift()];
+      raw.set(LOGK, JSON.stringify(x));
+      var tot = 0, n = 0; Object.keys(u).forEach(function (k) { tot += u[k].s; n += u[k].n });
+      if (n < 1 || tot < KIDS[kid][3] * 60) return;
+      var F = json('fam1', null); if (F && F.days && F.days[kid] && F.days[kid][t]) return;
+      var p = json(AUTOK, []); if (!Array.isArray(p)) p = [];
+      if (p.some(function (o) { return o && o.k === kid && o.d === t })) return;
+      p.push({ k: kid, d: t }); raw.set(AUTOK, JSON.stringify(p));
+      toast('★ Séance du jour validée, ' + KIDS[kid][0] + ' !');
+    };
+    ['pointerdown', 'keydown', 'scroll', 'input'].forEach(function (ev) { addEventListener(ev, function () { lastTouch = Date.now() }, { passive: true, capture: true }) });
+    var tick = function (sec) { active += sec; bump(sec, 0) };
+    setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - lastTouch < 60000) tick(15) }, 15000);
+    /* une séance compte si l'écran de fin apparaît après au moins 90 secondes de travail */
+    var done = function () { if (active - mark < 90) return false; mark = active; bump(0, 1); return true };
+    window.clubLog = { done: done, add: tick };
+    var END = { maths: '.hero.end', premiere: '.hero.end', virgule: '.card.center .stats3', calcul: '[data-act="replay"]', gwg: '[data-act="again"]', hanzi: '.stack .btn[data-go="home"]', brevet: '[data-act="again"]' };
+    addEventListener('DOMContentLoaded', function () {
+      var sel = END[appId]; if (!sel) return; var shown = false, tm = 0;
+      new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(function () { var on = !!document.querySelector(sel); if (on && !shown) done(); shown = on }, 300) })
+        .observe(document.body, { childList: true, subtree: true });
+    });
+  }
+  var onHome = !inApp && /^\/(index\.html)?$/.test(location.pathname);
+  if (onHome && L) {
+    /* journées validées dans les applis : reportées dans le tableau de famille avant que la page ne le lise */
+    var pend = json(AUTOK, []);
+    if (Array.isArray(pend) && pend.length) {
+      var F = json('fam1', null); if (!F || F.v !== 1) F = { v: 1, ts: 0, days: {} }; F.days = F.days || {};
+      var cel = null, chg = false, t0 = day();
+      pend.forEach(function (o) {
+        if (!o || !KIDS[o.k] || !/^\d{4}-\d\d-\d\d$/.test(o.d)) return;
+        var D = (F.days[o.k] = F.days[o.k] || {}); if (D[o.d]) return;
+        if (o.d === t0 && o.k === kid && !cel) { cel = o.k; return }   // l'enfant qui revient voit sa fête
+        D[o.d] = 1; chg = true;
+      });
+      if (chg) { F.ts = Date.now(); raw.set('fam1', JSON.stringify(F)) }
+      raw.del(AUTOK);
+      if (cel) addEventListener('DOMContentLoaded', function () {
+        var c = document.querySelector('[data-k="' + cel + '"]'); if (!c) return; c.click();
+        var b = document.querySelector('[data-done="' + cel + '"]:not([disabled])'); if (b) b.click();
+      });
+    }
+    /* nouvelle version installée : la page d'accueil se recharge une fois */
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      var rl = false; navigator.serviceWorker.addEventListener('controllerchange', function () { if (!rl) { rl = true; location.reload() } });
+    }
+    /* tracés de Hanzi (1,2 Mo) : mis en cache quand le menu de l'enfant contient l'appli */
+    document.addEventListener('click', function (e) {
+      if (!(e.target.closest && e.target.closest('[data-k]'))) return;
+      setTimeout(function () { if (document.querySelector('a.app[href^="/apps/hanzi.html"]') && navigator.onLine) fetch('/apps/strokes.js').catch(function () {}) }, 400);
+    });
+  }
 
   /* ---------- bouton « Retour » commun à toutes les applis ----------
      Remonte d'un cran : ferme la fenêtre ouverte, sinon actionne le bouton retour de l'écran,
@@ -78,12 +152,46 @@
         setTimeout(function () { if (sig() !== before) busy = false; else next() }, 350);
       })();
     }
-    var st = document.createElement('style'); st.textContent = '#clubBack:focus-visible,#clubHome:focus-visible{outline:3px solid #f2b100;outline-offset:2px}'; document.head.appendChild(st);
+    /* lisibilité : corrections propres à chaque appli (contrastes, zoom, cases à cocher) */
+    var FIX = {
+      virgule: '.btn{background:#c8440c;box-shadow:0 4px 0 #9a3412}',
+      hanzi: ':root:not([data-theme=dark]){--mute:#655c52}',
+      gwg: '.t-base .tl{color:#fff}',
+      brevet: '.check{display:inline-flex;align-items:center;gap:8px;min-height:44px}.check input{width:26px;height:26px}.links .btn{min-height:44px;display:inline-flex;align-items:center}'
+    };
+    var st = document.createElement('style');
+    st.textContent = (FIX[appId] || '') + '#clubBack,#clubHome{min-height:44px;box-sizing:border-box;transition:bottom .15s}#clubBack:focus-visible,#clubHome:focus-visible{outline:3px solid #f2b100;outline-offset:2px}@media (prefers-reduced-motion:reduce){#clubBack,#clubHome{transition:none}}';
+    document.head.appendChild(st);
+    var mv = document.querySelector('meta[name=viewport]');
+    if (mv && /user-scalable\s*=\s*no|maximum-scale/.test(mv.content)) mv.content = 'width=device-width,initial-scale=1,viewport-fit=cover';
+    var hm = document.getElementById('clubHome');
+    if (hm) { hm.removeAttribute('aria-label'); hm.title = 'Retour au Club des curieux'; if (hm.firstElementChild) hm.firstElementChild.setAttribute('aria-hidden', 'true') }
     var b = document.createElement('button'); b.id = 'clubBack'; b.type = 'button'; b.setAttribute('aria-label', 'Retour à l\'écran précédent');
     b.style.cssText = 'position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:10px 15px 10px 12px;border:0;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;cursor:pointer';
     b.innerHTML = '<span aria-hidden="true" style="color:#f2b100;font-size:20px;line-height:.7">‹</span>Retour';
     b.addEventListener('click', function (ev) { ev.stopPropagation(); back() });
     document.body.appendChild(b);
+    /* les deux boutons flottants se placent là où ils recouvrent le moins de contrôles de l'appli ;
+       une marge en bas de page permet toujours de dégager, en défilant, ce qu'ils couvrent */
+    var sp = document.createElement('div'); sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'height:76px;flex:none'; document.body.appendChild(sp);
+    var OFF = [84, 140, 196, 252, 308, 364, 22];
+    var place = function () {
+      var ctl = all('button,a[href],input,select,textarea,summary,label,[role=button],[role=tab]').map(function (e) { return e.getBoundingClientRect() });
+      [b, hm].forEach(function (f) {
+        if (!f) return; var r = f.getBoundingClientRect(), h = r.height || 44, pick = OFF[0], best = Infinity;
+        OFF.some(function (o) {
+          var bot = innerHeight - o, top = bot - h, area = 0;
+          if (top < innerHeight * 0.35) return false;
+          ctl.forEach(function (q) { var w = Math.min(q.right, r.right) - Math.max(q.left, r.left), v = Math.min(q.bottom, bot) - Math.max(q.top, top); if (w > 2 && v > 2) area += w * v });
+          if (area < best) { best = area; pick = o }
+          return area === 0;
+        });
+        f.style.bottom = 'calc(' + pick + 'px + env(safe-area-inset-bottom))';
+      });
+    };
+    var pt = 0, later = function () { clearTimeout(pt); pt = setTimeout(place, 250) };
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    addEventListener('resize', later); addEventListener('scroll', later, { passive: true, capture: true }); later();
   });
 
   /* ---------- 2. Claude en direct ---------- */
@@ -230,9 +338,65 @@
 
   /* ---------- réglages parents (page d'accueil) ---------- */
   var FIELD = 'font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px';
+  /* sauvegarde globale : toutes les progressions de l'appareil dans un fichier (la clé API n'y figure pas) */
+  var BKTS = 'club-backup-ts', SEP = 'display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:2px solid var(--line)';
+  function exportData() {
+    var o = {}; for (var i = 0; i < L.length; i++) { var k = L.key(i); if (k !== KEY && k !== AUTOK) o[k] = raw.get(k) }
+    return JSON.stringify({ club: 1, date: new Date().toISOString(), keys: o });
+  }
+  function checkData(txt) { var x = JSON.parse(txt); if (!x || x.club !== 1 || !x.keys || typeof x.keys !== 'object') throw new Error('format'); return x }
+  function importData(txt) {
+    var x = checkData(txt), ks = [], n = 0; for (var i = 0; i < L.length; i++) ks.push(L.key(i));
+    ks.forEach(function (k) { if (k !== KEY) raw.del(k) });
+    Object.keys(x.keys).forEach(function (k) { if (k !== KEY && typeof x.keys[k] === 'string') { raw.set(k, x.keys[k]); n++ } });
+    return n;
+  }
+  var frDate = function (iso) { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) } catch (e) { return '' } };
+  function saveHTML() {
+    var ts = raw.get(BKTS);
+    return '<div id="clubSave" style="' + SEP + '"><span class="lb" style="font-weight:700;font-size:15px">Sauvegarde des progressions</span>'
+      + '<p class="mut" id="clubSaveSt" role="status">' + (ts ? 'Dernière sauvegarde : ' + frDate(ts) + '.' : 'Aucune sauvegarde faite depuis cette tablette.') + '</p>'
+      + '<button class="btn ghost" type="button" data-club-save="out">Enregistrer une sauvegarde</button>'
+      + '<label class="btn ghost" style="position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer">Restaurer une sauvegarde<input type="file" id="clubSaveIn" accept="application/json,.json" aria-label="Choisir un fichier de sauvegarde" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label>'
+      + '<p class="mut">Le fichier contient les progressions des quatre enfants et le tableau de famille. Range-le hors de la tablette : mail, Drive ou clé USB.</p></div>';
+  }
+  var pendingRestore = null;
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest && e.target.closest('[data-club-save]'); if (!b) return;
+    var say = function (t) { var s = document.getElementById('clubSaveSt'); if (s) s.textContent = t };
+    var a = b.dataset.clubSave;
+    if (a === 'out') {
+      var name = 'club-sauvegarde-' + day() + '.json', txt = exportData(), file = null;
+      try { file = new File([txt], name, { type: 'application/json' }) } catch (x) {}
+      var mark = function () { var now = new Date().toISOString(); raw.set(BKTS, now); say('Sauvegarde enregistrée le ' + frDate(now) + ' : ' + name) };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'Sauvegarde du Club des curieux' }); mark() } catch (x) { if (!x || x.name !== 'AbortError') say('Le partage a échoué. Réessaie.') }
+        return;
+      }
+      var u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })), l = document.createElement('a');
+      l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 4000); mark();
+    } else if (a === 'yes' && pendingRestore) {
+      try { importData(pendingRestore); pendingRestore = null; say('Progressions restaurées. La page se recharge…'); setTimeout(function () { location.reload() }, 900) }
+      catch (x) { say('La restauration a échoué : le fichier est illisible.') }
+    } else if (a === 'no') { pendingRestore = null; var box = document.getElementById('clubSave'); if (box) box.outerHTML = saveHTML() }
+  });
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'clubSaveIn' || !e.target.files[0]) return;
+    var s = document.getElementById('clubSaveSt'), rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var x = checkData(String(rd.result)); pendingRestore = String(rd.result); s.textContent = '';
+        s.appendChild(document.createTextNode('Remplacer toutes les progressions de cette tablette par celles du ' + frDate(x.date) + ' ? '));
+        [['yes', 'Oui, restaurer'], ['no', 'Annuler']].forEach(function (p) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ghost'; bt.dataset.clubSave = p[0]; bt.textContent = p[1]; bt.style.marginTop = '8px'; s.appendChild(bt) });
+      } catch (x) { s.textContent = 'Ce fichier n\'est pas une sauvegarde du Club.' }
+    };
+    rd.readAsText(e.target.files[0]); e.target.value = '';
+  });
+
   function settingsHTML() {
     var on = !!key();
-    return '<div id="clubAI" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:2px solid var(--line)">'
+    return '<div style="' + SEP + '"><a class="btn ghost" href="/parents.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Voir le suivi des enfants</a></div>'
+      + saveHTML() + '<div id="clubAI" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:2px solid var(--line)">'
       + '<label class="lb" for="clubKey">Correction par Claude dans l\'appli (facultatif)</label>'
       + '<p class="mut" id="clubAIst" role="status">' + (on ? '✓ Clé enregistrée : la correction se fait dans l\'appli.' : 'Sans clé : la correction des copies s\'ouvre dans Claude, avec l\'abonnement.') + '</p>'
       + '<input id="clubKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (on ? 'Coller une nouvelle clé pour la remplacer' : 'Coller ici la clé API Anthropic (sk-ant-…)') + '" style="' + FIELD + '">'
@@ -269,7 +433,7 @@
   });
 
   window.clubAI = {
-    on: function () { return !!key() }, settingsHTML: settingsHTML, claude: CLAUDE,
+    on: function () { return !!key() }, settingsHTML: settingsHTML, claude: CLAUDE, exportData: exportData, importData: importData,
     /* lien d'une appli dans le menu d'un enfant : « Ma copie en photo » s'ouvre dans Claude tant qu'il n'y a pas de clé */
     link: function (a, k) {
       if (a[2] === '/apps/copie.html' && !key()) return 'href="' + CLAUDE.copie + '" target="_blank" rel="noopener"';

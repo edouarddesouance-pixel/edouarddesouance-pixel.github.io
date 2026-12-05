@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi des enfants</title>
+<style>
+/* page parents : une carte par enfant, résumé d'abord, détail ensuite ; une seule teinte pour les barres */
+:root{color-scheme:light;--bg:#fbf6ec;--card:#fff;--ink:#1d2340;--mut:#5f6580;--line:#eadfca;--grid:#ece6d8;--bar:#2f4a8a;--goal:#8a6400;--gold:#f2b100}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:18px 16px 20px}
+header div,main{max-width:860px;margin:0 auto}
+header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none}
+h1{margin:4px 0 0;font-size:27px;line-height:1.15;text-wrap:balance}
+header p{margin:6px 0 0;color:#c9cde4;font-size:15px}
+main{padding:16px 16px 60px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--k);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-size:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:15px;font-weight:500;color:var(--mut)}
+h3{margin:4px 0 0;font-size:15px;color:var(--mut);font-weight:600}
+p{margin:0}.mut{color:var(--mut);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.tile b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:14px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;border:2px solid var(--line)}
+.pill.ok{background:#e4f4ea;border-color:#bfe3cc;color:#0b5c36}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12px system-ui,sans-serif;fill:var(--mut)}
+svg .v{fill:var(--ink);font-weight:700}
+svg .hit{fill:transparent;cursor:pointer}
+svg .hit:focus-visible{outline:none;stroke:var(--gold);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mut);max-width:70ch}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><a href="/">← Le Club</a><h1>Suivi des enfants</h1><p id="since">Temps actif et séances terminées, mesurés sur cette tablette.</p></div></header>
+<main id="m"></main>
+<script>
+{
+const KIDS=[['paul','Paul','Sixième','#0055a4',15],['thais','Thaïs','Quatrième','#e3542c',15],['brune','Brune','Troisième','#c23b6e',15],['gaspard','Gaspard','Première','#0f8a74',20]];
+const APPS={maths:'Prépa Maths',premiere:'Prépa Première',calcul:'Calcul Éclair',virgule:'Virgule',gwg:'Go Went Gone',hanzi:'Hanzi Éclair',brevet:'Annales du brevet',nsi:'Python en NSI',copie:'Ma copie en photo'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const J=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(e){return d}};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const back=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const fr=(d,o)=>d.toLocaleDateString('fr-FR',o);
+const mins=s=>Math.round(s/60);
+const LOG=(()=>{const x=J('club-log',null);return x&&x.v===1&&x.d?x.d:{}})(),FAM=(J('fam1',null)||{}).days||{};
+const first=Object.keys(LOG).sort()[0];
+if(first)document.getElementById('since').textContent='Temps actif et séances terminées, mesurés sur cette tablette depuis le '+fr(new Date(first+'T12:00:00'),{day:'numeric',month:'long',year:'numeric'})+'.';
+const M=document.getElementById('m');
+
+function chart(days,goal){
+ const W=560,H=170,L=30,R=52,T=16,B=34,pw=W-L-R,ph=H-T-B,max=Math.max(goal*1.25,...days.map(d=>d.min))||goal,step=max>60?30:max>30?15:10;
+ const y=v=>T+ph-ph*v/max,slot=pw/days.length,bw=Math.min(24,slot-2);
+ const wrap=el('div','chart'),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Minutes de travail par jour sur 14 jours, objectif '+goal+' minutes'});
+ for(let v=0;v<=max;v+=step){s.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--grid)','stroke-width':1}));const t=sv('text',{x:L-6,y:y(v)+4,'text-anchor':'end'});t.textContent=v;s.append(t)}
+ s.append(sv('line',{x1:L,x2:W-R,y1:y(goal),y2:y(goal),stroke:'var(--goal)','stroke-width':1}));
+ const gl=sv('text',{x:W-R+6,y:y(goal)+4,style:'fill:var(--goal);font-weight:600'});gl.textContent=goal+' min';s.append(gl);
+ const tip=el('div','tip');tip.hidden=true;
+ const top=Math.max(...days.map(d=>d.min));
+ days.forEach((d,i)=>{const cx=L+slot*i+slot/2,h=ph*d.min/max,x=cx-bw/2,y0=T+ph;
+  if(d.min>0){const r=Math.min(4,h);s.append(sv('path',{d:`M${x},${y0}V${y0-h+r}q0,${-r} ${r},${-r}H${x+bw-r}q${r},0 ${r},${r}V${y0}Z`,fill:'var(--bar)'}))}
+  if(d.min>0&&(i===days.length-1||d.min===top)){const t=sv('text',{x:cx,y:y0-h-5,'text-anchor':'middle',class:'v'});t.textContent=d.min;s.append(t)}
+  const lb=sv('text',{x:cx,y:H-18,'text-anchor':'middle'});lb.textContent=fr(d.date,{weekday:'narrow'}).toUpperCase();s.append(lb);
+  if(d.ok){const st=sv('text',{x:cx,y:H-4,'text-anchor':'middle',style:'fill:var(--goal)'});st.textContent='★';s.append(st)}
+  const hit=sv('rect',{x:L+slot*i,y:T,width:slot,height:ph+B,class:'hit',tabindex:0,role:'img','aria-label':label(d)});
+  const show=()=>{tip.textContent=label(d);tip.hidden=false;tip.style.left=(cx/W*100)+'%';tip.style.top=((y0-h-8)/H*100)+'%'},hide=()=>{tip.hidden=true};
+  hit.addEventListener('pointerenter',show);hit.addEventListener('pointerleave',hide);hit.addEventListener('focus',show);hit.addEventListener('blur',hide);hit.addEventListener('click',show);
+  s.append(hit)});
+ s.append(sv('line',{x1:L,x2:W-R,y1:T+ph,y2:T+ph,stroke:'var(--mut)','stroke-width':1}));
+ wrap.append(s,tip);return wrap}
+const label=d=>fr(d.date,{weekday:'short',day:'numeric',month:'short'})+' : '+d.min+' min, '+d.n+' séance'+(d.n>1?'s':'')+(d.ok?', journée validée':'');
+
+KIDS.forEach(([id,name,cl,color,goal])=>{
+ const days=[];for(let i=13;i>=0;i--){const date=back(i),k=dk(date),u=(LOG[k]||{})[id]||{};let s=0,n=0;for(const a in u){s+=u[a].s||0;n+=u[a].n||0}days.push({date,k,min:mins(s),n,ok:!!(FAM[id]||{})[k],apps:u})}
+ const today=days[13],week=days.slice(7),wm=week.reduce((a,d)=>a+d.min,0),wn=week.reduce((a,d)=>a+d.n,0),wok=week.filter(d=>d.ok).length;
+ const c=el('section','card');c.style.setProperty('--k',color);
+ const h=el('h2',null,name);h.append(el('small',null,cl+' · objectif '+goal+' min par jour'));if(today.ok)h.append(el('span','pill ok','✓ validé aujourd\'hui'));c.append(h);
+ if(!days.some(d=>d.min||d.n||d.ok)){c.append(el('p','mut','Pas encore de mesure : le suivi commence à la prochaine séance ouverte depuis la carte de '+name+'.'));M.append(c);return}
+ const tiles=el('div','tiles');
+ [[today.min+' min','aujourd\'hui, sur '+goal+' prévues'],[wm+' min','sur 7 jours, '+wn+' séance'+(wn>1?'s':'')+' terminée'+(wn>1?'s':'')],[wok+' / 7','jours validés sur 7 jours']].forEach(([b,t])=>{const d=el('div','tile');d.append(el('b',null,b),el('span',null,t));tiles.append(d)});
+ c.append(tiles,el('h3',null,'Minutes par jour, 14 derniers jours (★ = journée validée)'),chart(days,goal));
+ const by={};week.forEach(d=>{for(const a in d.apps){const o=by[a]||(by[a]={s:0,n:0});o.s+=d.apps[a].s||0;o.n+=d.apps[a].n||0}});
+ const rows=Object.entries(by).sort((a,b)=>b[1].s-a[1].s);
+ if(rows.length){c.append(el('h3',null,'Par appli, 7 derniers jours'));const tw=el('div','tw'),t=el('table'),hd=el('tr');
+  [['Appli',''],['Temps actif','n'],['Séances terminées','n']].forEach(([x,k])=>hd.append(el('th',k,x)));t.append(hd);
+  rows.forEach(([a,o])=>{const r=el('tr');r.append(el('td',null,APPS[a]||a),el('td','n',mins(o.s)+' min'),el('td','n',String(o.n)));t.append(r)});tw.append(t);c.append(tw)}
+ const cor=J('kid:'+id+':copie-v1',[]);
+ if(Array.isArray(cor)&&cor.length){c.append(el('h3',null,'Dernières copies corrigées dans l\'appli'));const u=el('table');cor.slice(0,3).forEach(x=>{const r=el('tr');r.append(el('td',null,String(x.d||'')),el('td',null,String(x.mat||'')),el('td','n',String((x.r&&x.r.note)||'')));u.append(r)});c.append(u)}
+ M.append(c)});
+M.append(el('p','note','Le temps actif compte les minutes où l\'enfant a touché l\'écran dans la dernière minute, appli ouverte depuis sa carte. Une séance compte quand l\'écran de fin d\'une appli s\'affiche après au moins 90 secondes de travail. La journée est validée automatiquement quand une séance est terminée et que le temps prévu est atteint ; le bouton « J\'ai fini ma séance » reste disponible. Les copies corrigées dans Claude n\'apparaissent pas ici.'));
+}
+</script>
+</body></html>
