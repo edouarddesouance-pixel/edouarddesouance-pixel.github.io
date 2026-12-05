@@ -292,7 +292,7 @@ function vQcm(){const Q=view.a;if(Q.i>=Q.qs.length){return `<div class="study"><
   return `<div class="study"><div class="row" style="margin-bottom:6px"><button class="iconb" data-go="home" aria-label="Quitter">${IC.x}</button><div class="prog"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><span class="small mute">${Q.i+1}/${Q.qs.length}</span></div>
   <div class="face">${top}${Q.pick!=null?`<div class="py" style="font-size:22px">${zh(c.h)} ${pyHtml(c)}</div><div class="small">${esc(c.f)}</div>`:''}</div><div>${opts}</div>
   <div style="margin-top:12px;min-height:54px">${Q.pick!=null?`<button class="btn" data-qnext="1">${Q.i+1<Q.qs.length?'Suivant':'Voir le résultat'}</button>`:''}</div></div>`}
-function pickQcm(o){const Q=view.a;if(Q.pick!=null)return;const q=Q.qs[Q.i];const right=q.ty==='t'?q.c.p:q.c.id;Q.pick=o;if(o===right)Q.ok++;else Q.wrong.push(q.c);render()}
+function pickQcm(o){const Q=view.a;if(Q.pick!=null)return;const q=Q.qs[Q.i];const right=q.ty==='t'?q.c.p:q.c.id;Q.pick=o;if(o===right)Q.ok++;else Q.wrong.push(q.c);speak(q.c.h);render()}
 
 /* ---------- liste ---------- */
 function vList(){const dk=S.set.deck;const q=norm(listQ);let cs=CARDS.filter(c=>c.t===dk);

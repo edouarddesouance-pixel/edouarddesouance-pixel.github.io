@@ -196,6 +196,21 @@ def t_lisibilite(br):
     check('bouton Club : nom lisible sans étiquette contradictoire', pg.get_attribute('#clubHome', 'aria-label') is None and 'Club' in pg.inner_text('#clubHome'))
     ctx.close()
 
+@group('hanzi')
+def t_hanzi(br):
+    ctx, pg = new(br)
+    ctx.add_init_script("window.__dit=[];SpeechSynthesis.prototype.speak=function(u){window.__dit.push([u.text,u.lang])};SpeechSynthesis.prototype.cancel=function(){}")
+    app(pg, 'hanzi', 'brune'); click(pg, '[data-qcm]')
+    ok = True; seen = []
+    for _ in range(10):
+        before = pg.evaluate("window.__dit.length")
+        click(pg, '.opt', wait=200)
+        dit = pg.evaluate("window.__dit.slice(-1)[0]||null"); n = pg.evaluate("window.__dit.length")
+        if n != before + 1 or not dit or dit[1] != 'zh-CN' or not re.search(r'[\u4e00-\u9fff]', dit[0]): ok = False
+        seen.append(dit and dit[0]); click(pg, '[data-qnext]', wait=200)
+    check('Hanzi : à chaque réponse cochée dans le QCM, le mot est lu en chinois (10 questions)', ok and not pg.errs, (seen, pg.errs))
+    ctx.close()
+
 @group('claude')
 def t_claude(br):
     ctx, pg = new(br, mock=mock)
@@ -251,6 +266,8 @@ def t_suivi(br):
 @group('sauvegarde')
 def t_sauvegarde(br):
     ctx, pg = new(br)
+    # même situation que Chrome sous Windows : le partage de fichiers est disponible, sans écran tactile
+    ctx.add_init_script("navigator.canShare=()=>true;navigator.share=()=>new Promise(()=>{})")
     app(pg, 'calcul', 'paul'); pg.evaluate("localStorage.setItem('t-save','un')")
     pg.goto(B + '/'); pg.evaluate("localStorage.setItem('club-ai-key','sk-ant-secret')")
     data = json.loads(pg.evaluate("clubAI.exportData()"))
@@ -258,7 +275,8 @@ def t_sauvegarde(br):
     pg.click('summary')
     with pg.expect_download() as dl: pg.click('[data-club-save="out"]')
     f = dl.value; path = os.path.join(tempfile.gettempdir(), f.suggested_filename); f.save_as(path)
-    check('bouton « Enregistrer une sauvegarde » : fichier daté téléchargé', re.match(r'club-sauvegarde-\d{4}-\d\d-\d\d\.json$', f.suggested_filename) and json.load(open(path))['club'] == 1 and 'Sauvegarde enregistrée' in pg.inner_text('#clubSaveSt'), f.suggested_filename)
+    check('bouton « Télécharger la sauvegarde » : fichier daté téléchargé, même quand le partage est disponible', re.match(r'club-sauvegarde-\d{4}-\d\d-\d\d\.json$', f.suggested_filename) and json.load(open(path))['club'] == 1 and 'Sauvegarde téléchargée' in pg.inner_text('#clubSaveSt'), (f.suggested_filename, pg.inner_text('#clubSaveSt')))
+    check('ordinateur (pas d\'écran tactile) : pas de bouton d\'envoi, seulement le téléchargement', pg.locator('[data-club-save="share"]').count() == 0)
     pg.evaluate("localStorage.setItem('kid:paul:t-save','abîmé');localStorage.setItem('kid:thais:t-neuf','x')")
     pg.set_input_files('#clubSaveIn', path); pg.wait_for_timeout(400)
     asked = 'Remplacer toutes les progressions' in pg.inner_text('#clubSaveSt')

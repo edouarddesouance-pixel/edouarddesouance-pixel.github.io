@@ -356,25 +356,30 @@
     var ts = raw.get(BKTS);
     return '<div id="clubSave" style="' + SEP + '"><span class="lb" style="font-weight:700;font-size:15px">Sauvegarde des progressions</span>'
       + '<p class="mut" id="clubSaveSt" role="status">' + (ts ? 'Dernière sauvegarde : ' + frDate(ts) + '.' : 'Aucune sauvegarde faite depuis cette tablette.') + '</p>'
-      + '<button class="btn ghost" type="button" data-club-save="out">Enregistrer une sauvegarde</button>'
+      + '<button class="btn ghost" type="button" data-club-save="out">Télécharger la sauvegarde</button>'
+      + (canSend() ? '<button class="btn ghost" type="button" data-club-save="share">Envoyer la sauvegarde (mail, Drive…)</button>' : '')
       + '<label class="btn ghost" style="position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer">Restaurer une sauvegarde<input type="file" id="clubSaveIn" accept="application/json,.json" aria-label="Choisir un fichier de sauvegarde" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label>'
       + '<p class="mut">Le fichier contient les progressions des quatre enfants et le tableau de famille. Range-le hors de la tablette : mail, Drive ou clé USB.</p></div>';
   }
+  /* envoi par la feuille de partage : proposé sur tablette et téléphone seulement (sur ordinateur, le téléchargement suffit) */
+  var saveFile = function (txt, name) { try { return new File([txt], name, { type: 'application/json' }) } catch (x) { return null } };
+  function canSend() { try { var f = saveFile('{}', 'x.json'); return !!(f && navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [f] })) } catch (x) { return false } }
   var pendingRestore = null;
   document.addEventListener('click', async function (e) {
     var b = e.target.closest && e.target.closest('[data-club-save]'); if (!b) return;
     var say = function (t) { var s = document.getElementById('clubSaveSt'); if (s) s.textContent = t };
     var a = b.dataset.clubSave;
-    if (a === 'out') {
-      var name = 'club-sauvegarde-' + day() + '.json', txt = exportData(), file = null;
-      try { file = new File([txt], name, { type: 'application/json' }) } catch (x) {}
-      var mark = function () { var now = new Date().toISOString(); raw.set(BKTS, now); say('Sauvegarde enregistrée le ' + frDate(now) + ' : ' + name) };
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'Sauvegarde du Club des curieux' }); mark() } catch (x) { if (!x || x.name !== 'AbortError') say('Le partage a échoué. Réessaie.') }
+    if (a === 'out' || a === 'share') {
+      var name = 'club-sauvegarde-' + day() + '.json', txt = exportData();
+      var mark = function (how) { var now = new Date().toISOString(); raw.set(BKTS, now); say('Sauvegarde ' + how + ' le ' + frDate(now) + ' : fichier ' + name + '.') };
+      if (a === 'share') {
+        try { await navigator.share({ files: [saveFile(txt, name)], title: 'Sauvegarde du Club des curieux' }); mark('envoyée') }
+        catch (x) { if (!x || x.name !== 'AbortError') say('L\'envoi a échoué : utilise « Télécharger la sauvegarde ».') }
         return;
       }
       var u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })), l = document.createElement('a');
-      l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 4000); mark();
+      l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 4000);
+      mark('téléchargée (dossier Téléchargements)');
     } else if (a === 'yes' && pendingRestore) {
       try { importData(pendingRestore); pendingRestore = null; say('Progressions restaurées. La page se recharge…'); setTimeout(function () { location.reload() }, 900) }
       catch (x) { say('La restauration a échoué : le fichier est illisible.') }
