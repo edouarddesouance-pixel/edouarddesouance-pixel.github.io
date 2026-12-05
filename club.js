@@ -39,6 +39,53 @@
   }
   window.clubKid = kid ? { id: kid, n: KIDS[kid][0], cl: KIDS[kid][1], c: KIDS[kid][2] } : null;
 
+  /* ---------- bouton « Retour » commun à toutes les applis ----------
+     Remonte d'un cran : ferme la fenêtre ouverte, sinon actionne le bouton retour de l'écran,
+     sinon revient à la racine de l'onglet, puis à l'accueil de l'appli, puis au Club. */
+  if (inApp) addEventListener('DOMContentLoaded', function () {
+    var vis = function (e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden' && !e.disabled };
+    var all = function (sel) { return Array.prototype.filter.call(document.querySelectorAll(sel), function (e) { return vis(e) && !e.closest('#clubBack,#clubHome') }) };
+    var NAV = 'nav,#tabs,[role=tablist]';
+    var RE = /^[\s←‹<]*(retour|quitter|back to start|fermer|annuler|changer de mati[èe]re)/i;
+    var txt = function (e) { return (e.textContent || '').trim().slice(0, 40) };
+    var sig = function () {
+      return location.hash + '|' + document.querySelectorAll('button,a,input,h1,h2,h3').length + '|' + all('h1,h2,h3').slice(0, 3).map(txt).join('/')
+        + '|' + all('nav .on,[aria-current="page"],[aria-selected="true"]').map(txt).join('/') + '|' + all('.sheet,.modal,#modal,#repd,dialog[open]').length;
+    };
+    var current = function (e) { return e.classList.contains('on') || e.getAttribute('aria-current') === 'page' || e.getAttribute('aria-selected') === 'true' };
+    var steps = [
+      function () { return all('.sheet [data-close],#modal [data-a="close"],[data-act="repx"]')[0] },
+      function () {
+        return all('button,a,[role=button]').filter(function (e) {
+          if (e.closest(NAV)) return false;
+          return e.matches('.back,[data-act="tutback"],[data-act="quit"],[data-a="quit"]') || RE.test(e.getAttribute('aria-label') || e.textContent);
+        })[0];
+      },
+      function () { var t = location.hash.slice(1); return /^[a-z]+$/.test(t) ? document.querySelector('#tabs button[data-t="' + t + '"]:not([aria-current="page"])') : null },
+      function () {
+        return all('#tabs button[data-t="accueil"],[data-act="nav"][data-v="home"],[data-go="home"],[data-act="tab"][data-k="train"],[data-view="annales"],[data-a="go"][data-s="home"]')
+          .filter(function (e) { return !current(e) })[0];
+      }
+    ];
+    var busy = false;
+    function back() {
+      if (busy) return; busy = true; var i = 0;
+      (function next() {
+        var e = null;
+        for (; i < steps.length && !e; i++) { try { e = steps[i]() } catch (x) { e = null } }
+        if (!e) { location.href = '/'; return }
+        var before = sig(); e.click();
+        setTimeout(function () { if (sig() !== before) busy = false; else next() }, 350);
+      })();
+    }
+    var st = document.createElement('style'); st.textContent = '#clubBack:focus-visible,#clubHome:focus-visible{outline:3px solid #f2b100;outline-offset:2px}'; document.head.appendChild(st);
+    var b = document.createElement('button'); b.id = 'clubBack'; b.type = 'button'; b.setAttribute('aria-label', 'Retour à l\'écran précédent');
+    b.style.cssText = 'position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:10px 15px 10px 12px;border:0;border-radius:999px;background:#1d2340;color:#fff;font:600 16px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;cursor:pointer';
+    b.innerHTML = '<span aria-hidden="true" style="color:#f2b100;font-size:20px;line-height:.7">‹</span>Retour';
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); back() });
+    document.body.appendChild(b);
+  });
+
   /* ---------- 2. Claude en direct ---------- */
   var KEY = 'club-ai-key', API = 'https://api.anthropic.com/v1/messages', MAXIMG = 5;
   var MODELS = { quick: 'claude-haiku-5-5', 'default': 'claude-sonnet-5-5', complex: 'claude-opus-5-5' };

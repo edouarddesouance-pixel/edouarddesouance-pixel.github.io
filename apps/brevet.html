@@ -610,7 +610,7 @@ function renderQuestion(){
   var o=cur.list[cur.i],x=o.x,sub=Q[o.k];
   cur.answered=false;
   cur.opts=shuffle(x.o.map(function(t,idx){return {t:t,ok:idx===0};}));
-  var h='<div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta"><span class="pill">'+esc(sub.name)+'</span><span>Question '+(cur.i+1)+"/"+cur.list.length+'</span><span class="score">Score '+cur.score+'</span></div>';
+  var h='<div class="actions"><button class="ghost" data-act="home">← Changer de matière</button></div><div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta"><span class="pill">'+esc(sub.name)+'</span><span>Question '+(cur.i+1)+"/"+cur.list.length+'</span><span class="score">Score '+cur.score+'</span></div>';
   h+='<p class="qtext" id="qtext">'+esc(x.q)+'</p><div class="opts" id="opts">';
   cur.opts.forEach(function(op,idx){h+='<button class="opt" data-i="'+idx+'">'+esc(op.t)+'</button>';});
   h+='</div><div id="after" aria-live="polite"></div></div>';

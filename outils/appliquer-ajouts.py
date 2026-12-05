@@ -10,7 +10,8 @@ Ce que fait le script (sans effet si c'est déjà fait) :
  2. page d'accueil : lien ?k=<enfant> vers les applis, entrée « Ma copie en photo », réglage de la clé ;
  3. Prépa Maths et Prépa Première : sans clé, bouton vers la version Claude pour la photo de copie ;
  4. Virgule : plus de test de départ, un nouveau profil part d'un niveau moyen ;
- 5. service worker : club.js et copie.html dans le cache hors ligne, nouvelle version.
+ 5. Brevet : bouton « Changer de matière » pendant un QCM (le bouton « Retour » commun est dans club.js) ;
+ 6. service worker : club.js et copie.html dans le cache hors ligne, nouvelle version.
 """
 import sys, os, re, json, hashlib
 OUT = sys.argv[1]
@@ -35,6 +36,10 @@ for p in pages:
         url = {'apps/maths.html': 'https://claude.ai/artifact/CvAKoJH8emXERL1MNDuDDY', 'apps/premiere.html': 'https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72'}[p]
         t = sub(t, "ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté. ${noClaude}</p>`",
                 "se font dans la version Claude de l'appli, avec le compte connecté sur cette tablette. ${noClaude}</p><a class=\"file club-photo\" href=\"" + url + "\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none;padding:6px 12px;text-align:center\">Prendre ma copie en photo : ouvrir dans Claude</a>`", p)
+    if p == 'apps/brevet.html':
+        # QCM en cours : un bouton pour revenir au choix de la matière
+        t = sub(t, """var h='<div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta">""",
+                """var h='<div class="actions"><button class="ghost" data-act="home">← Changer de matière</button></div><div class="card" style="--c:var(--'+sub.c+')"><div class="qmeta">""", 'brevet retour QCM')
     if p == 'apps/virgule.html':
         # pas de test de départ : un nouveau profil part d'un niveau moyen (6e et 5e tenues pour connues, à vérifier ; on apprend à partir de la 4e)
         t = sub(t, 'screens.home = function () {', "screens.home = function () { if (P && !P.placed && P.stats.sessions === 0) { const r0 = {}; ['O', 'C', 'G'].forEach(k => [6, 5].forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); save(); }", 'virgule niveau moyen')
