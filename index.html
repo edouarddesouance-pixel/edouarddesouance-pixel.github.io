@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d2340">
 <title>Le Club des curieux</title>
@@ -79,7 +79,7 @@ const KIDS=[
  {id:'thais',n:'Thaïs',cl:'Quatrième',c:'#e3542c',min:15,apps:[MATHS('Quatrième'),CALC,VIRG,GWG]},
  {id:'brune',n:'Brune',cl:'Troisième',c:'#c23b6e',min:15,apps:[MATHS('Troisième'),['Annales du brevet','Sujets et corrigés','/apps/brevet.html','B'],CALC,VIRG,GWG,['Hanzi Éclair','Caractères chinois','/apps/hanzi.html','字']]},
  {id:'gaspard',n:'Gaspard',cl:'Première',c:'#0f8a74',min:20,apps:[['Prépa Première','Maths, physique, NSI','/apps/premiere.html','∑','https://claude.ai/artifact/ES6LKk6GYJyR1rHYU2jy72'],['Python en NSI','Fiche de révision','/apps/nsi.html','Py'],VIRG,GWG]}];
-const COPIE=['Ma copie en photo','Toutes les matières, corrigée par Claude','/apps/copie.html','✎'];KIDS.forEach(k=>k.apps.push(COPIE));const BADGES=[[3,'3 jours'],[7,'1 semaine'],[14,'2 semaines'],[30,'1 mois'],[60,'2 mois'],[100,'100 jours']];
+const BADGES=[[3,'3 jours'],[7,'1 semaine'],[14,'2 semaines'],[30,'1 mois'],[60,'2 mois'],[100,'100 jours']];
 const SURPRISES=['Défi du jour : fais ta séance avant le goûter.','Défi du jour : explique à quelqu\'un une chose que tu as apprise.','Défi du jour : refais l\'exercice que tu as raté hier.','Défi du jour : bats ton score d\'hier.','Défi du jour : 2 minutes de plus que d\'habitude.','Défi du jour : apprends un mot nouveau et place-le au dîner.','Défi du jour : sans regarder la correction avant d\'avoir répondu.'];
 const $=s=>document.querySelector(s),A=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -109,15 +109,15 @@ function home(){const fs=famStars(),at=allToday();
  <div class="fam"><span class="stars" aria-label="${fs} étoiles sur 7">${'★'.repeat(fs)}<span style="opacity:.3">${'★'.repeat(7-fs)}</span></span><div><b>${fs}/7 étoiles cette semaine</b><br><span style="color:#c9cde4;font-size:14px">Aujourd'hui : ${at}/4 · 5 étoiles = ${esc(S.prize)}</span></div></div></div></header>
  <main><div class="kids">${KIDS.map(k=>{const st=streak(k.id),dn=S.days[k.id][today()];return `<button class="kid${k.tri?' tri':''}" style="--c:${k.c}" data-k="${k.id}"><span class="nm">${k.n}</span><span class="cl">${k.cl} · ${k.min} min</span><span class="fl">${st.n}<small>jour${st.n>1?'s':''} d'affilée</small></span><span class="wk">${week(k.id).map(w=>`<i class="${w.d?'d':w.j?'j':''}${w.t?' t':''}"></i>`).join('')}</span><span class="${dn?'done':'todo'}">${dn?'✓ Fait aujourd\'hui':'À faire aujourd\'hui'}</span></button>`}).join('')}</div>
  <p class="mut">Chaque semaine, un jour manqué est couvert par un joker (pastille hachurée) : la série continue.</p>
- <details class="card"><summary class="f" style="cursor:pointer;min-height:32px">Réglages parents</summary><label class="lb" for="pz">Récompense de la semaine (5 étoiles)</label><input id="pz" type="text" value="${esc(S.prize)}"><p class="mut">Tableau gardé sur cette tablette.</p>${window.clubAI?clubAI.settingsHTML():''}</details></main>`;
+ <details class="card"><summary class="f" style="cursor:pointer;min-height:32px">Réglages parents</summary><label class="lb" for="pz">Récompense de la semaine (5 étoiles)</label><input id="pz" type="text" value="${esc(S.prize)}"><p class="mut">Tableau gardé sur cette tablette.</p></details></main>`;
  $('#pz').addEventListener('change',e=>{S.prize=e.target.value.slice(0,80)||S.prize;save();home()})}
 
 function kid(id){const k=KIDS.find(x=>x.id===id),st=streak(id),dn=S.days[id][today()];
  A.innerHTML=`<main style="--c:${k.c}"><button class="back" data-go="home">← Le tableau de famille</button>
  <section class="card hero${k.tri?' tri':''}"><div class="row"><div class="big">${st.n}</div><div><h1 style="font-size:30px">${k.n}</h1><p class="mut">jour${st.n>1?'s':''} d'affilée</p></div></div><span class="wk">${week(id).map(w=>`<i class="${w.d?'d':w.j?'j':''}${w.t?' t':''}"></i>`).join('')}</span></section>
  <section class="card"><h2>Ma séance du jour · ${k.min} min</h2><p class="mut">Choisis une de tes applis, fais ta séance, puis reviens ici la valider.</p>
- ${k.apps.map(a=>`<a class="app" ${window.clubAI?clubAI.link(a,k):'href="'+a[2]+'"'}><span class="ic">${a[3]}</span><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span></a>`).join('')}
- ${(window.clubAI&&clubAI.on()?[]:k.apps.filter(a=>a[4])).map(a=>`<p class="mut">Pour envoyer une photo de copie ou demander un exercice inédit à Claude : <a href="${a[4]}" target="_blank" rel="noopener">${esc(a[0])} avec Claude</a> (s'ouvre dans le navigateur).</p>`).join('')}<div class="surp"><b>Surprise du jour</b><br>${esc(surprise(id))}</div>
+ ${k.apps.map(a=>`<a class="app" href="${a[2]}"><span class="ic">${a[3]}</span><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span></a>`).join('')}
+ ${k.apps.filter(a=>a[4]).map(a=>`<p class="mut">Pour envoyer une photo de copie ou demander un exercice inédit à Claude : <a href="${a[4]}" target="_blank" rel="noopener">${esc(a[0])} avec Claude</a> (s'ouvre dans le navigateur).</p>`).join('')}<div class="surp"><b>Surprise du jour</b><br>${esc(surprise(id))}</div>
  <button class="btn" data-done="${id}"${dn?' disabled':''}>${dn?'✓ Séance validée':'J\'ai fini ma séance'}</button>
  ${dn?`<button class="btn ghost" data-undo="${id}">Annuler (erreur)</button>`:''}</section>
  <section class="card"><h2>Mes badges</h2><div class="badges">${BADGES.map(b=>`<div class="bd${st.n>=b[0]?' on':''}"><span>${b[0]}</span>${b[1]}</div>`).join('')}</div></section></main>`}

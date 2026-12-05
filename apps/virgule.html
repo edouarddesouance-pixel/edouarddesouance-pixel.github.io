@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <meta charset="utf-8">
@@ -2476,7 +2476,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
     if (due) return `${plural(due, 'notion')} à revoir aujourd'hui, pour ne rien oublier.`;
     return 'Prêt pour la séance du jour ? Une dizaine de questions, pas plus.';
   }
-  screens.home = function () { if (P && !P.placed && P.stats.sessions === 0) { const r0 = {}; ['O', 'C', 'G'].forEach(k => [6, 5].forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); save(); }
+  screens.home = function () {
     if (!P) return go('profiles');
     const day = E.today(), c = E.counts(P), g = E.grid(P), d = P.days[day], due = E.dueList(P, day).length, nb = Object.keys(P.badges).length;
     const needTest = !P.placed && P.stats.sessions === 0;

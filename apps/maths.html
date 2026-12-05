@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><script src="/club.js"></script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
+<html lang="fr"><head><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1d2340">
 <meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d">
 <title>Prépa Maths : de la sixième à la terminale</title>
@@ -1622,7 +1622,7 @@ const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:
 function chkImg(){if(!SMP)return;imgDone=false;SMP.limits().then(l=>{imgOK=!!(l&&l.images);if(imgOK&&l.images.maxCount)imgMax=l.images.maxCount}).catch(()=>{imgOK=false}).then(()=>{imgDone=true;render()})}
 function photoUI(id,info,label,noClaude,noImg){
  if(!smpDone)return `<p class="hint">Connexion à Claude en cours…</p>`;
- if(!SMP)return `<p class="note">La correction par Claude et l'envoi de photos se font dans la version Claude de l'appli, avec le compte connecté sur cette tablette. ${noClaude}</p><a class="file club-photo" href="https://claude.ai/artifact/CvAKoJH8emXERL1MNDuDDY" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 12px;text-align:center">Prendre ma copie en photo : ouvrir dans Claude</a>`;
+ if(!SMP)return `<p class="note">La correction par Claude et l'envoi de photos ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté. ${noClaude}</p>`;
  if(imgOK)return `<label class="file"><input type="file" id="${id}" accept="image/*" multiple><span>${label}</span></label><p class="hint" id="${info}"></p>`;
  if(!imgDone)return `<p class="hint">Vérification de l'envoi de photos…</p>`;
  return `<p class="note">L'envoi de photos à Claude n'est pas disponible sur cet écran. ${noImg}</p><button class="ghost" data-act="imgchk">Vérifier à nouveau</button>`}
