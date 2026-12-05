@@ -1,0 +1,223 @@
+/* Le Club des curieux : script commun à toutes les pages du site.
+   1. Une sauvegarde par enfant dans chaque appli (clés localStorage préfixées kid:<enfant>:).
+   2. Claude en direct, sans passer par claude.ai : correction des copies en photo, exercices inédits, tuteur.
+      La clé API est saisie par un parent dans « Réglages parents » et reste sur l'appareil. */
+(function () {
+  'use strict';
+  var P = Storage.prototype, G = P.getItem, S = P.setItem, R = P.removeItem, L = null;
+  try { L = window.localStorage } catch (e) {}
+  var raw = {
+    get: function (k) { try { return G.call(L, k) } catch (e) { return null } },
+    set: function (k, v) { try { S.call(L, k, v); return true } catch (e) { return false } },
+    del: function (k) { try { R.call(L, k) } catch (e) {} }
+  };
+
+  /* ---------- 1. une sauvegarde par enfant ---------- */
+  var KIDS = {
+    paul: ['Paul', 'Sixième', '#0055a4'], thais: ['Thaïs', 'Quatrième', '#e3542c'],
+    brune: ['Brune', 'Troisième', '#c23b6e'], gaspard: ['Gaspard', 'Première', '#0f8a74']
+  };
+  var kid = null;
+  try {
+    var q = new URLSearchParams(location.search).get('k');
+    if (q && KIDS[q]) sessionStorage.setItem('club-kid', q); else q = sessionStorage.getItem('club-kid');
+    if (q && KIDS[q]) kid = q;
+  } catch (e) {}
+  var inApp = location.pathname.indexOf('/apps/') === 0;
+  if (kid && inApp && L) {
+    var pre = 'kid:' + kid + ':';
+    /* l'enfant qui utilisait déjà seul une appli y retrouve son ancienne sauvegarde */
+    var own = { '/apps/brevet.html': 'brune', '/apps/hanzi.html': 'brune', '/apps/premiere.html': 'gaspard' }[location.pathname] === kid;
+    var mine = function (st, k) { return st === L && String(k).indexOf('club-') !== 0 };
+    P.getItem = function (k) { if (!mine(this, k)) return G.call(this, k); var v = G.call(this, pre + k); return v === null && own ? G.call(this, k) : v };
+    P.setItem = function (k, v) { return S.call(this, mine(this, k) ? pre + k : k, v) };
+    P.removeItem = function (k) { return R.call(this, mine(this, k) ? pre + k : k) };
+    addEventListener('DOMContentLoaded', function () {
+      var b = document.getElementById('clubHome');
+      if (b && b.lastChild && b.lastChild.nodeType === 3) b.lastChild.textContent = 'Club · ' + KIDS[kid][0];
+    });
+  }
+  window.clubKid = kid ? { id: kid, n: KIDS[kid][0], cl: KIDS[kid][1], c: KIDS[kid][2] } : null;
+
+  /* ---------- 2. Claude en direct ---------- */
+  var KEY = 'club-ai-key', API = 'https://api.anthropic.com/v1/messages', MAXIMG = 5;
+  var MODELS = { quick: 'claude-haiku-5-5', 'default': 'claude-sonnet-5-5', complex: 'claude-opus-5-5' };
+  var key = function () { return (raw.get(KEY) || '').trim() };
+  var err = function (code, message, text) { var e = { code: code, message: String(message || code) }; if (text) e.text = text; return e };
+
+  function viaImg(b) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(b), i = new Image();
+      i.onload = function () { res(i) }; i.onerror = function () { URL.revokeObjectURL(u); rej(new Error('image')) }; i.src = u;
+    });
+  }
+  /* photo -> JPEG de 2000 px au plus, orientation appliquée */
+  function prep(b) {
+    if (!(b instanceof Blob) || (b.type && !/^image\//.test(b.type)) || b.size > 20971520) return Promise.reject(new Error('image'));
+    var load = window.createImageBitmap ? createImageBitmap(b, { imageOrientation: 'from-image' }).catch(function () { return viaImg(b) }) : viaImg(b);
+    return load.then(function (src) {
+      var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+      if (!w || !h) throw new Error('image');
+      var m = Math.min(1, 2000 / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * m)); c.height = Math.max(1, Math.round(h * m));
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0, c.width, c.height);
+      if (src.close) src.close(); else if (src.src) URL.revokeObjectURL(src.src);
+      var d = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+      if (!d) throw new Error('image');
+      return { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } };
+    });
+  }
+
+  function parseJSON(t) {
+    t = String(t).trim();
+    try { return { v: JSON.parse(t) } } catch (e) {}
+    var f = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if (f) try { return { v: JSON.parse(f[1].trim()) } } catch (e) {}
+    var a = t.search(/[{[]/), z = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
+    if (a >= 0 && z > a) try { return { v: JSON.parse(t.slice(a, z + 1)) } } catch (e) {}
+    return null;
+  }
+
+  async function run(input, o, json) {
+    if (o == null) o = {};
+    if (typeof o !== 'object' || Array.isArray(o) || o instanceof Blob) throw err('invalid_request', 'options doit être un objet');
+    var k = key();
+    if (!k) throw err('not_granted', 'Aucune clé API sur cet appareil');
+    var aborted = function () { return !!(o.signal && o.signal.aborted) };
+    if (aborted()) throw err('cancelled', 'annulé');
+    var msgs = [];
+    if (typeof input === 'string') { if (!input.trim()) throw err('invalid_request', 'input vide'); msgs.push({ role: 'user', content: input }) }
+    else if (Array.isArray(input) && input.length) {
+      input.forEach(function (t) {
+        if (!t || (t.role !== 'user' && t.role !== 'assistant') || typeof t.content !== 'string' || !t.content) throw err('invalid_request', 'tour invalide');
+        var l = msgs[msgs.length - 1];
+        if (l && l.role === t.role) l.content += '\n\n' + t.content; else msgs.push({ role: t.role, content: t.content });
+      });
+      if (msgs[0].role !== 'user' || msgs[msgs.length - 1].role !== 'user') throw err('invalid_request', 'la conversation doit commencer et finir par un tour user');
+    } else throw err('invalid_request', 'input invalide');
+
+    var imgs = o.images ? (o.images instanceof Blob ? [o.images] : Array.prototype.slice.call(o.images)) : [];
+    if (imgs.length > MAXIMG) throw err('image_rejected', 'trop de photos');
+    if (imgs.length) {
+      var blocks = [];
+      for (var i = 0; i < imgs.length; i++) { try { blocks.push(await prep(imgs[i])) } catch (e) { throw err('image_rejected', 'photo illisible') } }
+      if (aborted()) throw err('cancelled', 'annulé');
+      var last = msgs[msgs.length - 1];
+      last.content = blocks.concat([{ type: 'text', text: last.content }]);
+    }
+
+    var tier = MODELS[o.modelTier] ? o.modelTier : 'default';
+    var tiers = tier === 'complex' ? ['complex', 'default'] : [tier];
+    var sys = 'Tu réponds dans une appli de révision scolaire française, utilisée par un élève. Les consignes et les données utiles sont dans le message.'
+      + (json ? ' Ta réponse est lue par un programme : réponds uniquement avec la valeur JSON demandée, sans texte avant ni après et sans bloc de code.' : '');
+    var res = null, used = tier;
+    for (var n = 0; n < tiers.length; n++) {
+      used = tiers[n];
+      try {
+        res = await fetch(API, {
+          method: 'POST', signal: o.signal,
+          headers: { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model: MODELS[used], max_tokens: used === 'quick' ? 4096 : 16000, stream: true, system: sys, messages: msgs })
+        });
+      } catch (e) { throw err(aborted() ? 'cancelled' : 'upstream_error', e && e.message) }
+      if (res.ok) break;
+      var j = null; try { j = await res.json() } catch (e) {}
+      var msg = (j && j.error && j.error.message) || ('HTTP ' + res.status), st = res.status;
+      if (st === 404 && n < tiers.length - 1) continue;
+      throw err(st === 401 || st === 403 ? 'not_granted' : st === 429 ? 'rate_limited' : st === 413 ? 'prompt_too_large'
+        : st === 400 && /credit|billing/i.test(msg) ? 'sampling_disabled' : st === 400 && /image/i.test(msg) ? 'image_rejected'
+        : st === 400 ? 'invalid_request' : 'upstream_error', msg);
+    }
+
+    var text = '', sent = '', stop = null;
+    try {
+      var rd = res.body.getReader(), dec = new TextDecoder(), buf = '';
+      for (;;) {
+        var x = await rd.read(); if (x.done) break;
+        buf += dec.decode(x.value, { stream: true });
+        var p;
+        while ((p = buf.indexOf('\n')) >= 0) {
+          var line = buf.slice(0, p).replace(/\r$/, ''); buf = buf.slice(p + 1);
+          if (line.indexOf('data:') !== 0) continue;
+          var ev; try { ev = JSON.parse(line.slice(5)) } catch (e) { continue }
+          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) {
+            text += ev.delta.text;
+            if (typeof o.onText === 'function' && text.trim() && !aborted()) {
+              var d = text.slice(sent.length); sent = text;
+              try { o.onText({ text: text, delta: d }) } catch (e) { console.error(e) }
+            }
+          } else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
+          else if (ev.type === 'error') throw err(ev.error && ev.error.type === 'rate_limit_error' ? 'rate_limited' : 'upstream_error', ev.error && ev.error.message, text);
+        }
+      }
+    } catch (e) {
+      if (e && e.code) throw e;
+      throw err(aborted() ? 'cancelled' : 'upstream_error', e && e.message, text);
+    }
+    if (stop === 'refusal') throw err('refused', 'demande refusée');
+    if (!text.trim()) throw err('empty_completion', 'réponse vide');
+    var truncated = stop === 'max_tokens';
+    if (!json) return { text: text, truncated: truncated, modelTierApplied: used };
+    if (truncated) throw err('invalid_json', 'réponse coupée avant la fin', text);
+    var r = parseJSON(text);
+    if (!r) throw err('invalid_json', 'pas de JSON lisible dans la réponse', text);
+    return r.v;
+  }
+
+  var sample = function (input, o) { return run(input, o, false) };
+  sample.json = function (input, o) { return run(input, o, true) };
+  sample.limits = function () {
+    return Promise.resolve({
+      maxPromptBytes: 262144, modelTiers: ['default', 'complex', 'quick'],
+      images: { maxCount: MAXIMG, maxInputBytes: 20971520, mediaTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'] }
+    });
+  };
+  Object.freeze(sample);
+
+  /* même interface que dans Claude : les applis fonctionnent sans modification */
+  if (!window.claude) {
+    window.claude = { use: function (name) { return new Promise(function (res) { setTimeout(function () { res(name === 'sample' && key() ? sample : null) }, 0) }) } };
+  }
+
+  /* ---------- réglages parents (page d'accueil) ---------- */
+  var FIELD = 'font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px';
+  function settingsHTML() {
+    var on = !!key();
+    return '<div id="clubAI" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:2px solid var(--line)">'
+      + '<label class="lb" for="clubKey">Correction des copies par Claude</label>'
+      + '<p class="mut" id="clubAIst" role="status">' + (on ? '✓ Activée sur cet appareil.' : 'Pas encore activée sur cet appareil.') + '</p>'
+      + '<input id="clubKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (on ? 'Coller une nouvelle clé pour la remplacer' : 'Coller ici la clé API Anthropic (sk-ant-…)') + '" style="' + FIELD + '">'
+      + '<button class="btn ghost" type="button" data-club-ai="save">' + (on ? 'Tester la clé' : 'Enregistrer et tester') + '</button>'
+      + (on ? '<button class="btn ghost" type="button" data-club-ai="del">Supprimer la clé de cet appareil</button>' : '')
+      + '<p class="mut">La clé se crée sur console.anthropic.com : c\'est un compte séparé de l\'abonnement Claude, payé à l\'usage. Elle reste sur cet appareil. Elle sert à corriger les copies en photo, à créer des exercices inédits et au tuteur.</p></div>';
+  }
+  var FR = {
+    not_granted: 'Clé refusée par Anthropic : vérifie qu\'elle est complète et toujours active.',
+    sampling_disabled: 'Clé valide, mais le crédit du compte Anthropic est épuisé.',
+    rate_limited: 'Clé valide, mais la limite d\'usage est atteinte pour le moment. Réessaie plus tard.',
+    upstream_error: 'Impossible de joindre Claude. Vérifie la connexion internet, puis réessaie.'
+  };
+  async function test() {
+    try { await run('Réponds seulement : OK', { modelTier: 'quick', cache: false }) }
+    catch (e) { return { ok: false, msg: FR[e.code] || ('Le test a échoué (' + e.message + ').') } }
+    try { await run('Réponds seulement : OK', { modelTier: 'complex', cache: false }) }
+    catch (e) { return { ok: false, msg: FR[e.code] || ('La clé fonctionne, mais pas le modèle de correction (' + e.message + ').') } }
+    return { ok: true, msg: '✓ Clé valide : la correction par Claude est active sur cet appareil.' };
+  }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest && e.target.closest('[data-club-ai]'); if (!b) return;
+    var box = document.getElementById('clubAI'), inp = document.getElementById('clubKey');
+    var say = function (t) { var s = document.getElementById('clubAIst'); if (s) s.textContent = t };
+    if (b.dataset.clubAi === 'del') { raw.del(KEY); box.outerHTML = settingsHTML(); say('Clé supprimée de cet appareil.'); return }
+    var v = (inp.value || '').replace(/\s+/g, '');
+    if (v) {
+      if (v.indexOf('sk-ant-') !== 0) return say('Cela ne ressemble pas à une clé Anthropic : elle commence par « sk-ant- ».');
+      if (!raw.set(KEY, v)) return say('Impossible d\'enregistrer la clé sur cet appareil.');
+    } else if (!key()) return say('Colle d\'abord la clé dans le champ.');
+    b.disabled = true; say('Test en cours…');
+    var r = await test();
+    box.outerHTML = settingsHTML(); say(r.msg);
+  });
+
+  window.clubAI = { on: function () { return !!key() }, settingsHTML: settingsHTML };
+})();
