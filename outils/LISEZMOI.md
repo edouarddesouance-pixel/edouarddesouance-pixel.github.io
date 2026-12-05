@@ -1,23 +1,22 @@
 # Le Club des curieux : entretien du site
 
-Le site est servi par GitHub Pages depuis la branche `main`, à la racine. Il a deux sources.
+Ce dépôt est la seule source du site. GitHub Pages le sert depuis la branche `main`, à la racine.
+L'artefact Claude qui a servi à le créer n'est plus utilisé : ne plus y copier de fichiers.
 
-| Vient de l'artefact Claude | Vit seulement dans ce dépôt |
-| --- | --- |
-| `index.html` (fichier `index-pwa.html` de l'artefact), `manifest.json`, `icons/`, `apps/*.html` sauf `copie.html`, `apps/strokes.js` | `club.js`, `parents.html`, `apps/copie.html`, `pyodide/`, `outils/`, `sw.js` (régénéré) |
+## Modifier le site
 
-## Mettre le site à jour depuis l'artefact
+1. Modifier directement les fichiers : `index.html` (page d'accueil du Club), `apps/*.html` (les applis), `club.js` (script commun), `parents.html` (suivi).
+2. Régénérer le cache hors ligne : `python3 outils/construire.py .`
+   Sans cette étape, la tablette ne voit pas qu'une nouvelle version existe.
+3. Tester : `python3 outils/tests/test_site.py` (67 contrôles, 3 minutes environ). Ne publier que si tout passe.
+4. Pousser sur `main`. GitHub relance les tests ; la tablette reçoit la nouvelle version à l'ouverture suivante.
 
-1. Copier depuis l'artefact : `index-pwa.html` (renommé `index.html`), `manifest.json`, `icons/`, et tout `apps/`. Ne pas copier `build.py.txt` ni `sw.js`.
-2. Réappliquer les ajouts : `python3 outils/appliquer-ajouts.py .`
-   Le script s'arrête avec « repère introuvable » si l'artefact a changé à un endroit retouché : la retouche est alors à réécrire dans le script.
-3. Tester : `python3 outils/tests/test_site.py` (60 contrôles environ, 5 minutes). Ne publier que si tout passe.
-4. Pousser sur `main`. La tablette reçoit la nouvelle version à l'ouverture suivante.
+## Ajouter une appli
 
-## Modifier un ajout du site
-
-Modifier `club.js`, `parents.html`, `apps/copie.html` ou `outils/appliquer-ajouts.py`, puis reprendre aux étapes 2 à 4.
-Une retouche déjà appliquée n'est pas rejouée : pour la changer, repartir des fichiers de l'artefact (étape 1).
+1. Déposer le fichier dans `apps/`, avec en tête de `<head>` : `<script src="/club.js"></script><link rel="manifest" href="/manifest.json">`.
+2. L'ajouter au menu des enfants concernés dans `index.html` (tableau `KIDS`).
+3. Si elle a un écran de fin de séance, déclarer son repère dans `club.js` (tableau `END`) pour la validation automatique de la journée.
+4. Reprendre « Modifier le site » à l'étape 2.
 
 ## Ce que fait `club.js`
 
@@ -27,4 +26,12 @@ Une retouche déjà appliquée n'est pas rejouée : pour la changer, repartir de
 - la correction par Claude : dans Claude tant qu'aucune clé API n'est saisie, dans l'appli sinon ;
 - dans « Réglages parents » : sauvegarde globale, lien vers le suivi, clé API.
 
-« Ma copie en photo » existe aussi comme page Claude (lien dans `club.js`) : c'est `apps/copie.html` sans ses balises d'en-tête propres au site.
+## Pages qui vivent aussi dans Claude
+
+La correction de copies en photo passe par trois pages Claude, sur l'abonnement du parent ; leurs adresses sont dans `club.js` (objet `CLAUDE`) :
+« Ma copie en photo » (c'est `apps/copie.html` sans ses balises d'en-tête propres au site), Prépa Maths et Prépa Première.
+Elles ne suivent pas les modifications du site : les mettre à jour à part si l'appli correspondante change beaucoup.
+
+## Gros fichiers
+
+`apps/strokes.js` (tracés de Hanzi) et `pyodide/` (moteur Python) ne sont pas téléchargés à l'installation : ils sont mis en cache à leur première utilisation.

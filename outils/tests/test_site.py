@@ -86,6 +86,9 @@ def photo():
 @group('fichiers')
 def t_fichiers(br):
     sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'outils', 'construire.py'), ROOT, '--verifier'], capture_output=True, text=True)
+    check('sw.js est à jour avec les fichiers du site (sinon la tablette ne verrait pas la mise à jour)', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
     pre = json.loads(re.search(r'PRE=(\[.*?\]);', sw).group(1))
     miss = [f for f in pre if f != '/' and not os.path.exists(os.path.join(ROOT, f.lstrip('/')))]
     check('tous les fichiers du cache existent (%d)' % len(pre), not miss, miss)

@@ -1,6 +1,6 @@
-/* Généré par outils/appliquer-ajouts.py. Les fichiers du site sont servis depuis le cache (ouverture immédiate,
-   hors ligne). Une modification du site change V : la nouvelle version est téléchargée en entier, puis remplace l'ancienne.
-   Les gros fichiers (tracés de Hanzi, moteur Python) ne sont mis en cache qu'à leur première utilisation. */
+/* Généré par outils/construire.py : ne pas modifier à la main. Les fichiers du site sont servis depuis le cache
+   (ouverture immédiate, hors ligne). Une modification du site change V : la nouvelle version est téléchargée en entier,
+   puis remplace l'ancienne. Les gros fichiers (tracés de Hanzi, moteur Python) ne sont mis en cache qu'à leur première utilisation. */
 const V='club-ed61ff2ad4',LOURD='club-lourd-61711b3f86',PRE=["/", "/club.js", "/index.html", "/manifest.json", "/parents.html", "/apps/brevet.html", "/apps/calcul.html", "/apps/copie.html", "/apps/gwg.html", "/apps/hanzi.html", "/apps/maths.html", "/apps/nsi.html", "/apps/premiere.html", "/apps/virgule.html", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('club-')&&k!==V&&k!==LOURD&&k!=='club-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
