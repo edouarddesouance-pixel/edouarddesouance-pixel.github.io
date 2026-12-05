@@ -2476,7 +2476,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
     if (due) return `${plural(due, 'notion')} à revoir aujourd'hui, pour ne rien oublier.`;
     return 'Prêt pour la séance du jour ? Une dizaine de questions, pas plus.';
   }
-  screens.home = function () {
+  screens.home = function () { if (P && !P.placed && P.stats.sessions === 0) { const r0 = {}; ['O', 'C', 'G'].forEach(k => [6, 5].forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); save(); }
     if (!P) return go('profiles');
     const day = E.today(), c = E.counts(P), g = E.grid(P), d = P.days[day], due = E.dueList(P, day).length, nb = Object.keys(P.badges).length;
     const needTest = !P.placed && P.stats.sessions === 0;

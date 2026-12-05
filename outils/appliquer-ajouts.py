@@ -9,7 +9,8 @@ Ce que fait le script (sans effet si c'est déjà fait) :
  1. charge /club.js dans chaque page : une sauvegarde par enfant + Claude en direct (clé API d'un parent) ;
  2. page d'accueil : lien ?k=<enfant> vers les applis, entrée « Ma copie en photo », réglage de la clé ;
  3. Prépa Maths et Prépa Première : message adapté quand la clé n'est pas encore saisie ;
- 4. service worker : club.js et copie.html dans le cache hors ligne, nouvelle version.
+ 4. Virgule : plus de test de départ, un nouveau profil part d'un niveau moyen ;
+ 5. service worker : club.js et copie.html dans le cache hors ligne, nouvelle version.
 """
 import sys, os, re, json, hashlib
 OUT = sys.argv[1]
@@ -33,6 +34,9 @@ for p in pages:
     if p in ('apps/maths.html', 'apps/premiere.html'):
         t = sub(t, "ne sont pas disponibles sur cet écran : l'app doit être ouverte dans Claude, avec un compte connecté.",
                 "ne sont pas encore activés sur cet appareil : un parent doit enregistrer la clé dans « Réglages parents », sur la page d'accueil du Club.", p)
+    if p == 'apps/virgule.html':
+        # pas de test de départ : un nouveau profil part d'un niveau moyen (6e et 5e tenues pour connues, à vérifier ; on apprend à partir de la 4e)
+        t = sub(t, 'screens.home = function () {', "screens.home = function () { if (P && !P.placed && P.stats.sessions === 0) { const r0 = {}; ['O', 'C', 'G'].forEach(k => [6, 5].forEach(l => { r0[k + l] = { pass: true, wrong: [] }; })); E.applyPlacement(P, r0, E.today()); save(); }", 'virgule niveau moyen')
     if p == 'index.html':
         t = sub(t, '<a class="app" href="${a[2]}">', '<a class="app" href="${a[2]}?k=${k.id}">', 'lien enfant')
         t = sub(t, 'const BADGES=', "const COPIE=['Ma copie en photo','Toutes les matières, corrigée par Claude','/apps/copie.html','✎'];KIDS.forEach(k=>k.apps.push(COPIE));const BADGES=", 'menu copie')
