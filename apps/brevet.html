@@ -151,6 +151,40 @@ main{padding:20px 0 40px}
 .missed li{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
 .missed li b{display:block}
 
+/* Dictées */
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.dcard{text-align:left;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fr);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit}
+.dcard b{font-family:var(--font-display);font-size:18px}
+.dcard span{font-size:14px;color:var(--ink-soft)}
+.dcard .dsess{font-size:12px;font-weight:700;color:var(--fr);text-transform:uppercase;letter-spacing:.04em}
+.dcard .dres{font-weight:700;color:var(--good);font-variant-numeric:tabular-nums}
+.dcard .dres.todo{color:var(--ink-soft);font-weight:600}
+.dcard.done{border-color:var(--good);border-left-color:var(--good)}
+.dsteps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:700}
+.dsteps li{border:1.5px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink-soft)}
+.dsteps li.on{border-color:var(--fr);background:var(--fr);color:#fff}
+.dsteps li.ok{border-color:var(--good);color:var(--good)}
+.board{background:#1f3b2d;color:#f4f1e4;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:16px}
+.board span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.board b{font-weight:600}
+.dset{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.dset label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.dset select{font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:9px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
+.dnow{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center;padding:8px 0}
+.dbig{font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.dnow .bar{flex:none;height:10px}
+.dfall{font-size:22px;font-weight:600;background:var(--paper);border-radius:10px;padding:12px}
+.dctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.dctl button{min-height:56px;font-size:16px}
+.dmore summary{cursor:pointer;font-weight:700;color:var(--ink-soft);padding:6px 0}
+.dtext{background:var(--paper);border-radius:10px;padding:14px;font-size:18px;line-height:1.6;display:flex;flex-direction:column;gap:10px}
+.dtext p{margin:0}
+.dtext .dtitle{font-weight:700;text-align:center}
+.dtext .dref{text-align:right;font-style:italic;font-size:15px;color:var(--ink-soft)}
+.dfaults{display:flex;align-items:center;gap:10px;font-weight:700}
+.dfaults input{width:80px;font:inherit;font-size:18px;padding:8px;border:1.5px solid var(--line);border-radius:8px}
+.btn.dl::after{content:"🔊";font-size:13px}
+
 /* Épreuves */
 .exam{display:flex;flex-direction:column;gap:8px}
 .ex{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
@@ -177,6 +211,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <nav class="tabs" aria-label="Rubriques">
   <div class="wrap" role="tablist">
     <button class="tab" role="tab" id="tab-annales" data-view="annales" aria-selected="true">Annales</button>
+    <button class="tab" role="tab" id="tab-dictees" data-view="dictees" aria-selected="false">Dictées</button>
     <button class="tab" role="tab" id="tab-qcm" data-view="qcm" aria-selected="false">QCM</button>
     <button class="tab" role="tab" id="tab-epreuves" data-view="epreuves" aria-selected="false">Épreuves</button>
   </div>
@@ -187,6 +222,16 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     <p class="lead">Ouvre un tiroir, choisis une année, fais le sujet en temps limité, puis ouvre le corrigé. Coche chaque sujet terminé.</p>
     <div class="tally"><span id="tally-text">0 sujet fait</span><div class="bar"><i id="tally-bar" style="width:0%"></i></div></div>
     <div class="cabinet" id="cabinet"></div>
+  </section>
+
+  <section class="view" id="view-dictees" aria-labelledby="tab-dictees">
+    <div id="dict-home" style="display:flex;flex-direction:column;gap:16px">
+      <p class="lead">Des dictées tombées au brevet, lues à voix haute par la tablette comme le jour de l’examen : une première lecture, la dictée par groupes de mots avec la ponctuation, puis la relecture. Prépare une feuille et un stylo.</p>
+      <p class="note" id="dict-warn"></p>
+      <div class="dlist" id="dict-list"></div>
+      <p class="note">Seules les dictées tirées d’œuvres libres de droits sont lues ici. Les autres (Beauvoir en 2025, Dugain en 2024…) restent accessibles par les liens de l’onglet Annales.</p>
+    </div>
+    <div id="dict-play"></div>
   </section>
 
   <section class="view" id="view-qcm" aria-labelledby="tab-qcm">
@@ -221,6 +266,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <footer>
   <div class="wrap">
     <span>Les boutons ouvrent les sites qui publient les annales : APMEP, L’Etudiant, académie de Besançon, Freemaths, Groupe Réussite, éduscol. Leurs corrigés sont des propositions de correction rédigées par des enseignants.</span>
+    <span>Dictées : textes officiels du brevet (sujets publiés par le ministère de l’Éducation nationale), lus par la voix française de l’appareil.</span>
     <span>Les coches et les scores sont gardés sur cet appareil seulement.</span>
   </div>
 </footer>
@@ -274,12 +320,12 @@ var ANNALES=[
  ],
  hubs:[["Toutes les annales de maths depuis 2018 (APMEP)","https://www.apmep.fr/Annales-du-Brevet-cycle-4"]]
 },
-{id:"fr",name:"Français",c:"fr",note:"L’épreuve se fait en trois temps. Pour la dictée, demande à quelqu’un de te lire le texte.",
+{id:"fr",name:"Français",c:"fr",note:"L’épreuve se fait en trois temps. Les dictées de 2026 et 2023 (et six autres) sont lues à voix haute par l’appli, onglet Dictées. Celles de 2024 et 2025 viennent de livres encore protégés : pour elles, demande à quelqu’un de te lire le texte.",
  years:[
   {y:2026,items:[
     {id:"f26-metro",t:"Métropole",d:"26 juin 2026",src:"Freemaths, L’Etudiant",links:[
       ["s","Grammaire et compréhension",FM+"francais-grammaire/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-grammaire-metropole-2026-sujet.pdf"],
-      ["s","Dictée",FM+"francais-dictee/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-dictee-metropole-2026-sujet.pdf"],
+      ["d","Dictée lue à voix haute","zola2026"],
       ["s","Rédaction",FM+"francais-redaction/annees/annee-2026/metropole/sujet-et-correction/brevet-francais-redaction-metropole-2026-sujet.pdf"],
       ["c","Corrigé",LE+"sujets-corriges-du-brevet-de-francais-2026.html"]]}
   ]},
@@ -297,6 +343,7 @@ var ANNALES=[
   {y:2023,items:[
     {id:"f23-metro",t:"Métropole",d:"juin 2023",src:"L’Etudiant",links:[
       ["s","Sujet",LE+"sujets-et-corriges-du-brevet-de-francais-2023.html"],
+      ["d","Dictée lue à voix haute","sand2023"],
       ["c","Corrigé",LE+"sujets-et-corriges-du-brevet-de-francais-2023.html"]]}
   ]}
  ],
@@ -520,7 +567,7 @@ var ORDER=["maths","fr","hist","geo","emc","pc","svt","tech"];
 /* ---------- Mémoire locale ---------- */
 var KEY="brune-brevet-v1";
 var state={done:{},best:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.done)state.done=p.done;if(p&&p.best)state.best=p.best;}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.done)state.done=p.done;if(p&&p.best)state.best=p.best;if(p&&p.dict)state.dict=p.dict;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -541,7 +588,7 @@ function renderCabinet(){
         var done=!!state.done[it.id];
         h+='<div class="row'+(done?" done":"")+'" id="row-'+it.id+'"><div class="row-head"><div class="row-title"><b>'+esc(it.t)+'</b><span>'+esc(it.d)+" · "+esc(it.src)+'</span></div>';
         h+='<label class="check"><input type="checkbox" id="chk-'+it.id+'" data-id="'+it.id+'"'+(done?" checked":"")+'>Fait</label></div><div class="links">';
-        it.links.forEach(function(l){h+='<a class="btn '+l[0]+'" href="'+esc(l[2])+'" target="_blank" rel="noopener noreferrer">'+esc(l[1])+'</a>';});
+        it.links.forEach(function(l){h+=l[0]==="d"?'<button type="button" class="btn dl" data-dictgo="'+esc(l[2])+'">'+esc(l[1])+'</button>':'<a class="btn '+l[0]+'" href="'+esc(l[2])+'" target="_blank" rel="noopener noreferrer">'+esc(l[1])+'</a>';});
         h+='</div></div>';
       });
       h+='</div></details>';
@@ -559,6 +606,11 @@ function updateTally(){
   $("tally-text").textContent=d+" sujet"+(d>1?"s":"")+" fait"+(d>1?"s":"")+" sur "+n;
   $("tally-bar").style.width=(n?Math.round(100*d/n):0)+"%";
 }
+$("cabinet").addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-dictgo]"):null;if(!b)return;
+  show("dictees");try{history.replaceState(null,"","#dictees");}catch(e){}
+  openDict(b.getAttribute("data-dictgo"));
+});
 $("cabinet").addEventListener("change",function(ev){
   var t=ev.target;if(!t||!t.getAttribute||!t.getAttribute("data-id"))return;
   var id=t.getAttribute("data-id");
@@ -651,10 +703,213 @@ function renderEnd(){
   $("qcm-play").innerHTML=h;
 }
 
+/* ---------- Dictées lues à voix haute ---------- */
+var DICT=[{"id": "zola2026", "a": "Émile Zola", "w": "Une cage de bêtes féroces", "y": "1867", "s": "Métropole 2026", "ref": "Émile Zola, Une cage de bêtes féroces, 1867", "board": ["crocs", "tocsin"], "t": "Les dents de la Hyène claquaient d’effroi, et, tous deux, ils s’avançaient avec précaution, cherchant leur chemin pour rentrer chez eux, croyant à chaque instant sentir les crocs des passants s’enfoncer dans leur cou. Et voilà que, brusquement, il s’élève une clameur sourde des coins de la cage. Les boutiques se ferment, le tocsin se lamente d’une voix haletante et inquiète.\nDes groupes d’hommes armés envahissent les rues, arrachent les pavés, dressent à la hâte des barricades. Les rugissements de la ville ont cessé ; il y règne un silence lourd et sinistre. Les bêtes humaines se taisent : elles rampent le long des maisons, prêtes à bondir."}, {"id": "daudet2024", "a": "Alphonse Daudet", "w": "Wood’stown", "y": "1873", "s": "Amérique du Nord 2024", "ref": "Alphonse Daudet, Wood’stown, 1873", "board": [], "t": "Les toits rouges des monuments publics, les clochers des églises, le plancher des maisons et jusqu’au bois des lits, tout était saupoudré d’une teinte verte, mince comme une moisissure, légère comme une dentelle. De près, c’était une quantité de bourgeons microscopiques, où l’enroulement des feuilles se voyait déjà. Cette bizarrerie des pluies amusa sans inquiéter ; mais, avant le soir, des bouquets de verdure s’épanouissaient partout sur les meubles, sur les murailles. Les branches poussaient à vue d’œil ; légèrement retenues dans la main, on les sentait grandir et se débattre comme des ailes."}, {"id": "sand2023", "a": "George Sand", "w": "Histoire de ma vie", "y": "1855", "s": "Métropole 2023", "ref": "D’après George Sand, Histoire de ma vie, 1855", "board": [], "t": "Je me souviens d’un jour d’automne où, le dîner étant servi, la nuit s’était faite dans la chambre. Ma cousine et moi nous poursuivions l’une l’autre à travers les arbres, c’est-à-dire sous les plis du rideau. L’appartement avait disparu à nos yeux et nous étions véritablement dans un sombre paysage à l’entrée de la nuit. On nous appelait pour dîner et nous n’entendions rien. Ma mère vint me prendre dans ses bras pour me porter à table et je me rappellerai toujours mon étonnement en voyant les objets réels qui m’environnaient. Je sortais d’une hallucination complète et il me coûtait d’en sortir si brusquement."}, {"id": "zola2023", "a": "Émile Zola", "w": "L’Œuvre, chapitre VIII", "y": "1886", "s": "Asie 2023", "ref": "Émile Zola, L’Œuvre, chapitre VIII, 1886", "board": [], "t": "Jamais il ne s’était senti une telle rage de travail ni un tel espoir, comme s’il lui avait suffi d’étendre la main, pour créer les chefs-d’œuvre qui le mettraient à son rang, au premier. Quand il traversait Paris, il découvrait des tableaux partout ; la ville entière, avec ses rues, ses carrefours, ses ponts, ses horizons vivants, se déroulait en fresques immenses, qu’il jugeait toujours trop petites, pris de l’ivresse des besognes colossales. Et il rentrait frémissant, le crâne bouillonnant de projets, jetant des croquis sur des bouts de papier, le soir, à la lampe, sans pouvoir décider par où il entamerait la série des grandes pages qu’il rêvait."}, {"id": "esope2022", "a": "Ésope", "w": "Fables, « Le moustique et le lion »", "y": "VIIᵉ-VIᵉ siècle av. J.-C.", "s": "Métropole 2022", "ref": "D’après Ésope, Fables, VIIᵉ-VIᵉ siècle avant J.-C.", "board": [], "t": "T:Le moustique et le lion\nUn moustique s’approcha d’un lion et lui dit : « Je n’ai pas peur de toi, et tu n’es pas plus puissant que moi. Si tu veux, je te provoque même au combat. » Et, sonnant de la trompe, le moustique fondit sur lui, mordant le museau dépourvu de poil autour des narines. Quant au lion, il se déchirait de ses propres griffes, jusqu’à ce qu’il renonce au combat. Le moustique, ayant vaincu le lion, sonna de la trompe, entonna un chant de victoire, et prit son envol. Mais il s’empêtra dans une toile d’araignée : tandis qu’elle le dévorait, il se lamentait d’être tué par un vulgaire animal, une araignée, lui qui avait combattu les plus puissants animaux."}, {"id": "marivaux2022", "a": "Marivaux", "w": "Le Prince travesti, acte I, scène V", "y": "1724", "s": "Amérique du Nord 2022", "ref": "Marivaux, Le Prince travesti, acte I, scène V, 1724", "board": ["Lélio", "Castille", "États", "inclination"], "t": "Lélio, seul.\nLa Princesse cherche à me connaître, et me confirme dans mes soupçons ; les services que je lui ai rendus ont disposé son cœur à me vouloir du bien et mes respects empressés l’ont persuadée que je l’aimais sans oser le dire. Depuis que j’ai quitté les États de mon père, et que je voyage sous ce déguisement pour hâter l’expérience dont j’aurai besoin si je règne un jour, je n’ai fait nulle part un séjour si long qu’ici ; à quoi donc aboutira-t-il ? mon père souhaite que je me marie et me laisse le choix d’une épouse. Ne dois-je pas m’en tenir à cette Princesse ? Elle est aimable, et si je lui plais, rien n’est plus flatteur pour moi que son inclination, car elle ne me connaît pas."}, {"id": "dumas2022", "a": "Alexandre Dumas", "w": "Les Trois Mousquetaires, chapitre XII", "y": "1844", "s": "Asie 2022", "ref": "Alexandre Dumas, Les Trois Mousquetaires, chapitre XII, 1844", "board": ["émaillé"], "t": "Vous rappelez-vous la belle nuit qu’il faisait ? Comme l’air était doux et parfumé, comme le ciel était bleu et tout émaillé d’étoiles ! Ah ! Cette fois, Madame, j’avais pu être un instant seul avec vous ; cette fois, vous étiez prête à tout me dire, l’isolement de votre vie, les chagrins de votre cœur. Vous étiez appuyée à mon bras, tenez, à celui-ci. Je sentais, en inclinant ma tête à votre côté, vos beaux cheveux effleurer mon visage, et chaque fois qu’ils l’effleuraient je frissonnais de la tête aux pieds. Oh ! Reine, reine ! Oh ! Vous ne savez pas tout ce qu’il y a de félicités du ciel, de joies du paradis enfermées dans un moment pareil. Tenez, mes biens, ma fortune, ma gloire, tout ce qui me reste de jours à vivre, pour un pareil instant, et pour une semblable nuit ; car, cette nuit-là, Madame, cette nuit-là vous m’aimiez, je vous le jure."}, {"id": "chateaubriand2021", "a": "Chateaubriand", "w": "Mémoires d’outre-tombe", "y": "1848-1850", "s": "Métropole 2021", "ref": "François-René de Chateaubriand, Mémoires d’outre-tombe, 1848-1850", "board": [], "t": "La nuit, je n’apercevais qu’un petit morceau du ciel et quelques étoiles. Lorsque la lune brillait et qu’elle s’abaissait à l’occident, j’en étais averti par ses rayons, qui venaient à mon lit au travers des carreaux losangés de la fenêtre. Des chouettes, voletant d’une tour à l’autre, passant et repassant entre la lune et moi, dessinaient sur mes rideaux l’ombre mobile de leurs ailes. Relégué dans l’endroit le plus désert, à l’ouverture des galeries, je ne perdais pas un murmure des ténèbres. Quelquefois, le vent semblait courir à pas légers ; quelquefois il laissait échapper des plaintes ; tout à coup, ma porte était ébranlée avec violence, les souterrains poussaient des mugissements, puis ces bruits expiraient pour recommencer encore."}];
+if(!state.dict)state.dict={};
+var DSET={rate:0.9,write:1,auto:true,voice:""};
+try{var ds=JSON.parse(localStorage.getItem(KEY+"-dset")||"null");if(ds)for(var k in ds)DSET[k]=ds[k];}catch(e){}
+function dsave(){try{localStorage.setItem(KEY+"-dset",JSON.stringify(DSET));}catch(e){}}
+var canSpeak=(function(){try{return "speechSynthesis" in window&&typeof SpeechSynthesisUtterance==="function";}catch(e){return false;}})();
+function frVoices(){if(!canSpeak)return [];var v=[];try{v=speechSynthesis.getVoices()||[];}catch(e){}return v.filter(function(x){return /^fr/i.test(x.lang||"");});}
+function pickVoice(){var v=frVoices();if(!v.length)return null;var w=v.filter(function(x){return x.name===DSET.voice;})[0];if(w)return w;
+  w=v.filter(function(x){return /fr[-_]FR/i.test(x.lang)&&/google|amélie|audrey|thomas|marie|denise|julie/i.test(x.name);})[0]||v.filter(function(x){return /fr[-_]FR/i.test(x.lang);})[0]||v[0];return w;}
+if(canSpeak){try{speechSynthesis.addEventListener("voiceschanged",function(){if(D&&D.phase==="prep")renderPlayer();else if(!D)renderDictList();});}catch(e){}}
+
+/* découpage en groupes de mots, comme un professeur dicte */
+var SMALL=/^(le|la|les|l’|un|une|des|de|du|d’|à|au|aux|et|ou|que|qu’|qui|ne|n’|se|s’|sa|son|ses|ma|mon|mes|ta|ton|tes|leur|leurs|ce|cet|cette|ces|en|dans|sur|sous|par|pour|avec|sans|je|j’|tu|il|elle|nous|vous|ils|elles|on|y|me|m’|te|t’|lui|si|comme|plus|très|pas|est|était|a|ont|avait|ai|as|avons|avez|suis|es|sommes|êtes|sont|avais|étais|jusqu’au|tout|toute)$/i;
+var PUNC={",":"virgule",";":"point-virgule",":":"deux-points",".":"point","?":"point d’interrogation","!":"point d’exclamation","…":"points de suspension","«":"ouvrez les guillemets","»":"fermez les guillemets"};
+function tokens(line){ // mots et signes séparés
+  var t=line.replace(/«\s*/g,"« ").replace(/\s*»/g," »").replace(/\s*([,;:?!.…])/g," $1").split(/\s+/).filter(Boolean);
+  return t;}
+var START=/^(et|ou|mais|ni|de|des|du|d’.+|à|au|aux|dans|sur|sous|par|pour|avec|sans|en|comme|qui|que|qu’.+|où|si|le|la|les|l’.+|un|une|ses|son|sa|leur|leurs|ce|cette|ces|mon|ma|mes|jusqu’.+|vers|chez|entre|contre|avant|après|depuis|pendant|tandis|car|puis)$/i;
+function splitSeg(w){ // w : mots d'un segment sans ponctuation interne
+  var n=w.filter(function(x){return !PUNC[x];}).length;if(n<=9)return [w];
+  var best=-1,score=1e9,target=n<=14?n/2:6;
+  for(var i=3;i<=w.length-3;i++){if(PUNC[w[i]]||PUNC[w[i-1]])continue;
+    var sc=Math.abs(i-target)+(START.test(w[i])?0:3)+(SMALL.test(w[i-1])?8:0)-(/^(et|mais|ou|car|que|qu’.+|qui|dont|où)$/i.test(w[i])?2:0);if(sc<score){score=sc;best=i;}}
+  if(best<0)best=Math.round(w.length/2);
+  return splitSeg(w.slice(0,best)).concat(splitSeg(w.slice(best)));}
+function groupsOf(text){
+  var out=[];
+  text.split("\n").forEach(function(p,pi){
+    if(p.indexOf("T:")===0){out.push({t:tokens(p.slice(2)),para:pi,end:true,title:true});return;}
+    var t=tokens(p),segs=[],cur=[];
+    t.forEach(function(x,i){
+      if(x==="«"&&cur.length){segs.push(cur);cur=[];}
+      cur.push(x);
+      var next=t[i+1];
+      if(PUNC[x]&&x!=="«"&&!(next&&PUNC[next]&&next!=="«")){segs.push(cur);cur=[];}
+    });
+    if(cur.length)segs.push(cur);
+    var acc=[],words=0,first=out.length;
+    segs.forEach(function(sg){
+      splitSeg(sg).forEach(function(part){
+        var nw=part.filter(function(x){return !PUNC[x];}).length,lastTok=part[part.length-1];
+        acc=acc.concat(part);words+=nw;
+        var endS=".?!…:;".indexOf(lastTok)>=0;
+        if(words>=4||endS||(PUNC[lastTok]&&words>=3)){out.push({t:acc,para:pi,end:false});acc=[];words=0;}
+      });
+    });
+    if(acc.length){if(out.length>first&&words<3){var L=out[out.length-1];L.t=L.t.concat(acc);}else out.push({t:acc,para:pi,end:false});}
+    if(out.length>first)out[out.length-1].end=true;
+  });
+  return out;}
+function spokenGroup(g,last){
+  if(g.title)return "Titre : "+g.t.join(" ")+". À la ligne.";
+  var s=[];g.t.forEach(function(x){if(PUNC[x]){s.push(", "+PUNC[x]+",");}else s.push(x);});
+  var txt=s.join(" ").replace(/\s+,/g,",").replace(/^,\s*/,"").replace(/,\s*,/g,",").replace(/,$/,".");
+  if(g.end&&!last)txt+=" À la ligne.";
+  return txt;}
+function wordsIn(g){return g.t.filter(function(x){return !PUNC[x];}).length;}
+function sentences(text,noPunct){ // lectures continues
+  var out=[];text.split("\n").forEach(function(p){if(p.indexOf("T:")===0){out.push(p.slice(2));return;}
+    (p.match(/[^.?!…]+[.?!…]+[\s»]*|[^.?!…]+$/g)||[p]).forEach(function(s){s=s.trim();if(s)out.push(noPunct?s.replace(/[«»]/g,""):s.replace(/[«»]/g,""));});});
+  return out;}
+
+/* voix */
+var D=null,RUN=0,WL=null;
+function sleep(ms,run){return new Promise(function(res){var t0=Date.now();(function tick(){if(run!==RUN||!D)return res(false);if(D.paused){return setTimeout(tick,200);}if(Date.now()-t0>=ms)return res(true);setTimeout(tick,100);})();});}
+function say(text,rate,run){
+  return new Promise(function(res){
+    if(!canSpeak){D.fallback=text;renderPlayer();setTimeout(function(){res(true);},Math.max(2500,text.length*90));return;}
+    var done=false,u=new SpeechSynthesisUtterance(text),v=pickVoice();
+    u.lang=v&&v.lang?v.lang:"fr-FR";try{if(v)u.voice=v;}catch(e){}u.rate=rate;u.pitch=1;
+    var fin=function(){if(done)return;done=true;clearTimeout(tm);res(run===RUN);};
+    u.onend=fin;u.onerror=fin;
+    var tm=setTimeout(fin,4000+text.length*110/rate);
+    try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){fin();}
+  });}
+function hush(){RUN++;try{if(canSpeak)speechSynthesis.cancel();}catch(e){}}
+function wake(on){try{if(on&&navigator.wakeLock&&!WL){navigator.wakeLock.request("screen").then(function(l){WL=l;l.addEventListener("release",function(){WL=null;});}).catch(function(){});}if(!on&&WL){WL.release();WL=null;}}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&D&&D.phase!=="prep"&&D.phase!=="fix")wake(true);if(document.visibilityState==="hidden"&&D&&D.phase==="dict"&&!D.paused){D.paused=true;hush();renderPlayer();}});
+
+/* déroulé : 1. lecture préalable  2. dictée  3. relecture */
+function dictById(id){return DICT.filter(function(d){return d.id===id;})[0];}
+function openDict(id){var d=dictById(id);if(!d)return;hush();D={d:d,phase:"prep",g:groupsOf(d.t),i:0,paused:false,step:0};renderPlayer();window.scrollTo(0,0);}
+function closeDict(){hush();wake(false);D=null;renderDictList();window.scrollTo(0,0);}
+async function runPhase(phase){
+  var run=++RUN;D.phase=phase;D.paused=false;wake(true);renderPlayer();
+  if(phase==="read"||phase==="reread"){
+    var ss=sentences(D.d.t,phase==="reread"),rate=phase==="read"?DSET.rate:Math.max(.7,DSET.rate-.1);
+    await say(phase==="read"?"Première lecture. Écoute le texte en entier, sans écrire.":"Relecture. Le texte est relu une dernière fois, sans la ponctuation. Vérifie ta copie en même temps.",Math.min(1,DSET.rate+.05),run);
+    for(D.step=0;D.step<ss.length;){if(run!==RUN)return;renderProgress();
+      while(D.paused){if(!(await sleep(200,run)))return;}
+      if(!(await say(ss[D.step],rate,run)))return;
+      if(D.paused)continue;
+      if(!(await sleep(phase==="read"?350:900,run)))return;D.step++;}
+    if(run!==RUN)return;
+    if(phase==="read"){await sleep(800,run);if(run===RUN)runPhase("dict");}
+    else{await say("La dictée est terminée. Relis-toi seule, puis ouvre le texte pour te corriger.",Math.min(1,DSET.rate+.05),run);if(run===RUN){D.phase="self";wake(false);renderPlayer();}}
+    return;}
+  if(phase==="dict"){
+    if(D.i===0)await say("Dictée. Écris une ligne sur deux. La ponctuation est indiquée.",Math.min(1,DSET.rate+.05),run);
+    dictLoop(run);}
+}
+async function dictLoop(run){
+  while(D&&run===RUN&&D.i<D.g.length){
+    renderProgress();
+    var g=D.g[D.i],last=D.i===D.g.length-1,txt=spokenGroup(g,last),n=wordsIn(g);
+    if(!(await say(txt,DSET.rate*0.92,run)))return;
+    if(!(await sleep((1200+n*900)*DSET.write,run)))return;
+    if(!(await say(txt,DSET.rate*0.92,run)))return;
+    if(!DSET.auto){D.wait=true;renderProgress();return;}
+    if(!(await sleep((900+n*350)*DSET.write,run)))return;
+    D.i++;
+  }
+  if(D&&run===RUN&&D.i>=D.g.length){await sleep(1500,run);if(run===RUN)runPhase("reread");}
+}
+function dictCtl(act){
+  if(!D)return;
+  if(act==="pause"){if(D.paused){D.paused=false;if(D.phase==="dict"){var r=++RUN;dictLoop(r);}renderPlayer();}else{D.paused=true;try{speechSynthesis.cancel();}catch(e){}if(D.phase==="dict")RUN++;renderPlayer();}return;}
+  if(D.phase!=="dict")return;
+  if(act==="again"){}
+  if(act==="prev")D.i=Math.max(0,D.i-1);
+  if(act==="next"){D.i=Math.min(D.g.length,D.i+1);}
+  D.wait=false;D.paused=false;var r2=++RUN;try{speechSynthesis.cancel();}catch(e){}renderPlayer();dictLoop(r2);
+}
+
+/* affichage */
+function fmtD(iso){try{return new Date(iso).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});}catch(e){return "";}}
+function renderDictList(){
+  var el=$("dict-play");el.innerHTML="";$("dict-home").style.display="";
+  var h="";DICT.forEach(function(d){var st=state.dict[d.id];
+    h+='<button class="dcard'+(st?" done":"")+'" data-dict="'+d.id+'"><span class="dsess">'+esc(d.s)+'</span><b>'+esc(d.a)+'</b><span>'+esc(d.w)+" · "+esc(d.y)+'</span>'+
+      (st?'<span class="dres">Faite le '+fmtD(st.d)+(st.e!=null?" · "+st.e+" faute"+(st.e>1?"s":""):"")+'</span>':'<span class="dres todo">'+d.t.split(/\s+/).length+' mots</span>')+'</button>';});
+  $("dict-list").innerHTML=h;
+  $("dict-warn").textContent=!canSpeak?"Cet appareil ne sait pas lire à voix haute : le texte s’affichera groupe par groupe, à lire par quelqu’un d’autre.":(frVoices().length?"":"Si aucune voix ne parle, installe une voix française : Paramètres › Accessibilité › Synthèse vocale.");
+}
+function setRow(){
+  var v=frVoices(),cur=pickVoice();
+  var h='<div class="dset"><label>Voix<select data-set="voice">'+(v.length?v.map(function(x){return '<option'+(cur&&x.name===cur.name?" selected":"")+'>'+esc(x.name)+'</option>';}).join(""):'<option>Voix française de l’appareil</option>')+'</select></label>';
+  h+='<label>Vitesse de lecture<select data-set="rate">'+[[.75,"Lente"],[.9,"Normale"],[1,"Rapide"]].map(function(o){return '<option value="'+o[0]+'"'+(DSET.rate==o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label>';
+  h+='<label>Temps pour écrire<select data-set="write">'+[[1.5,"Beaucoup"],[1,"Normal"],[.7,"Peu"]].map(function(o){return '<option value="'+o[0]+'"'+(DSET.write==o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label>';
+  h+='<label>Passage au groupe suivant<select data-set="auto"><option value="1"'+(DSET.auto?" selected":"")+'>Automatique</option><option value="0"'+(!DSET.auto?" selected":"")+'>Quand je touche « Suivant »</option></select></label></div>';
+  return h;}
+function boardHTML(d){return '<div class="board"><span>Au tableau</span><b>'+esc(d.ref)+'</b>'+(d.board.length?'<b>'+d.board.map(esc).join(" · ")+'</b>':"")+'</div>';}
+function renderPlayer(){
+  if(!D)return renderDictList();
+  $("dict-home").style.display="none";
+  var d=D.d,ph=D.phase,h='<div class="actions"><button class="ghost back" data-dact="close">← Toutes les dictées</button></div>';
+  h+='<div class="card dplayer" style="--c:var(--fr)"><div class="qmeta"><span>Brevet '+esc(d.s)+'</span><span class="score">'+d.t.split(/\s+/).length+' mots</span></div>';
+  var steps=[["read","1. Première lecture"],["dict","2. Dictée"],["reread","3. Relecture"],["fix","4. Correction"]];
+  var idx={prep:-1,read:0,dict:1,reread:2,self:2,fix:3}[ph];
+  h+='<ol class="dsteps">'+steps.map(function(s,i){return '<li class="'+(i<idx?"ok":i===idx?"on":"")+'">'+s[1]+'</li>';}).join("")+'</ol>';
+  if(ph==="prep"){
+    h+=boardHTML(d)+'<p>Prends une feuille et un stylo. Comme le jour du brevet : écoute d’abord le texte en entier, puis écris-le groupe de mots par groupe de mots (chaque groupe est lu deux fois, avec la ponctuation), et termine par la relecture. Écris une ligne sur deux.</p>';
+    h+=setRow()+'<div class="actions"><button class="go" data-dact="start">▶ Commencer la dictée</button><button class="ghost" data-dact="skip">Passer à la dictée sans la première lecture</button></div>';
+    if(!canSpeak||!frVoices().length)h+='<p class="note">'+(!canSpeak?"Pas de lecture à voix haute sur cet appareil : les groupes de mots s’afficheront pour qu’un adulte les lise.":"Aucune voix française détectée pour l’instant. Si rien ne se lit, installe-la dans les paramètres de la tablette (Synthèse vocale).")+'</p>';
+  }else if(ph==="read"||ph==="reread"||ph==="dict"){
+    h+='<div class="dnow"><div class="dbig" id="dbig"></div><div class="bar"><i id="dbar" style="width:0%"></i></div><p class="note" id="dhint"></p>'+(D.fallback&&!canSpeak?'<p class="dfall">'+esc(D.fallback)+'</p>':"")+'</div>';
+    h+='<div class="dctl">';
+    if(ph==="dict")h+='<button class="ghost" data-dact="prev" aria-label="Groupe précédent">⏮ Précédent</button><button class="ghost" data-dact="again">↺ Répéter</button>';
+    h+='<button class="go" data-dact="pause">'+(D.paused?"▶ Reprendre":"⏸ Pause")+'</button>';
+    if(ph==="dict")h+='<button class="ghost" data-dact="next">Suivant ⏭</button>';
+    h+='</div>'+(ph==="read"?'<div class="actions"><button class="ghost" data-dact="skip">Passer à la dictée</button></div>':ph==="reread"?'<div class="actions"><button class="ghost" data-dact="fix">J’ai fini : voir le texte</button></div>':"");
+    h+='<details class="dmore"><summary>Réglages</summary>'+setRow()+'</details>';
+  }else if(ph==="self"){
+    h+='<p class="dbig">Relis-toi.</p><p>Vérifie les accords (sujet-verbe, participes passés, adjectifs), les homophones et la ponctuation. Quand tu as fini, ouvre le texte pour corriger ta copie.</p>';
+    h+='<div class="actions"><button class="go" data-dact="fix">Voir le texte et me corriger</button><button class="ghost" data-dact="reread">Réécouter la relecture</button></div>';
+  }else if(ph==="fix"){
+    var st=state.dict[d.id];
+    h+='<p class="note">Compare mot à mot avec ta copie et souligne chaque faute.</p><div class="dtext">'+d.t.split("\n").map(function(p){return p.indexOf("T:")===0?"<p class=\"dtitle\">"+esc(p.slice(2))+"</p>":"<p>"+esc(p)+"</p>";}).join("")+'<p class="dref">'+esc(d.ref)+'</p></div>';
+    h+='<label class="dfaults">Nombre de fautes <input type="number" id="dnb" min="0" max="99" inputmode="numeric" value="'+(st&&st.e!=null?st.e:"")+'"></label>';
+    h+='<div class="actions"><button class="go" data-dact="save">Enregistrer</button><button class="ghost" data-dact="restart">Refaire cette dictée</button></div><p class="note" id="dsaved"></p>';
+  }
+  h+='</div>';
+  $("dict-play").innerHTML=h;renderProgress();
+}
+function renderProgress(){
+  if(!D)return;var big=$("dbig"),bar=$("dbar"),hint=$("dhint");if(!big)return;
+  if(D.phase==="dict"){var n=D.g.length,i=Math.min(D.i,n-1);
+    big.textContent=D.paused?"En pause":"Groupe "+(i+1)+" sur "+n;bar.style.width=Math.round(100*D.i/n)+"%";
+    hint.textContent=D.wait?"Touche « Suivant » quand tu as fini d’écrire.":"Chaque groupe est lu deux fois. « Répéter » le relit.";
+  }else{var tot=sentences(D.d.t).length;big.textContent=D.paused?"En pause":(D.phase==="read"?"Écoute sans écrire":"Relecture : vérifie ta copie");bar.style.width=Math.round(100*(D.step||0)/tot)+"%";hint.textContent=D.phase==="read"?"Le texte est lu en entier, une première fois.":"Dernière lecture, sans la ponctuation.";}
+}
+$("view-dictees").addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-dict],[data-dact]"):null;if(!b)return;
+  if(b.hasAttribute("data-dict"))return openDict(b.getAttribute("data-dict"));
+  var a=b.getAttribute("data-dact");
+  if(a==="close")return closeDict();
+  if(a==="start"){D.i=0;return runPhase("read");}
+  if(a==="skip"){hush();D.i=0;return runPhase("dict");}
+  if(a==="reread")return runPhase("reread");
+  if(a==="fix"){hush();wake(false);D.phase="fix";renderPlayer();return;}
+  if(a==="restart")return openDict(D.d.id);
+  if(a==="save"){var v=parseInt($("dnb").value,10);state.dict[D.d.id]={d:new Date().toISOString(),e:isNaN(v)?null:v};save();$("dsaved").textContent="C’est noté."+(isNaN(v)?"":v===0?" Zéro faute, bravo !":v<=5?" Très bien, repère tes erreurs pour ne plus les refaire.":" Note les mots et les règles à revoir.");return;}
+  dictCtl(a);
+});
+$("view-dictees").addEventListener("change",function(ev){
+  var s=ev.target.getAttribute&&ev.target.getAttribute("data-set");if(!s)return;
+  var v=ev.target.value;DSET[s]=s==="voice"?v:s==="auto"?v==="1":parseFloat(v);dsave();
+  if(D&&D.phase==="dict"&&s==="auto"&&DSET.auto&&D.wait){D.wait=false;D.i++;var r=++RUN;dictLoop(r);}
+});
+renderDictList();
+
 /* ---------- Onglets ---------- */
-var VIEWS=["annales","qcm","epreuves"];
+var VIEWS=["annales","dictees","qcm","epreuves"];
 function show(v){
   if(VIEWS.indexOf(v)<0)v="annales";
+  if(v!=="dictees"&&D&&!D.paused&&(D.phase==="read"||D.phase==="dict"||D.phase==="reread")){D.paused=true;hush();wake(false);renderPlayer();}
   VIEWS.forEach(function(k){
     $("view-"+k).classList.toggle("on",k===v);
     $("tab-"+k).setAttribute("aria-selected",k===v?"true":"false");

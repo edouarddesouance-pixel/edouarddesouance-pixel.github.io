@@ -211,6 +211,27 @@ def t_hanzi(br):
     check('Hanzi : à chaque réponse cochée dans le QCM, le mot est lu en chinois (10 questions)', ok and not pg.errs, (seen, pg.errs))
     ctx.close()
 
+@group('dictee')
+def t_dictee(br):
+    ctx, pg = new(br, vp=(390, 844))
+    ctx.add_init_script("window.__dit=[];SpeechSynthesis.prototype.getVoices=function(){return [{name:'Voix fr',lang:'fr-FR'}]};"
+        "SpeechSynthesis.prototype.speak=function(u){window.__dit.push(u.text);setTimeout(function(){u.onend&&u.onend()},15)};SpeechSynthesis.prototype.cancel=function(){}")
+    app(pg, 'brevet', 'brune', '#dictees')
+    n = pg.locator('.dcard').count(); click(pg, '.dcard[data-dict="zola2026"]')
+    tableau = pg.inner_text('.board')
+    pg.select_option('[data-set="write"]', '0.7'); click(pg, '[data-dact="start"]', wait=9000)
+    dit = pg.evaluate("window.__dit"); groupe = pg.inner_text('#dbig')
+    check('Brevet, dictées : 8 dictées, mots au tableau, lecture préalable puis dictée par groupes avec la ponctuation',
+          n == 8 and 'tocsin' in tableau and dit[0].startswith('Première lecture') and any(t.startswith('Dictée.') for t in dit)
+          and any(', virgule' in t for t in dit) and groupe.startswith('Groupe'), (n, tableau, dit[:4], groupe))
+    check('Brevet, dictées : le texte reste caché pendant la dictée', 'Hyène' not in pg.inner_text('#dict-play'), pg.inner_text('#dict-play')[:200])
+    click(pg, '[data-dact="pause"]'); paused = pg.inner_text('#dbig'); r = back(pg, 1)
+    check('Brevet, dictées : pause, puis Retour ramène à la liste', paused == 'En pause' and pg.locator('.dcard').count() == 8, (paused, r))
+    click(pg, '.dcard[data-dict="sand2023"]'); click(pg, '[data-dact="skip"]', wait=4000)
+    check('Brevet, dictées : « Passer à la dictée » saute la première lecture', pg.evaluate("window.__dit.some(function(t){return t.indexOf('Je me souviens')===0&&t.indexOf('virgule')>0})"), pg.evaluate("window.__dit.slice(-3)"))
+    check('aucune erreur dans les dictées', not pg.errs, pg.errs)
+    ctx.close()
+
 @group('claude')
 def t_claude(br):
     ctx, pg = new(br, mock=mock)
