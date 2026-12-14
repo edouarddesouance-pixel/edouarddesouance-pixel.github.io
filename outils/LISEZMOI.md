@@ -35,3 +35,13 @@ Elles ne suivent pas les modifications du site : les mettre à jour à part si l
 ## Gros fichiers
 
 `apps/strokes.js` (tracés de Hanzi) et `pyodide/` (moteur Python) ne sont pas téléchargés à l'installation : ils sont mis en cache à leur première utilisation.
+
+## Textes de lecture de Hanzi Éclair
+
+Les 120 textes (20 par classe, de la 5e à la terminale) sont rédigés dans `outils/textes/n1.txt` … `n6.txt`, un fichier par classe :
+une ligne `## Titre français | 中文标题`, puis pour chaque phrase une ligne en chinois, mots séparés par des espaces, et sa traduction.
+Les mots absents du dictionnaire de l'appli vont dans `outils/textes/glossaire.txt` (`mot|traduction`).
+
+1. Vérifier : `python3 outils/textes/verif.py outils/textes/n*.txt` (la ligne « manquants » doit être vide).
+2. Construire : `pip install pypinyin`, puis `python3 outils/textes/construire_textes.py apps/hanzi-textes.js` (le pinyin est calculé, tons de 一 et 不 compris).
+3. Reprendre « Modifier le site » à l'étape 2.

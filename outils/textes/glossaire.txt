@@ -1,0 +1,344 @@
+# mot | traduction (le pinyin est calculé)
+安娜|Anna (prénom)
+小明|Xiaoming (prénom)
+小红|Xiaohong (prénom)
+大中|Dazhong (prénom)
+李文|Li Wen (nom)
+星期天|dimanche
+法国人|Français (personne)
+十二月|décembre
+服务员|serveur, serveuse
+喂|allô
+妹妹|petite sœur
+座|classificateur des montagnes, des bâtiments
+爷爷|grand-père (paternel)
+颜色|couleur
+一下|un peu, un instant (après un verbe)
+中午|midi
+午饭|déjeuner
+同学们|camarades (de classe), les élèves
+明年|l'année prochaine
+星期二|mardi
+星期三|mercredi
+星期四|jeudi
+说说|parler un peu, raconter
+卡|carte
+咖啡|café
+咖啡店|café (lieu)
+季节|saison
+请客|inviter, offrir (payer pour les autres)
+弟弟|petit frère
+数学|mathématiques
+晴天|beau temps, ciel dégagé
+暑假|vacances d'été
+桌子|table, bureau
+游泳|nager, natation
+豆浆|lait de soja
+狗|chien
+篮球|basket-ball
+舒服|confortable, se sentir bien
+苹果|pomme
+雪|neige
+预报|prévision
+亲爱|cher, chère (en tête de lettre)
+出门|sortir de chez soi
+包子|petit pain farci à la vapeur
+可爱|mignon, adorable
+大人|adulte
+孩子们|les enfants
+洗洗|laver un peu
+红包|enveloppe rouge (contenant de l'argent)
+问问|demander, se renseigner
+雨伞|parapluie
+修|réparer
+博物馆|musée
+参观|visiter
+左右|environ ; gauche et droite
+团圆|se réunir (en famille)
+复习|réviser
+容易|facile
+巴黎|Paris
+录音|enregistrement
+窗户|fenêtre
+太极拳|taiji quan (gymnastique chinoise)
+旅行|voyage, voyager
+代替|remplacer
+查|chercher, vérifier
+梦想|rêve
+湿|mouillé
+发烧|avoir de la fièvre
+西班牙|Espagne
+猫|chat
+西瓜|pastèque
+疼|avoir mal, douleur
+一直|toujours, sans cesse ; tout droit
+紧张|tendu, stressé
+考试|examen
+耐心|patient, patience
+聊天|bavarder, discuter
+草莓|fraise
+不可思议|incroyable, inimaginable
+学生证|carte d'étudiant
+月饼|gâteau de lune
+鸟|oiseau
+一边|d'un côté ; 一边…一边… : tout en…
+中秋节|fête de la mi-automne
+中间|milieu, au milieu
+北京人|Pékinois (personne)
+十几|une dizaine, plus de dix
+女孩|fille, fillette
+好好|bien, comme il faut
+家人|famille, membres de la famille
+拿出|sortir (un objet)
+时差|décalage horaire
+春假|vacances de printemps
+有点儿|un peu (souvent négatif)
+画儿|peinture, dessin
+胖胖|tout rond, potelé
+身边|à côté de soi, auprès de soi
+几乎|presque
+讲价|marchander
+保护|protéger
+冰雪节|fête de la glace et de la neige
+参加|participer, prendre part à
+孤单|seul, solitaire
+历史|histoire (passé)
+叶子|feuille
+周末|week-end
+哈尔滨|Harbin (ville)
+哭|pleurer
+土|terre
+奶奶|grand-mère (paternelle)
+阿姨|tante ; madame (appellation polie)
+外婆|grand-mère (maternelle)
+客人|client, invité
+长寿面|nouilles de longévité
+度|degré
+建|construire
+建筑|bâtiment, construction
+杂志|magazine
+批评|critiquer
+掉|tomber
+搬到|déménager à
+效率|efficacité
+晒|exposer au soleil ; 晒太阳 : prendre le soleil
+普通|ordinaire
+暖和|doux, tiède (temps)
+椅子|chaise
+交流|échanger, communiquer
+大熊猫|panda géant
+爬|grimper
+篮球队|équipe de basket
+稳|stable, sûr
+穷|pauvre
+空气|air
+竹子|bambou
+组织|organiser
+终于|enfin, finalement
+绿色|vert
+聊|bavarder
+草地|pelouse, herbe
+赚|gagner (de l'argent)
+迷路|se perdre
+遇到|rencontrer (par hasard)
+遍|fois (du début à la fin)
+静|calme, silencieux
+安静|calme, tranquille
+下去|descendre ; continuer
+两边|les deux côtés
+为了|pour, afin de
+之一|l'un des
+书法|calligraphie
+从来|jamais (从来不/没)
+信息|message, information
+公里|kilomètre
+出发|partir, se mettre en route
+南边|au sud
+口语|langue orale
+只是|seulement, juste
+后来|ensuite, plus tard
+回信|répondre à une lettre
+回到|revenir à
+夜车|train de nuit
+学会|apprendre (à faire), maîtriser
+差点儿|faillir, presque
+打工|faire un petit boulot
+放下|poser, lâcher
+朋友们|les amis
+极了|extrêmement
+每次|chaque fois
+清新|frais, pur
+热情|chaleureux
+特有|propre à, caractéristique
+第二|deuxième
+菜市场|marché (aux légumes)
+西南|sud-ouest
+认出|reconnaître
+越来越|de plus en plus
+跑来跑去|courir dans tous les sens
+过去|passer ; le passé
+这里|ici
+那样|comme ça, de cette manière
+酒店|hôtel
+长大|grandir
+难看|laid
+饭菜|repas, plats
+几千|plusieurs milliers
+幅|classificateur des tableaux
+必|forcément, nécessairement
+扇|classificateur des portes et fenêtres
+拆|démolir
+按|appuyer ; 按喇叭 : klaxonner
+段|classificateur : période, passage
+灯|lampe, lumière
+由|par, de (la part de)
+考|passer un examen ; 考上 : être admis
+脚|pied, patte
+脸|visage, joue
+蛇|serpent
+一般|en général, ordinaire
+上海人|Shanghaïen (personne)
+上海话|shanghaïen (dialecte)
+下来|descendre ; (résultat qui se fixe)
+不同|différent
+不过|cependant, toutefois
+中心|centre
+之间|entre
+乌龙茶|thé oolong
+事故|accident
+于是|alors, sur ce
+享受|plaisir ; profiter de
+人生|la vie (d'une personne)
+以外|en dehors de ; 除了…以外 : à part…
+会计|comptable
+使用|utiliser
+值得|valoir la peine
+做到|parvenir à faire
+健康|santé ; en bonne santé
+全校|toute l'école
+公司|entreprise
+公平|juste, équitable
+关心|se soucier de
+准时|à l'heure, ponctuel
+几百|plusieurs centaines
+出国|partir à l'étranger
+出差|voyage d'affaires
+出现|apparaître
+压力|pression, stress
+反而|au contraire
+发展|développement ; se développer
+受到|recevoir, subir
+变得|devenir
+只要|il suffit que
+可惜|dommage, regrettable
+司机|chauffeur, conducteur
+合理|raisonnable
+喇叭|klaxon
+回头|se retourner ; 回头想想 : en y repensant
+埃菲尔|Eiffel
+声调|ton (de la syllabe)
+外地|autre région (que la sienne)
+外地人|personne d'une autre région
+多此一举|faire une chose superflue
+大多|la plupart
+孔子|Confucius
+孙子|petit-fils
+家庭|famille, foyer
+尊重|respecter, respect
+差别|différence
+年轻人|les jeunes
+广东人|Cantonais (personne)
+广东话|cantonais (dialecte)
+当面|en face, en présence de quelqu'un
+律师|avocat
+志愿者|bénévole
+思想家|penseur
+想到|penser à
+想想|réfléchir un peu
+感受|ressenti, impression
+成语|expression figée (chengyu)
+打开|ouvrir
+打扰|déranger
+担心|s'inquiéter
+握手|se serrer la main
+收入|revenu
+收获|récolte, résultat obtenu
+政府|gouvernement
+故乡|pays natal
+教育家|éducateur, pédagogue
+散步|se promener
+方式|manière, mode
+方言|dialecte
+春运|migration du Nouvel An (transports)
+普通话|mandarin (langue standard)
+最后|finalement, en dernier
+有些|certains, quelques
+未来|avenir, futur
+机会|occasion, chance
+机器|machine
+来说|对…来说 : pour…
+样子|aspect, allure
+楼房|immeuble
+比赛|compétition, concours
+浪费|gaspiller
+激动|ému, excité
+火车票|billet de train
+点头|hocher la tête
+特色|caractéristique, spécificité
+环境|environnement
+电子书|livre numérique
+画蛇添足|ajouter des pattes au serpent (en faire trop)
+留下来|rester, être conservé
+留学|étudier à l'étranger
+留学生|étudiant étranger
+眼睛|yeux
+社交|social (relations)
+社区|quartier, communauté
+稳定|stable
+笔友|correspondant (épistolaire)
+简单|simple
+精神|esprit ; en forme, alerte
+约好|se donner rendez-vous, convenir
+经历|expérience vécue
+经济|économie
+绿茶|thé vert
+网上|en ligne, sur Internet
+网络|réseau, Internet
+老家|village natal
+联系|contacter, contact
+胡同|hutong (ruelle de Pékin)
+艺术|art
+节奏|rythme
+茶馆|maison de thé
+街道|rue
+视频|vidéo
+解渴|étancher la soif
+认为|penser, estimer
+设计师|designer, créateur
+误会|malentendu
+课间操|gymnastique de la récréation
+责任|responsabilité
+距离|distance
+辛苦|dur, pénible
+这时|à ce moment-là
+这样|ainsi, comme ça
+进步|progrès
+选择|choisir, choix
+通过|par, grâce à ; passer
+避免|éviter
+那么|si, tellement ; alors
+那时候|à ce moment-là
+邻居|voisin
+里面|à l'intérieur
+铁塔|tour (métallique)
+闻到|sentir (une odeur)
+附近|à proximité
+随时|à tout moment
+随着|avec, au fur et à mesure de
+需要|avoir besoin
+飞机票|billet d'avion
+高楼|grand immeuble, tour
+高考|concours d'entrée à l'université (gaokao)
+高铁|train à grande vitesse
+看看|regarder un peu, jeter un œil
+长出|pousser, sortir (plantes)

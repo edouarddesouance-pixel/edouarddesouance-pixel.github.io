@@ -211,6 +211,29 @@ def t_hanzi(br):
     check('Hanzi : à chaque réponse cochée dans le QCM, le mot est lu en chinois (10 questions)', ok and not pg.errs, (seen, pg.errs))
     ctx.close()
 
+@group('textes')
+def t_textes(br):
+    ctx, pg = new(br)
+    ctx.add_init_script("window.__dit=[];SpeechSynthesis.prototype.speak=function(u){window.__dit.push(u.text);u.onend&&setTimeout(u.onend,20)};SpeechSynthesis.prototype.cancel=function(){}")
+    app(pg, 'hanzi', 'brune'); click(pg, '[data-go="texts"]')
+    n = pg.evaluate("[1,2,3,4,5,6].map(l=>TEXTS.filter(t=>t.lv===l).length)")
+    check('Hanzi : 20 textes pour chacune des 6 classes', n == [20] * 6, n)
+    check('Hanzi : la liste des textes s\'ouvre sur la classe de Brune (3e)', pg.locator('.chip.on[data-tlv="3"]').count() == 1)
+    click(pg, '[data-topen="3-1"]')
+    check('Hanzi : texte en caractères seuls par défaut (pinyin et traduction masqués)', pg.locator('rt').count() == 0 and pg.locator('.tr').count() == 0)
+    click(pg, '.hz[data-g="3"]')
+    info = pg.locator('#modal .py').inner_text() if pg.locator('#modal .py').count() else ''
+    check('Hanzi : un caractère touché est lu et affiche pinyin et sens', info == 'shàng' and pg.evaluate("window.__dit.slice(-1)[0]") == '上' and 'sur' in pg.locator('#modal .fr').inner_text(), info)
+    click(pg, '[data-close]')
+    a = pg.locator('.hz[data-g="0"]').bounding_box(); b = pg.locator('.hz[data-g="1"]').bounding_box()
+    pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2); pg.mouse.down()
+    pg.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2, steps=4); pg.mouse.up(); pg.wait_for_timeout(300)
+    check('Hanzi : deux caractères glissés donnent le mot, sa lecture et son sens', pg.locator('#modal .py').inner_text() == 'xīng qī' and pg.locator('#modal .fr').inner_text() == 'semaine', pg.locator('#modal').inner_text()[:120])
+    click(pg, '[data-close]'); click(pg, '[data-tread]')
+    lu = pg.evaluate("JSON.parse(localStorage.getItem('hanzi-eclair-v1')).tx")
+    check('Hanzi : « J\'ai lu ce texte » enregistre la lecture et propose le texte suivant', '3-1' in (lu or {}) and pg.locator('[data-topen="3-2"]').count() == 1 and not pg.errs, (lu, pg.errs))
+    ctx.close()
+
 @group('dictee')
 def t_dictee(br):
     ctx, pg = new(br, vp=(390, 844))
