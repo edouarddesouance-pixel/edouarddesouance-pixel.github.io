@@ -342,3 +342,310 @@
 高铁|train à grande vitesse
 看看|regarder un peu, jeter un œil
 长出|pousser, sortir (plantes)
+# terminale (textes ajoutés le 15 déc. 2026)
+丢|perdre, égarer
+丽|beau, belle
+举|lever
+伤|blessure ; blesser
+傻|bête, idiot
+光|lumière, clarté
+刷|faire défiler (un écran) ; brosser
+匹|classificateur des chevaux
+却|mais, pourtant
+句|classificateur : phrase, vers
+孝|piété filiale
+扫|balayer ; scanner
+指|désigner, signifier ; doigt
+挖|creuser
+摸|toucher, tâter
+撞|heurter, se cogner
+既|à la fois (既…又…)
+杰|remarquable, éminent
+泥|boue
+游|voyager ; nager
+田|champ
+留|rester, garder
+疑|douter, soupçonner
+称|appeler, nommer
+糖|sucre, bonbon
+背|réciter par cœur ; dos
+腿|jambe
+荒|en friche, abandonné
+选|choisir
+通|être desservi, relier
+镇|bourg
+闯|forcer, foncer ; 闯红灯 : griller un feu rouge
+霜|givre
+靠|compter sur, s'appuyer
+一头|la tête la première
+一次性|jetable, à usage unique
+上亿|plus de cent millions
+上千万|des dizaines de millions
+上来|monter, venir (vers soi)
+上班族|salariés, gens qui travaillent
+不久|peu de temps après
+不仅|non seulement
+不少|beaucoup, pas mal
+与此同时|en même temps
+丝绸|soie
+丝绸之路|Route de la soie
+严重|grave, sérieux
+中医|médecine chinoise
+中学生|collégien, lycéen
+中秋|mi-automne
+二维码|QR code
+人工智能|intelligence artificielle
+仍然|toujours, encore
+从此|dès lors, depuis
+付款|payer
+代价|prix, coût (sacrifice)
+代表|représenter
+代表性|représentatif
+以内|en moins de, à l'intérieur de
+仿佛|comme si, sembler
+优秀|excellent
+伟大|grand, illustre
+位于|se trouver, être situé
+位置|position, place
+作者|auteur
+依然|toujours, encore
+依靠|compter sur, dépendre de
+借给|prêter à
+充满|plein de, rempli de
+克服|surmonter
+兔子|lièvre, lapin
+关键|clé, essentiel
+养老院|maison de retraite
+冒着|braver, au risque de
+写出|écrire, exprimer (par écrit)
+农具|outil agricole
+冬至|solstice d'hiver
+减负|alléger la charge (scolaire)
+出生|naître
+列入|inscrire, faire figurer
+前面|devant
+动作|geste, mouvement
+动物园|zoo
+包含|contenir, comprendre
+博瓦尔|Beauval (zoo)
+危险|danger, dangereux
+友谊|amitié
+发愁|se faire du souci
+取得|obtenir
+古人|les anciens
+古时候|autrefois, dans l'Antiquité
+可见|on voit que, on peut en déduire
+同样|de même, pareillement
+名录|liste, registre
+听到|entendre
+吸引|attirer
+呼吁|appeler à, lancer un appel
+品德|vertu, qualité morale
+哪个|lequel, quel
+哪里|où
+唐朝|dynastie Tang
+商人|marchand, commerçant
+商人们|les marchands
+商品|marchandise
+回去|retourner (là-bas)
+回来|revenir
+困难|difficulté
+国宝|trésor national
+土路|chemin de terre
+在于|résider dans, tenir à
+坏事|mauvaise chose, malheur
+坚持不懈|persévérer sans relâche
+培训|formation
+外交|diplomatie
+外卖|repas à emporter, livraison
+外卖员|livreur de repas
+大城市|grande ville
+大山|grande montagne
+大部分|la plupart
+大量|grande quantité
+失去|perdre
+失落|perte, désarroi
+女孩子|fille
+奸诈|fourbe, perfide
+好事|bonne chose
+如今|aujourd'hui, de nos jours
+如何|comment
+如此|ainsi, de la sorte
+姓名|nom et prénom
+子女|enfants (fils et filles)
+子子孙孙|les générations successives
+子孙|descendants
+孝顺|filial, respectueux envers ses parents
+孤独|solitude ; solitaire
+守株待兔|attendre le lièvre près de la souche (compter sur la chance)
+安心|être tranquille, rassuré
+安慰|consoler
+宋国|royaume de Song
+宗教|religion
+宝宝|bébé
+实现|réaliser
+宫殿|palais
+家乡|ville natale, pays natal
+宽阔|large, vaste
+对话|dialogue
+寿命|durée de vie
+将近|près de, presque
+尊严|dignité
+小镇|petite ville, bourgade
+常见|courant, fréquent
+干活|travailler (manuellement)
+平均|moyen, en moyenne
+开设|ouvrir, proposer (un cours)
+引人注目|frappant, qui attire l'attention
+引起|provoquer, susciter
+强盗|brigand
+当作|considérer comme
+影响|influencer ; influence
+得到|obtenir
+得意|content de soi
+心里|dans son cœur, au fond de soi
+必须|devoir, il faut
+忠诚|loyal, loyauté
+思考|réfléchir
+恐怕|craindre que, sans doute
+想法|idée, opinion
+想起|se rappeler
+愚公|Yugong (le vieux fou)
+懂得|comprendre, savoir
+戏剧|théâtre
+战争|guerre
+打仗|faire la guerre, combattre
+技术|technique, technologie
+按照|selon, d'après
+接待|accueillir, recevoir
+提出|proposer, avancer
+摔断|se casser (en tombant)
+播种|semer
+放弃|abandonner, renoncer
+政策|politique (mesures)
+故宫|Cité interdite
+效果|effet, résultat
+教科文|éducation, science et culture (UNESCO)
+数量|quantité
+整个|tout, entier
+整体|ensemble, tout
+整天|toute la journée
+整齐|bien rangé, aligné
+文字|écriture, texte
+文章|article, texte
+时代|époque
+明朝|dynastie Ming
+是否|si, oui ou non
+晚年|vieillesse
+智能|intelligent ; 智能手机 : smartphone
+服务|service
+期待|attente, espérer
+本身|soi-même, en soi
+李白|Li Bai (poète)
+条件|condition
+树桩|souche
+校外|hors de l'école
+根据|selon, d'après
+桥梁|pont
+检查|vérifier, contrôler
+正好|justement, tout juste
+正直|droit, intègre
+比喻|métaphore ; comparer
+污染|pollution
+沙漠|désert
+治疗|traitement, soigner
+清明|Qingming (fête des morts, « Clarté pure »)
+清朝|dynastie Qing
+游客|touriste, visiteur
+演员|acteur
+激烈|vif, acharné
+照顾|s'occuper de, prendre soin
+熊猫|panda
+爆发|éclater
+爆炸|explosion
+独立|indépendant
+现存|encore existant
+瓷器|porcelaine
+甚至|même, jusqu'à
+田边|au bord du champ
+田里|dans les champs
+电动车|scooter électrique
+疾病|maladie
+白白|pour rien, gratuitement
+百姓|le peuple
+皇宫|palais impérial
+看不见|invisible, qu'on ne voit pas
+看作|considérer comme
+看来|il semble que
+真正|véritable, vraiment
+碎片化|fragmenté
+种地|cultiver la terre
+称为|appeler, nommer
+穷尽|fin, limite
+立春|Début du printemps (période solaire)
+竞争|concurrence, compétition
+竟然|contre toute attente
+等于|être égal à, revenir à
+紫禁城|Cité pourpre interdite
+红灯|feu rouge
+结合|associer, combiner
+继续|continuer
+翻译|traduire
+老年人|personnes âgées
+老爷爷|vieux monsieur, grand-père
+老街|vieille rue
+老龄化|vieillissement (de la population)
+联合国|Nations unies
+聪明|intelligent
+背后|derrière, en coulisse
+能力|capacité
+脉搏|pouls
+脸谱|masque peint (opéra de Pékin)
+至今|jusqu'à aujourd'hui
+舌头|langue (organe)
+艺人|artiste (du spectacle)
+节气|période solaire
+节省|économiser
+茶叶|feuilles de thé
+草药|plante médicinale
+街头|rue, dans la rue
+补习班|cours de soutien privé
+表现|manifestation, se manifester
+西医|médecine occidentale
+规模|envergure, échelle
+诗人|poète
+诗仙|l'Immortel de la poésie
+象征|symbole
+起来|(se lever ; marque le début ou le résultat)
+转化|se transformer
+软件|logiciel, application
+轰动|faire sensation
+边境|frontière
+迅速|rapide, rapidement
+运气|chance
+进去|entrer
+进行|mener, effectuer
+送到|livrer, apporter jusqu'à
+送达|livrer, remettre
+造成|causer, provoquer
+遗产|patrimoine, héritage
+遥远|lointain
+那天|ce jour-là
+那里|là-bas
+邻居们|les voisins
+重视|accorder de l'importance
+针灸|acupuncture
+钱包|portefeuille
+长安|Chang'an (ancienne capitale)
+长期|de longue durée
+长高|grandir (en taille)
+阅读|lecture, lire
+限制|limiter
+静夜思|Pensée d'une nuit calme (poème)
+非物质|immatériel
+面对|faire face à
+飞快|à toute vitesse
+餐盒|boîte à repas
+高山|haute montagne
+诗|poème
+地上|sur le sol, par terre

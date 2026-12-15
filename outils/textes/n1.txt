@@ -1,229 +1,231 @@
-## Bonjour ! | 你好
-你好 ！ 我 叫 小明 。
-Bonjour ! Je m'appelle Xiaoming.
-我 是 中国人 。
-Je suis chinois.
-你 叫 什么 名字 ？
-Comment t'appelles-tu ?
-我 叫 安娜 ， 我 是 法国人 。
-Je m'appelle Anna, je suis française.
-很 高兴 认识 你 ！
-Ravi de te connaître !
+## Ma journée | 我的一天
+我 每天 早上 七 点 起床 。
+Chaque matin, je me lève à sept heures.
+七 点 半 我 吃 早饭 ， 喝 一 杯 茶 。
+À sept heures et demie, je prends mon petit déjeuner et je bois une tasse de thé.
+八 点 我 去 学校 。
+À huit heures, je vais à l'école.
+下午 五 点 我 回 家 ， 做 作业 。
+À cinq heures de l'après-midi, je rentre à la maison et je fais mes devoirs.
+晚上 十 点 我 睡觉 。
+Le soir, je me couche à dix heures.
 
-## Ma famille | 我家
-我 家 有 五 个 人 ：
-Dans ma famille, nous sommes cinq :
-爸爸 、 妈妈 、 哥哥 、 姐姐 和 我 。
-papa, maman, mon grand frère, ma grande sœur et moi.
-爸爸 是 老师 ， 妈妈 也 是 老师 。
-Papa est professeur, maman aussi est professeur.
-哥哥 和 姐姐 都 是 学生 。
-Mon frère et ma sœur sont tous les deux élèves.
-我 爱 我 家 。
-J'aime ma famille.
+## Quelle heure est-il ? | 现在几点？
+请问 ， 现在 几 点 ？
+Excusez-moi, quelle heure est-il ?
+现在 两 点 二十 分 。
+Il est deux heures vingt.
+两 点 半 我 有 汉语 课 。
+À deux heures et demie, j'ai cours de chinois.
+我 要 走 了 ， 再见 ！
+Je dois y aller, au revoir !
+好 ， 明天 见 ！
+D'accord, à demain !
 
-## Quel âge as-tu ? | 你几岁？
-你 几 岁 ？
-Quel âge as-tu ?
-我 十二 岁 。
-J'ai douze ans.
-我 哥哥 十六 岁 ， 他 很 大 。
-Mon grand frère a seize ans, il est grand.
-我 姐姐 十四 岁 。
-Ma grande sœur a quatorze ans.
-你 呢 ？ 你 也 十二 岁 吗 ？
-Et toi ? Tu as aussi douze ans ?
+## Aujourd'hui, hier, demain | 今天、昨天、明天
+今天 是 星期三 。
+Aujourd'hui, nous sommes mercredi.
+昨天 是 星期二 ， 我 去 看 电影 了 。
+Hier, c'était mardi, je suis allé voir un film.
+明天 是 星期四 ， 我 要 去 朋友 家 玩儿 。
+Demain, c'est jeudi, je vais aller jouer chez un ami.
+今天 我 很 忙 ， 我 要 写 汉字 。
+Aujourd'hui, je suis très occupé, je dois écrire des caractères.
 
-## Qui est-ce ? | 他是谁？
-这 是 谁 ？
-Qui est-ce ?
-这 是 王 老师 。
-C'est le professeur Wang.
-那 是 谁 ？
-Et celle-là, qui est-ce ?
-那 是 我 的 朋友 ， 她 叫 小红 。
-C'est mon amie, elle s'appelle Xiaohong.
-她 是 中国人 ， 她 会 说 汉语 。
-Elle est chinoise, elle sait parler chinois.
+## Au restaurant | 在饭馆
+服务员 ： 您 好 ！ 请 坐 。 您 要 吃 什么 ？
+Serveur : Bonjour ! Asseyez-vous. Que désirez-vous manger ?
+我 要 一 个 饺子 和 一 个 鱼 。
+Je voudrais des raviolis et un poisson.
+您 要 喝 什么 ？
+Que voulez-vous boire ?
+我 要 一 杯 茶 ， 谢谢 。
+Je voudrais une tasse de thé, merci.
+好 的 ， 请 等 一下 。
+Très bien, patientez un instant.
 
-## Mon ami | 我的朋友
-我 有 一 个 中国 朋友 。
-J'ai un ami chinois.
-他 姓 王 ， 叫 王 大 中 。
-Son nom de famille est Wang, il s'appelle Wang Dazhong.
-他 十三 岁 ， 是 学生 。
-Il a treize ans, il est élève.
-他 会 说 汉语 ， 也 会 说 法语 。
-Il sait parler chinois, et aussi français.
-我们 是 好 朋友 。
-Nous sommes de bons amis.
+## J'ai faim | 我饿了
+妈妈 ， 我 饿 了 ！
+Maman, j'ai faim !
+现在 几 点 ？
+Quelle heure est-il ?
+十一 点 半 。
+Onze heures et demie.
+我们 十二 点 吃 午饭 。 你 先 喝 一点儿 水 吧 。
+On déjeune à midi. Bois d'abord un peu d'eau.
+好 吧 。 今天 中午 吃 什么 ？
+D'accord. Qu'est-ce qu'on mange ce midi ?
+吃 饺子 ！
+Des raviolis !
 
-## Tu aimes quoi ? | 你喜欢吃什么？
-你 喜欢 吃 什么 ？
-Qu'est-ce que tu aimes manger ?
-我 喜欢 吃 中国 菜 。
-J'aime manger chinois.
-我 不 喜欢 吃 鱼 。
-Je n'aime pas manger de poisson.
-我 妈妈 喜欢 吃 鱼 。
-Ma mère aime manger du poisson.
-你 呢 ？
-Et toi ?
+## Au téléphone | 打电话
+喂 ， 是 小明 吗 ？
+Allô, c'est Xiaoming ?
+是 我 。 你 是 谁 ？
+C'est moi. Qui est à l'appareil ?
+我 是 小红 。 你 明天 下午 忙 吗 ？
+C'est Xiaohong. Tu es occupé demain après-midi ?
+不 忙 。 你 有 什么 事 ？
+Non. Qu'est-ce qu'il y a ?
+我们 一起 去 看 电影 ， 好 吗 ？
+On va voir un film ensemble, d'accord ?
+好 啊 ！
+Bonne idée !
 
-## Vous êtes combien ? | 你们班有多少人？
-我们 班 有 二十八 个 学生 。
-Dans notre classe, il y a vingt-huit élèves.
-有 十五 个 女 学生 ， 十三 个 男 学生 。
-Il y a quinze filles et treize garçons.
-我们 的 老师 是 女 老师 。
-Notre professeur est une femme.
-她 很 好 ， 我们 都 喜欢 她 。
-Elle est très gentille, nous l'aimons tous.
+## Ma classe | 我的班
+我 在 北京 的 一 个 中学 学习 。
+J'étudie dans un collège de Pékin.
+我们 班 有 三十 个 同学 。
+Il y a trente élèves dans notre classe.
+我 的 同学 都 很 好 ， 老师 也 很 好 。
+Mes camarades sont tous gentils, et les professeurs aussi.
+我 最 喜欢 汉语 课 和 音乐 课 。
+Ce que je préfère, ce sont les cours de chinois et de musique.
 
-## Tu es d'où ? | 你是哪国人？
-你 是 哪 国 人 ？
-De quel pays es-tu ?
-我 是 法国人 。 你 呢 ？
-Je suis français. Et toi ?
-我 是 中国人 。
-Je suis chinois.
-你 会 说 汉语 吗 ？
-Tu sais parler chinois ?
-我 会 说 一点儿 。
-J'en parle un peu.
+## Le week-end | 周末
+星期六 早上 我 九 点 起床 。
+Le samedi matin, je me lève à neuf heures.
+上午 我 在 家 看 书 ， 听 音乐 。
+Le matin, je lis et j'écoute de la musique à la maison.
+下午 我 和 朋友 一起 去 玩儿 。
+L'après-midi, je vais m'amuser avec des amis.
+晚上 我们 看 电视 。
+Le soir, nous regardons la télévision.
+我 很 喜欢 星期六 ！
+J'adore le samedi !
 
-## L'anniversaire | 生日
-今天 是 我 的 生日 。
-Aujourd'hui, c'est mon anniversaire.
-我 十三 岁 了 ！
-J'ai treize ans !
-我 的 朋友 都 来 了 。
-Tous mes amis sont venus.
-爸爸 妈妈 也 在 家 。
-Papa et maman sont aussi à la maison.
-我们 一起 吃 了 很多 东西 。
-Nous avons mangé beaucoup de choses ensemble.
+## Pékin et Shanghai | 北京和上海
+北京 是 中国 的 首都 。
+Pékin est la capitale de la Chine.
+上海 在 海 边 ， 很 大 ， 也 很 美 。
+Shanghai est au bord de la mer, c'est une grande et belle ville.
+我 的 朋友 住 在 上海 。
+Mon ami habite à Shanghai.
+明年 我 想 去 北京 ， 也 想 去 上海 。
+L'année prochaine, je veux aller à Pékin et aussi à Shanghai.
 
-## À la maison | 在家
-今天 爸爸 不 在 家 。
-Aujourd'hui, papa n'est pas à la maison.
-妈妈 在 家 ， 哥哥 也 在 家 。
-Maman est à la maison, mon frère aussi.
-姐姐 呢 ？
-Et ma sœur ?
-她 不 在 家 ， 她 去 朋友 家 了 。
-Elle n'est pas là, elle est allée chez une amie.
+## Chanter | 唱歌
+我 姐姐 很 喜欢 唱歌 。
+Ma grande sœur adore chanter.
+她 唱 中国 歌 ， 也 唱 法国 歌 。
+Elle chante des chansons chinoises et des chansons françaises.
+她 唱 得 很 好听 。
+Elle chante très bien.
+我 不 会 唱歌 ， 我 喜欢 听 她 唱 。
+Moi, je ne sais pas chanter, j'aime l'écouter chanter.
 
-## Merci ! | 谢谢！
-你 好 ！ 这 是 你 的 书 吗 ？
-Bonjour ! C'est ton livre ?
-是 ， 是 我 的 。 谢谢 你 ！
-Oui, c'est le mien. Merci !
-不 谢 。
-De rien.
-再见 ！
-Au revoir !
-再见 ！
-Au revoir !
+## Mon stylo | 我的笔
+请问 ， 这 是 谁 的 笔 ？
+Excusez-moi, à qui est ce stylo ?
+这 是 我 的 笔 。
+C'est mon stylo.
+那 本 书 也 是 你 的 吗 ？
+Ce livre-là est aussi à toi ?
+不 是 ， 那 是 王 老师 的 书 。
+Non, c'est le livre du professeur Wang.
+我 可以 看看 吗 ？
+Je peux y jeter un œil ?
+可以 。
+Oui.
 
-## Le chinois | 学汉语
-我 在 学 汉语 。
-J'apprends le chinois.
-汉语 很 有意思 。
-Le chinois est très intéressant.
-汉字 不 太 多 ， 也 不 太 少 。
-Les caractères ne sont ni trop nombreux, ni trop peu nombreux.
-我 的 老师 是 中国人 。
-Mon professeur est chinois.
-她 说 ： “ 你 的 汉字 很 好 ！ ”
-Elle dit : « Tes caractères sont très bien ! »
+## Le cheval | 马
+我 家 后边 有 一 座 山 。
+Derrière chez moi, il y a une montagne.
+山 上 有 很多 马 。
+Sur la montagne, il y a beaucoup de chevaux.
+有 白 马 ， 也 有 黑 马 。
+Il y a des chevaux blancs et des chevaux noirs.
+我 想 学 骑 马 ， 可是 妈妈 说 我 太 小 了 。
+Je veux apprendre à monter à cheval, mais maman dit que je suis trop petit.
 
-## Grand et petit | 大和小
-我 家 有 两 个 孩子 。
-Chez moi, il y a deux enfants.
-哥哥 很 大 ， 我 很 小 。
-Mon frère est grand, je suis petit.
-哥哥 十八 岁 ， 我 八 岁 。
-Mon frère a dix-huit ans, j'ai huit ans.
-哥哥 爱 我 ， 我 也 爱 他 。
-Mon frère m'aime, et je l'aime aussi.
+## Où habites-tu ? | 你住在哪儿？
+你 住 在 哪儿 ？
+Où habites-tu ?
+我 住 在 学校 后边 。
+J'habite derrière l'école.
+你 家 里 有 几 个 人 ？
+Combien êtes-vous chez toi ?
+四 个 ： 爸爸 、 妈妈 、 我 和 一 个 小 妹妹 。
+Quatre : papa, maman, moi et une petite sœur.
+我 可以 去 你 家 玩儿 吗 ？
+Je peux venir jouer chez toi ?
+当然 可以 ！
+Bien sûr !
 
-## Les mois | 一年有十二个月
-一 年 有 十二 个 月 。
-Une année a douze mois.
-一月 、 二月 、 三月 …… 十二月 。
-Janvier, février, mars… décembre.
-我 的 生日 是 五月 。
-Mon anniversaire est en mai.
-我 妈妈 的 生日 是 十月 。
-L'anniversaire de ma mère est en octobre.
-你 的 生日 是 几 月 ？
-Ton anniversaire est en quel mois ?
+## Le thé | 喝茶
+中国人 很 喜欢 喝 茶 。
+Les Chinois aiment beaucoup boire du thé.
+早上 喝 ， 下午 喝 ， 晚上 也 喝 。
+Ils en boivent le matin, l'après-midi, et le soir aussi.
+我 爷爷 每天 喝 五 杯 茶 。
+Mon grand-père boit cinq tasses de thé par jour.
+我 不 喜欢 喝 茶 ， 我 喜欢 喝 水 。
+Moi, je n'aime pas le thé, j'aime boire de l'eau.
 
-## Tu as des frères ? | 你有哥哥吗？
-你 有 哥哥 吗 ？
-Tu as un grand frère ?
-没有 。 我 有 一 个 姐姐 。
-Non. J'ai une grande sœur.
-你 姐姐 几 岁 ？
-Quel âge a ta sœur ?
-她 十五 岁 ， 她 是 学生 。
-Elle a quinze ans, elle est élève.
-她 喜欢 说 汉语 。
-Elle aime parler chinois.
+## Je suis occupé | 我很忙
+你 今天 晚上 想 做 什么 ？
+Qu'est-ce que tu veux faire ce soir ?
+我 想 看 电影 ， 可是 我 很 忙 。
+Je veux voir un film, mais je suis très occupé.
+我 要 写 作业 ， 还 要 读 书 。
+Je dois faire mes devoirs, et aussi lire.
+那 我们 明天 去 吧 。
+Alors allons-y demain.
+好 ！ 明天 见 ！
+D'accord ! À demain !
 
-## Un nouvel élève | 新同学
-今天 我们 班 来 了 一 个 新 同学 。
-Aujourd'hui, un nouvel élève est arrivé dans notre classe.
-他 是 中国人 ， 叫 李 文 。
-Il est chinois et s'appelle Li Wen.
-他 不 会 说 法语 。
-Il ne sait pas parler français.
-我 会 说 一点儿 汉语 。
-Je parle un peu chinois.
-我 说 ： “ 你 好 ！ 我 叫 安娜 。 ”
-Je dis : « Bonjour ! Je m'appelle Anna. »
+## Les couleurs | 颜色
+你 喜欢 什么 颜色 ？
+Quelle couleur aimes-tu ?
+我 喜欢 红色 。 你 呢 ？
+J'aime le rouge. Et toi ?
+我 喜欢 白色 和 黑色 。
+J'aime le blanc et le noir.
+我 的 书包 是 红色 的 。
+Mon cartable est rouge.
+我 哥哥 的 书包 是 黑色 的 。
+Le cartable de mon frère est noir.
 
-## Les enfants | 孩子们
-王 老师 有 一 个 儿子 和 一 个 女儿 。
-Le professeur Wang a un fils et une fille.
-儿子 九 岁 ， 女儿 七 岁 。
-Son fils a neuf ans, sa fille sept ans.
-他们 都 是 小 学生 。
-Ce sont tous les deux des écoliers.
-他们 很 爱 他们 的 爸爸 。
-Ils aiment beaucoup leur papa.
+## Le premier cours | 第一节课
+早上 八 点 ， 我们 上课 。
+À huit heures du matin, nous commençons les cours.
+第一 节 课 是 汉语 课 。
+Le premier cours est le cours de chinois.
+老师 说 ： “ 同学们 好 ！ ”
+Le professeur dit : « Bonjour à tous ! »
+我们 说 ： “ 老师 好 ！ ”
+Nous répondons : « Bonjour, professeur ! »
+今天 我们 学 写 “ 水 ” 和 “ 山 ” 。
+Aujourd'hui, nous apprenons à écrire « eau » et « montagne ».
 
-## Ça va ? | 你好吗？
-小红 ， 你 好 吗 ？
-Xiaohong, comment vas-tu ?
-我 很 好 ， 谢谢 。 你 呢 ？
-Je vais très bien, merci. Et toi ?
-我 也 很 好 。
-Moi aussi, je vais très bien.
-你 爸爸 妈妈 好 吗 ？
-Tes parents vont bien ?
-他们 都 很 好 。
-Ils vont très bien tous les deux.
+## Le dîner | 晚饭
+晚上 七 点 ， 我们 一 家 人 吃 晚饭 。
+À sept heures du soir, toute la famille dîne.
+爸爸 做 饭 ， 他 做 的 鱼 很 好吃 。
+Papa cuisine, son poisson est délicieux.
+吃 饭 的 时候 ， 我们 说说 今天 的 事 。
+Pendant le repas, nous racontons notre journée.
+吃 了 饭 ， 我 和 哥哥 一起 玩儿 。
+Après le dîner, je joue avec mon grand frère.
 
-## Qui vient ? | 谁来我家？
-今天 谁 来 我 家 ？
-Qui vient chez moi aujourd'hui ?
-小明 来 ， 小红 也 来 。
-Xiaoming vient, Xiaohong aussi.
-王 老师 不 来 。
-Le professeur Wang ne vient pas.
-我们 在 家 吃 中国 菜 。
-Nous mangeons chinois à la maison.
-妈妈 说 ： “ 多 吃 一点儿 ！ ”
-Maman dit : « Mange un peu plus ! »
+## Je veux dormir | 我想睡觉
+现在 十一 点 了 ， 我 还 没 睡觉 。
+Il est déjà onze heures, je ne dors pas encore.
+我 在 床 上 看 书 。
+Je lis au lit.
+妈妈 说 ： “ 太 晚 了 ， 快 睡 吧 ！ ”
+Maman dit : « Il est trop tard, dors vite ! »
+我 说 ： “ 好 ， 我 现在 就 睡 。 ”
+Je réponds : « D'accord, je dors tout de suite. »
+明天 早上 我 七 点 要 起床 。
+Demain matin, je dois me lever à sept heures.
 
-## Le dimanche | 星期天
-星期天 我 不 去 学校 。
-Le dimanche, je ne vais pas à l'école.
-上午 我 在 家 ， 下午 我 去 朋友 家 。
-Le matin je suis à la maison, l'après-midi je vais chez un ami.
-我们 一起 说 汉语 。
-Nous parlons chinois ensemble.
-他 的 妈妈 是 中国人 ， 她 很 好 。
-Sa mère est chinoise, elle est très gentille.
+## Le film | 看电影
+昨天 晚上 ， 我 和 爸爸 去 看 了 一 个 中国 电影 。
+Hier soir, papa et moi sommes allés voir un film chinois.
+电影 里 的 人 都 说 汉语 。
+Dans le film, tout le monde parle chinois.
+我 听 懂 了 一点儿 。
+J'ai compris un peu.
+电影 很 好看 ， 我 很 高兴 。
+Le film était très bien, j'étais très content.

@@ -223,14 +223,16 @@ def t_textes(br):
     check('Hanzi : texte en caractères seuls par défaut (pinyin et traduction masqués)', pg.locator('rt').count() == 0 and pg.locator('.tr').count() == 0)
     click(pg, '.hz[data-g="3"]')
     info = pg.locator('#modal .py').inner_text() if pg.locator('#modal .py').count() else ''
-    check('Hanzi : un caractère touché est lu et affiche pinyin et sens', info == 'shàng' and pg.evaluate("window.__dit.slice(-1)[0]") == '上' and 'sur' in pg.locator('#modal .fr').inner_text(), info)
+    g3 = pg.evaluate("[TX.g[3].c,TX.g[3].p]")
+    check('Hanzi : un caractère touché est lu et affiche pinyin et sens', info == g3[1] and pg.evaluate("window.__dit.slice(-1)[0]") == g3[0] and pg.locator('#modal .fr').inner_text().strip() != '', (info, g3))
     click(pg, '[data-close]')
     a = pg.locator('.hz[data-g="0"]').bounding_box(); b = pg.locator('.hz[data-g="1"]').bounding_box()
     pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2); pg.mouse.down()
     pg.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2, steps=4); pg.mouse.up(); pg.wait_for_timeout(300)
-    check('Hanzi : deux caractères glissés donnent le mot, sa lecture et son sens', pg.locator('#modal .py').inner_text() == 'xīng qī' and pg.locator('#modal .fr').inner_text() == 'semaine', pg.locator('#modal').inner_text()[:120])
+    w = pg.evaluate("[TX.g[0].p+' '+TX.g[1].p]")[0]
+    check('Hanzi : deux caractères glissés donnent le mot, sa lecture et son sens', pg.locator('#modal .py').inner_text() == w and pg.locator('#modal .fr').count() == 1 and pg.locator('#modal .fr').inner_text().strip() != '', pg.locator('#modal').inner_text()[:120])
     click(pg, '[data-close]'); click(pg, '[data-tread]')
-    lu = pg.evaluate("JSON.parse(localStorage.getItem('hanzi-eclair-v1')).tx")
+    lu = pg.evaluate("JSON.parse(localStorage.getItem('hanzi-eclair-v1')).lus")
     check('Hanzi : « J\'ai lu ce texte » enregistre la lecture et propose le texte suivant', '3-1' in (lu or {}) and pg.locator('[data-topen="3-2"]').count() == 1 and not pg.errs, (lu, pg.errs))
     ctx.close()
 

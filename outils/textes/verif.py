@@ -18,7 +18,7 @@ if os.path.exists(gp):
         if l and not l.startswith('#'):
             a = [x.strip() for x in l.split('|')]
             G[a[0]] = a
-isH = lambda x: '一' <= x <= '鿿'
+isH = lambda x: '一' <= x <= '鿿' or x == '〇'
 PUNCT = set('‘’，。！？、：；“”……（）《》—')
 
 def parse(path):
@@ -44,7 +44,7 @@ def check(lv, T):
                     continue
                 if not all(isH(c) for c in tok):
                     miss[tok] = 'nonhan'; continue
-                if len(tok) > 1 and all(c in '一二三四五六七八九十百千零两' for c in tok): continue
+                if len(tok) > 1 and all(c in '一二三四五六七八九十百千零两〇' for c in tok): continue
                 if len(tok) > 1 and tok not in W and tok not in G:
                     miss[tok] = miss.get(tok, 0) if isinstance(miss.get(tok, 0), int) else 0
                     miss[tok] += 1

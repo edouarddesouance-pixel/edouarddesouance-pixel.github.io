@@ -1,231 +1,243 @@
-## Ma journée | 我的一天
-我 每天 早上 七 点 起床 。
-Chaque matin, je me lève à sept heures.
-七 点 半 我 吃 早饭 ， 喝 一 杯 茶 。
-À sept heures et demie, je prends mon petit déjeuner et je bois une tasse de thé.
-八 点 我 去 学校 。
-À huit heures, je vais à l'école.
-下午 五 点 我 回 家 ， 做 作业 。
-À cinq heures de l'après-midi, je rentre à la maison et je fais mes devoirs.
-晚上 十 点 我 睡觉 。
-Le soir, je me couche à dix heures.
+## Faire les courses | 买东西
+星期六 上午 ， 我 和 妈妈 去 商店 买 东西 。
+Samedi matin, je suis allée faire des courses avec maman.
+妈妈 买 了 米 、 鸡蛋 和 牛奶 。
+Maman a acheté du riz, des œufs et du lait.
+我 想 买 一 件 红色 的 衣服 。
+Je voulais acheter un vêtement rouge.
+那 件 衣服 很 漂亮 ， 可是 太 贵 了 ， 要 三百 块 钱 。
+Ce vêtement était très joli, mais beaucoup trop cher : trois cents yuans.
+妈妈 说 ： “ 我们 下次 再 买 吧 。 ”
+Maman a dit : « On l'achètera la prochaine fois. »
 
-## Quelle heure est-il ? | 现在几点？
-请问 ， 现在 几 点 ？
-Excusez-moi, quelle heure est-il ?
-现在 两 点 二十 分 。
-Il est deux heures vingt.
-两 点 半 我 有 汉语 课 。
-À deux heures et demie, j'ai cours de chinois.
-我 要 走 了 ， 再见 ！
-Je dois y aller, au revoir !
-好 ， 明天 见 ！
-D'accord, à demain !
+## Combien ça coûte ? | 多少钱？
+你 好 ， 这 个 苹果 多少 钱 ？
+Bonjour, combien coûte cette pomme ?
+一 块 五 。
+Un yuan cinquante.
+太 贵 了 ！ 便宜 一点儿 ， 可以 吗 ？
+C'est trop cher ! Un peu moins cher, c'est possible ?
+一 块 钱 一 个 ， 你 买 几 个 ？
+Un yuan pièce, vous en prenez combien ?
+我 买 五 个 。 给 你 五 块 钱 。
+J'en prends cinq. Voici cinq yuans.
+谢谢 ！ 欢迎 再 来 ！
+Merci ! Revenez quand vous voulez !
 
-## Aujourd'hui, hier, demain | 今天、昨天、明天
-今天 是 星期三 。
-Aujourd'hui, nous sommes mercredi.
-昨天 是 星期二 ， 我 去 看 电影 了 。
-Hier, c'était mardi, je suis allé voir un film.
-明天 是 星期四 ， 我 要 去 朋友 家 玩儿 。
-Demain, c'est jeudi, je vais aller jouer chez un ami.
-今天 我 很 忙 ， 我 要 写 汉字 。
-Aujourd'hui, je suis très occupé, je dois écrire des caractères.
+## Le temps qu'il fait | 天气
+今天 天气 不 好 ， 下 雨 了 。
+Aujourd'hui, il ne fait pas beau, il pleut.
+外边 很 冷 ， 风 也 很 大 。
+Dehors, il fait très froid, et le vent est fort.
+我 不 想 出去 ， 我 想 在 家 休息 。
+Je n'ai pas envie de sortir, je veux me reposer à la maison.
+天气 预报 说 ， 明天 是 晴天 。
+La météo dit que demain, il fera beau.
+明天 我 要 跟 朋友 去 跑步 。
+Demain, je vais aller courir avec des amis.
 
-## Au restaurant | 在饭馆
-服务员 ： 您 好 ！ 请 坐 。 您 要 吃 什么 ？
-Serveur : Bonjour ! Asseyez-vous. Que désirez-vous manger ?
-我 要 一 个 饺子 和 一 个 鱼 。
-Je voudrais des raviolis et un poisson.
-您 要 喝 什么 ？
-Que voulez-vous boire ?
-我 要 一 杯 茶 ， 谢谢 。
-Je voudrais une tasse de thé, merci.
-好 的 ， 请 等 一下 。
-Très bien, patientez un instant.
+## Je suis malade | 我生病了
+今天 早上 我 觉得 很 不 舒服 。
+Ce matin, je ne me sentais pas bien du tout.
+我 头 很 热 ， 也 不 想 吃 东西 。
+J'avais la tête brûlante et je n'avais pas envie de manger.
+妈妈 说 ： “ 你 生病 了 ， 今天 别 去 学校 了 。 ”
+Maman a dit : « Tu es malade, ne va pas à l'école aujourd'hui. »
+我 在 床 上 睡 了 一 天 。
+J'ai dormi au lit toute la journée.
+晚上 我 觉得 好 一点儿 了 。
+Le soir, je me sentais un peu mieux.
 
-## J'ai faim | 我饿了
-妈妈 ， 我 饿 了 ！
-Maman, j'ai faim !
-现在 几 点 ？
-Quelle heure est-il ?
-十一 点 半 。
-Onze heures et demie.
-我们 十二 点 吃 午饭 。 你 先 喝 一点儿 水 吧 。
-On déjeune à midi. Bois d'abord un peu d'eau.
-好 吧 。 今天 中午 吃 什么 ？
-D'accord. Qu'est-ce qu'on mange ce midi ?
-吃 饺子 ！
-Des raviolis !
+## Prendre le train | 坐火车
+暑假 我们 一 家 坐 火车 去 南方 。
+Pendant les vacances d'été, toute la famille a pris le train pour le Sud.
+火车 很 快 ， 也 很 舒服 。
+Le train était rapide et confortable.
+我 在 火车 上 看 书 、 听 音乐 。
+Dans le train, j'ai lu et écouté de la musique.
+从 北京 到 上海 ， 坐 火车 只 要 五 个 小时 。
+De Pékin à Shanghai, il ne faut que cinq heures en train.
+坐 飞机 更 快 ， 可是 很 贵 。
+L'avion est plus rapide, mais très cher.
 
-## Au téléphone | 打电话
-喂 ， 是 小明 吗 ？
-Allô, c'est Xiaoming ?
-是 我 。 你 是 谁 ？
-C'est moi. Qui est à l'appareil ?
-我 是 小红 。 你 明天 下午 忙 吗 ？
-C'est Xiaohong. Tu es occupé demain après-midi ?
-不 忙 。 你 有 什么 事 ？
-Non. Qu'est-ce qu'il y a ?
-我们 一起 去 看 电影 ， 好 吗 ？
-On va voir un film ensemble, d'accord ?
-好 啊 ！
-Bonne idée !
+## Mon chemin pour l'école | 去学校的路
+我 家 离 学校 不 远 。
+Ma maison n'est pas loin de l'école.
+每天 早上 我 骑 自行车 去 学校 。
+Tous les matins, je vais à l'école à vélo.
+路 上 有 一 个 小 公园 ， 公园 里 有 很多 树 。
+Sur le chemin, il y a un petit parc avec beaucoup d'arbres.
+下 雨 的 时候 ， 我 坐 公共 汽车 。
+Quand il pleut, je prends l'autobus.
+汽车 站 就 在 我 家 旁边 。
+L'arrêt de bus est juste à côté de chez moi.
 
-## Ma classe | 我的班
-我 在 北京 的 一 个 中学 学习 。
-J'étudie dans un collège de Pékin.
-我们 班 有 三十 个 同学 。
-Il y a trente élèves dans notre classe.
-我 的 同学 都 很 好 ， 老师 也 很 好 。
-Mes camarades sont tous gentils, et les professeurs aussi.
-我 最 喜欢 汉语 课 和 音乐 课 。
-Ce que je préfère, ce sont les cours de chinois et de musique.
+## Mon ami dragon | 龙
+中国人 很 喜欢 龙 。
+Les Chinois aiment beaucoup le dragon.
+在 中国 ， 龙 不 是 坏 的 动物 ， 是 好 的 。
+En Chine, le dragon n'est pas un animal méchant, il est bienveillant.
+龙 会 飞 ， 也 会 带 来 雨 。
+Le dragon sait voler, et il apporte la pluie.
+今年 是 龙年 吗 ？ 你 知道 吗 ？
+Est-ce que c'est l'année du Dragon cette année ? Tu le sais ?
+我 不 知道 ， 我们 问问 老师 吧 。
+Je ne sais pas, demandons au professeur.
 
-## Le week-end | 周末
-星期六 早上 我 九 点 起床 。
-Le samedi matin, je me lève à neuf heures.
-上午 我 在 家 看 书 ， 听 音乐 。
-Le matin, je lis et j'écoute de la musique à la maison.
-下午 我 和 朋友 一起 去 玩儿 。
-L'après-midi, je vais m'amuser avec des amis.
-晚上 我们 看 电视 。
-Le soir, nous regardons la télévision.
-我 很 喜欢 星期六 ！
-J'adore le samedi !
+## Le petit déjeuner chinois | 中国早饭
+在 中国 ， 早饭 和 法国 的 很 不 一样 。
+En Chine, le petit déjeuner est très différent de celui de France.
+很多 人 早上 吃 面条 或者 包子 。
+Beaucoup de gens mangent des nouilles ou des petits pains farcis le matin.
+也 有 人 喝 热 豆浆 。
+Certains boivent aussi du lait de soja chaud.
+法国人 早上 常常 吃 面包 ， 喝 咖啡 。
+Les Français mangent souvent du pain et boivent du café le matin.
+你 喜欢 哪 种 早饭 ？
+Quel petit déjeuner préfères-tu ?
 
-## Pékin et Shanghai | 北京和上海
-北京 是 中国 的 首都 。
-Pékin est la capitale de la Chine.
-上海 在 海 边 ， 很 大 ， 也 很 美 。
-Shanghai est au bord de la mer, c'est une grande et belle ville.
-我 的 朋友 住 在 上海 。
-Mon ami habite à Shanghai.
-明年 我 想 去 北京 ， 也 想 去 上海 。
-L'année prochaine, je veux aller à Pékin et aussi à Shanghai.
+## Je suis fatigué | 我很累
+今天 我 太 累 了 。
+Aujourd'hui, je suis épuisé.
+早上 有 体育 课 ， 我们 跑 了 三千 米 。
+Le matin, il y avait sport, nous avons couru trois mille mètres.
+下午 有 数学 课 ， 题 很 难 。
+L'après-midi, il y avait maths, les exercices étaient très difficiles.
+回 家 以后 ， 我 还 要 写 作业 。
+Après être rentré, je dois encore faire mes devoirs.
+我 想 早 一点儿 睡觉 。
+J'ai envie de me coucher un peu plus tôt.
 
-## Chanter | 唱歌
-我 姐姐 很 喜欢 唱歌 。
-Ma grande sœur adore chanter.
-她 唱 中国 歌 ， 也 唱 法国 歌 。
-Elle chante des chansons chinoises et des chansons françaises.
-她 唱 得 很 好听 。
-Elle chante très bien.
-我 不 会 唱歌 ， 我 喜欢 听 她 唱 。
-Moi, je ne sais pas chanter, j'aime l'écouter chanter.
+## Un cadeau | 送礼物
+下 个 星期 是 我 好 朋友 的 生日 。
+La semaine prochaine, c'est l'anniversaire de mon meilleur ami.
+我 想 送 他 一 个 礼物 。
+Je veux lui offrir un cadeau.
+他 很 喜欢 看 书 ， 也 喜欢 音乐 。
+Il aime beaucoup lire, et aussi la musique.
+送 书 还是 送 音乐 ？ 我 不 知道 。
+Lui offrir un livre ou de la musique ? Je ne sais pas.
+妈妈 说 ： “ 你 自己 写 一 张 卡 吧 ， 他 会 很 高兴 。 ”
+Maman dit : « Écris-lui toi-même une carte, il sera très content. »
 
-## Mon stylo | 我的笔
-请问 ， 这 是 谁 的 笔 ？
-Excusez-moi, à qui est ce stylo ?
-这 是 我 的 笔 。
-C'est mon stylo.
-那 本 书 也 是 你 的 吗 ？
-Ce livre-là est aussi à toi ?
-不 是 ， 那 是 王 老师 的 书 。
-Non, c'est le livre du professeur Wang.
-我 可以 看看 吗 ？
-Je peux y jeter un œil ?
-可以 。
-Oui.
+## Les saisons | 四季
+一 年 有 四 个 季节 ： 春天 、 夏天 、 秋天 和 冬天 。
+Une année a quatre saisons : le printemps, l'été, l'automne et l'hiver.
+夏天 很 热 ， 冬天 很 冷 。
+L'été, il fait très chaud ; l'hiver, très froid.
+我 最 喜欢 秋天 ， 因为 天气 不 冷 也 不 热 。
+Je préfère l'automne, parce qu'il ne fait ni froid ni chaud.
+秋天 的 树 很 漂亮 ， 有 红 的 ， 也 有 黄 的 。
+En automne, les arbres sont très beaux, il y en a des rouges et des jaunes.
 
-## Le cheval | 马
-我 家 后边 有 一 座 山 。
-Derrière chez moi, il y a une montagne.
-山 上 有 很多 马 。
-Sur la montagne, il y a beaucoup de chevaux.
-有 白 马 ， 也 有 黑 马 。
-Il y a des chevaux blancs et des chevaux noirs.
-我 想 学 骑 马 ， 可是 妈妈 说 我 太 小 了 。
-Je veux apprendre à monter à cheval, mais maman dit que je suis trop petit.
+## Se laver les mains | 洗手
+吃饭 以前 ， 要 先 洗手 。
+Avant de manger, il faut d'abord se laver les mains.
+我 弟弟 常常 不 洗手 。
+Mon petit frère ne se lave souvent pas les mains.
+妈妈 说 ： “ 你 的 手 太 黑 了 ！ 快 去 洗洗 。 ”
+Maman dit : « Tes mains sont toutes noires ! Va vite les laver. »
+弟弟 说 ： “ 我 的 手 不 黑 ， 是 白 的 ！ ”
+Mon petit frère répond : « Mes mains ne sont pas noires, elles sont blanches ! »
+我们 都 笑 了 。
+Nous avons tous ri.
 
-## Où habites-tu ? | 你住在哪儿？
-你 住 在 哪儿 ？
-Où habites-tu ?
-我 住 在 学校 后边 。
-J'habite derrière l'école.
-你 家 里 有 几 个 人 ？
-Combien êtes-vous chez toi ?
-四 个 ： 爸爸 、 妈妈 、 我 和 一 个 小 妹妹 。
-Quatre : papa, maman, moi et une petite sœur.
-我 可以 去 你 家 玩儿 吗 ？
-Je peux venir jouer chez toi ?
-当然 可以 ！
-Bien sûr !
+## Excuse-moi | 对不起
+对不起 ， 我 来 晚 了 。
+Pardon, je suis en retard.
+没 关系 。 你 为什么 来 晚 了 ？
+Ce n'est pas grave. Pourquoi es-tu en retard ?
+路 上 车 太 多 ， 公共 汽车 走 得 很 慢 。
+Il y avait trop de voitures sur la route, le bus avançait très lentement.
+下次 你 早 一点儿 出门 吧 。
+La prochaine fois, pars un peu plus tôt.
+好 ， 我 知道 了 。
+D'accord, c'est noté.
 
-## Le thé | 喝茶
-中国人 很 喜欢 喝 茶 。
-Les Chinois aiment beaucoup boire du thé.
-早上 喝 ， 下午 喝 ， 晚上 也 喝 。
-Ils en boivent le matin, l'après-midi, et le soir aussi.
-我 爷爷 每天 喝 五 杯 茶 。
-Mon grand-père boit cinq tasses de thé par jour.
-我 不 喜欢 喝 茶 ， 我 喜欢 喝 水 。
-Moi, je n'aime pas le thé, j'aime boire de l'eau.
+## Où est la gare ? | 火车站在哪儿？
+请问 ， 火车站 在 哪儿 ？
+Excusez-moi, où est la gare ?
+火车站 离 这儿 很 远 。
+La gare est très loin d'ici.
+您 可以 坐 出租车 ， 也 可以 坐 公共 汽车 。
+Vous pouvez prendre un taxi ou l'autobus.
+坐 几 路 车 ？
+Quelle ligne de bus ?
+坐 八 路 ， 汽车 站 在 前边 ， 那个 红色 的 门 旁边 。
+La ligne 8, l'arrêt est devant, à côté de la porte rouge.
+谢谢 您 ！
+Merci beaucoup !
 
-## Je suis occupé | 我很忙
-你 今天 晚上 想 做 什么 ？
-Qu'est-ce que tu veux faire ce soir ?
-我 想 看 电影 ， 可是 我 很 忙 。
-Je veux voir un film, mais je suis très occupé.
-我 要 写 作业 ， 还 要 读 书 。
-Je dois faire mes devoirs, et aussi lire.
-那 我们 明天 去 吧 。
-Alors allons-y demain.
-好 ！ 明天 见 ！
-D'accord ! À demain !
+## Ma chambre | 我的房间
+我 的 房间 不 大 ， 可是 很 亮 。
+Ma chambre n'est pas grande, mais elle est très lumineuse.
+房间 里 有 一 张 床 、 一 张 桌子 和 一 个 电脑 。
+Dans ma chambre, il y a un lit, un bureau et un ordinateur.
+床 旁边 有 很多 书 。
+À côté du lit, il y a beaucoup de livres.
+我 常常 在 房间 里 听 音乐 。
+J'écoute souvent de la musique dans ma chambre.
+我 很 喜欢 我 的 房间 。
+J'aime beaucoup ma chambre.
 
-## Les couleurs | 颜色
-你 喜欢 什么 颜色 ？
-Quelle couleur aimes-tu ?
-我 喜欢 红色 。 你 呢 ？
-J'aime le rouge. Et toi ?
-我 喜欢 白色 和 黑色 。
-J'aime le blanc et le noir.
-我 的 书包 是 红色 的 。
-Mon cartable est rouge.
-我 哥哥 的 书包 是 黑色 的 。
-Le cartable de mon frère est noir.
+## Le sport | 运动
+我 哥哥 很 喜欢 运动 。
+Mon grand frère adore le sport.
+他 每天 早上 跑步 ， 下午 打 篮球 。
+Il court tous les matins et joue au basket l'après-midi.
+他 跑 得 很 快 ， 身体 很 好 。
+Il court très vite, il est en pleine forme.
+我 不 太 喜欢 运动 ， 我 喜欢 游泳 。
+Moi, je n'aime pas trop le sport, j'aime nager.
+夏天 我 常常 去 游泳 。
+L'été, je vais souvent nager.
 
-## Le premier cours | 第一节课
-早上 八 点 ， 我们 上课 。
-À huit heures du matin, nous commençons les cours.
-第一 节 课 是 汉语 课 。
-Le premier cours est le cours de chinois.
-老师 说 ： “ 同学们 好 ！ ”
-Le professeur dit : « Bonjour à tous ! »
-我们 说 ： “ 老师 好 ！ ”
-Nous répondons : « Bonjour, professeur ! »
-今天 我们 学 写 “ 水 ” 和 “ 山 ” 。
-Aujourd'hui, nous apprenons à écrire « eau » et « montagne ».
+## Le chien de Xiaoming | 小明的狗
+小明 家 有 一 只 小 狗 。
+Xiaoming a un petit chien.
+小 狗 是 白色 的 ， 很 可爱 。
+Le petit chien est blanc, il est adorable.
+它 叫 “ 雪 白 ” 。
+Il s'appelle « Blanc-comme-neige ».
+每天 下午 ， 小明 和 它 一起 去 公园 跑步 。
+Chaque après-midi, Xiaoming va courir au parc avec lui.
+小 狗 跑 得 比 小明 快 ！
+Le petit chien court plus vite que Xiaoming !
 
-## Le dîner | 晚饭
-晚上 七 点 ， 我们 一 家 人 吃 晚饭 。
-À sept heures du soir, toute la famille dîne.
-爸爸 做 饭 ， 他 做 的 鱼 很 好吃 。
-Papa cuisine, son poisson est délicieux.
-吃 饭 的 时候 ， 我们 说说 今天 的 事 。
-Pendant le repas, nous racontons notre journée.
-吃 了 饭 ， 我 和 哥哥 一起 玩儿 。
-Après le dîner, je joue avec mon grand frère.
+## Le Nouvel An chinois | 春节
+春节 是 中国 最 重要 的 节日 。
+La fête du Printemps est la fête la plus importante de Chine.
+春节 的 时候 ， 家 家 都 吃 饺子 。
+Pendant la fête du Printemps, toutes les familles mangent des raviolis.
+孩子们 穿 新 衣服 ， 很 高兴 。
+Les enfants portent des vêtements neufs, ils sont très contents.
+大人 送 孩子 红包 ， 里边 有 钱 。
+Les adultes offrent aux enfants des enveloppes rouges avec de l'argent dedans.
+大家 说 ： “ 新年 快乐 ！ ”
+Tout le monde dit : « Bonne année ! »
 
-## Je veux dormir | 我想睡觉
-现在 十一 点 了 ， 我 还 没 睡觉 。
-Il est déjà onze heures, je ne dors pas encore.
-我 在 床 上 看 书 。
-Je lis au lit.
-妈妈 说 ： “ 太 晚 了 ， 快 睡 吧 ！ ”
-Maman dit : « Il est trop tard, dors vite ! »
-我 说 ： “ 好 ， 我 现在 就 睡 。 ”
-Je réponds : « D'accord, je dors tout de suite. »
-明天 早上 我 七 点 要 起床 。
-Demain matin, je dois me lever à sept heures.
+## Au café | 在咖啡店
+我们 在 咖啡店 等 你 ， 你 快 来 啊 ！
+On t'attend au café, viens vite !
+我 已经 在 路 上 了 ， 十 分钟 就 到 。
+Je suis déjà en route, j'arrive dans dix minutes.
+你们 要 喝 什么 ？ 我 请客 。
+Qu'est-ce que vous voulez boire ? C'est moi qui invite.
+我 要 一 杯 热 牛奶 ， 他 要 一 杯 冷 水 。
+Je voudrais un lait chaud, lui un verre d'eau fraîche.
+好 ， 我 马上 到 ！
+D'accord, j'arrive tout de suite !
 
-## Le film | 看电影
-昨天 晚上 ， 我 和 爸爸 去 看 了 一 个 中国 电影 。
-Hier soir, papa et moi sommes allés voir un film chinois.
-电影 里 的 人 都 说 汉语 。
-Dans le film, tout le monde parle chinois.
-我 听 懂 了 一点儿 。
-J'ai compris un peu.
-电影 很 好看 ， 我 很 高兴 。
-Le film était très bien, j'étais très content.
+## Une lettre | 一封信
+亲爱 的 小红 ：
+Chère Xiaohong,
+你 好 ！ 我 在 法国 很 好 。
+Bonjour ! Je vais très bien en France.
+这儿 的 天气 很 冷 ， 常常 下 雨 。
+Ici, il fait très froid et il pleut souvent.
+我 每天 学习 法语 ， 我 的 法国 朋友 帮助 我 。
+J'étudie le français tous les jours, mes amis français m'aident.
+我 很 想 你 ！ 祝 你 快乐 ！
+Tu me manques beaucoup ! Je te souhaite plein de bonheur !
+你 的 朋友 安娜
+Ton amie Anna

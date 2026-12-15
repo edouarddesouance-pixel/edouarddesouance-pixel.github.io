@@ -92,7 +92,7 @@ MANUEL = {  # tons neutres et lectures que pypinyin donne mal
     '好': 'hǎo', '看': 'kàn', '和': 'hé', '中': 'zhōng', '分': 'fēn', '干': 'gàn', '当': 'dāng', '号': 'hào', '家': 'jiā',
     '画': 'huà', '饭': 'fàn', '大': 'dà', '发': 'fā', '更': 'gèng', '没': 'méi', '难': 'nán', '倒': 'dào', '传': 'chuán',
     '量': 'liàng', '尽': 'jìn', '处': 'chù', '降': 'jiàng', '假': 'jià', '调': 'diào', '亲': 'qīn', '血': 'xuè', '朝': 'cháo',
-    '王': 'Wáng', '李': 'Lǐ', '张': 'zhāng', '谁': 'shéi', '只': 'zhǐ', '这时': 'zhè shí', '那时候': 'nà shí hou', '这样': 'zhè yàng', '那样': 'nà yàng',
+    '王': 'Wáng', '李': 'Lǐ', '地上': 'dì shàng', '李白': 'Lǐ Bái', '长安': 'Cháng ān', '唐朝': 'Táng cháo', '明朝': 'Míng cháo', '清朝': 'Qīng cháo', '宋国': 'Sòng guó', '愚公': 'Yú gōng', '博瓦尔': 'Bó wǎ ěr', '故宫': 'Gù gōng', '紫禁城': 'Zǐ jìn chéng', '京剧': 'Jīng jù', '丝绸之路': 'Sī chóu zhī lù', '张': 'zhāng', '谁': 'shéi', '只': 'zhǐ', '这时': 'zhè shí', '那时候': 'nà shí hou', '这样': 'zhè yàng', '那样': 'nà yàng',
     '这里': 'zhè lǐ', '里面': 'lǐ miàn', '家里': 'jiā li', '里': 'lǐ', '上': 'shàng', '下': 'xià', '边': 'biān', '旁边': 'páng biān',
     '后边': 'hòu bian', '前边': 'qián bian', '外边': 'wài bian', '里边': 'lǐ bian', '左边': 'zuǒ bian', '南边': 'nán bian',
     '两边': 'liǎng biān', '身边': 'shēn biān', '海边': 'hǎi biān', '那个': 'nà ge', '这个': 'zhè ge', '几个': 'jǐ ge',
@@ -115,7 +115,7 @@ def py_tok(tok):
     r = [x.replace('v', 'ü') for x in r]
     return r
 
-NUM = set('零一二三四五六七八九十百千万两')
+NUM = set('零〇一二三四五六七八九十百千万两')
 def sandhi(toks):
     """toks: liste de [car, pinyin] à plat ; tons de 一 et 不."""
     for i, (c, p) in enumerate(toks):
@@ -140,7 +140,7 @@ def sentence(zh):
     flat = []
     for w in words:
         if all(c in PUNCT or c == '…' for c in w):
-            out.append(w); continue
+            out.append(w); flat.append([w, '']); continue
         p = py_tok(w)
         hs = [c for c in w if isH(c)]
         if len(p) == len(hs) - 1 and '儿' in hs:
