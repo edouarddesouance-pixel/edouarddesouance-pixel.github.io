@@ -64,3 +64,31 @@ if __name__ == '__main__':
         print(f, len(T), 'textes', n, 'car.', 'moy', n // max(1, len(T)))
         print(' manquants:', ' '.join(sorted(miss)))
         print(' hors niveau:', ' '.join(f'{c}{CH[c][3]}' for c in sorted(out, key=lambda c: CH[c][3])))
+
+def parse_expr(path):
+    """expressions.txt -> {classe: [[tokens_expr, sens, exemple, traduction], ...]}"""
+    E = {}; lv = None; buf = []
+    for l in open(path, encoding='utf8'):
+        l = l.rstrip('\n')
+        if not l.strip() or l.startswith('#') and not l.startswith('## '): continue
+        if l.startswith('## '): lv = int(l[3:]); E[lv] = []; continue
+        a, b = [x.strip() for x in l.split(' | ', 1)]
+        buf.append((a, b))
+        if len(buf) == 2:
+            (x, s), (ex, tr) = buf; E[lv].append([x, s, ex, tr]); buf = []
+    return E
+
+def expr_gloss(E):
+    """Les morceaux d'expression inconnus prennent le sens de l'expression."""
+    for lv, L in E.items():
+        for x, s, ex, tr in L:
+            for tok in x.split():
+                if any(isH(c) for c in tok) and tok not in W and tok not in G:
+                    G[tok] = [tok, s]
+
+def check_expr(path):
+    E = parse_expr(path); expr_gloss(E)
+    for lv, L in sorted(E.items()):
+        T = [{'z': '', 's': [[ex, tr] for x, s, ex, tr in L]}]
+        miss, out = check(lv, T)
+        print('expressions', lv, len(L), 'manquants:', ' '.join(sorted(miss)))

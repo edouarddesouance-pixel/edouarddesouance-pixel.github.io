@@ -107,7 +107,7 @@ label{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bott
 .titem .zt{font-size:19px;display:block}.titem small{color:var(--mute);font-size:13px}
 .tx{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tsent{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
-.tsent .zl{flex:1;font-size:27px;line-height:1.75}.tx.py .zl{line-height:2.35}
+.tsent .zl{flex:1;font-size:27px;line-height:1.75}.tx.pyon .zl{line-height:2.35}
 .tsent .say{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);margin-top:4px}
 .tsent .say svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tsent .tr{font-size:15px;color:var(--mute);margin-top:2px;line-height:1.4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:400}
@@ -115,6 +115,12 @@ label{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bott
 .tsent.on{background:var(--bluebg);border-radius:10px}
 ruby{ruby-position:over}rt{font-size:12.5px;font-family:system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .tog{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;min-height:44px}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;min-height:42px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mute)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ecard.lu{border-color:var(--jade)}.ecard .ex1{font-size:32px;line-height:1.6}.tx.pyon .ecard .ex1{line-height:2.2}
+.ecard .es{font-size:15.5px;font-weight:600}.ecard .ee{border-top:1px dashed var(--line);padding-top:6px}.ecard .ee .zl{font-size:22px;line-height:1.7}.tx.pyon .ecard .ee .zl{line-height:2.3}
+.ecard .tr{font-size:14.5px;color:var(--mute);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ecard .acts{justify-content:flex-start;gap:6px}.ecard .act{min-height:44px}
 .tog.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 </style>
@@ -144,7 +150,7 @@ const hans=t=>[...t].filter(isHan);
 let S,CARDS=[],BYID={},CH={},ses=null,quiz=null,view={n:'home'},listQ='',memStore=null;
 
 /* ---------- stockage ---------- */
-function defaults(){return{v:1,set:{lv:[1,2,3],nw:10,pas:false,hint:true,deck:'c',theme:'auto',tlv:0,tpy:false,ttr:false},lus:{},sr:{},cu:[],ov:{},log:{},seq:1,first:true}}
+function defaults(){return{v:1,set:{lv:[1,2,3],nw:10,pas:false,hint:true,deck:'c',theme:'auto',tlv:0,tpy:false,ttr:false,tmode:'t'},lus:{},sr:{},cu:[],ov:{},log:{},seq:1,first:true}}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=memStore}
   const b=defaults();S=Object.assign(b,d||{});S.set=Object.assign(defaults().set,S.set||{});S.lus=S.lus||{}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memStore=S}}
@@ -221,7 +227,7 @@ const sealSvg=()=>`<svg viewBox="0 0 1024 1024"><g transform="scale(1,-1) transl
 function go(n,a){if(TX&&TX.play>=0){TX.play=-1;try{speechSynthesis.cancel()}catch(e){}}view={n,a};window.scrollTo(0,0);render()}
 function render(){closeModal(true);const app=$('#app');const full=['study','qcm','done','text','tdone'].includes(view.n);app.className=full?'full':'';
   const f={home:vHome,study:vStudy,done:vDone,qcm:vQcm,list:vList,stats:vStats,settings:vSettings,texts:vTexts,text:vText,tdone:vTdone}[view.n];app.innerHTML=f()+(full?'':tabs());
-  if(view.n==='study')afterStudy();if(view.n==='text')afterText()}
+  if(view.n==='study')afterStudy();if(view.n==='text'||view.n==='texts'&&S.set.tmode==='e')afterText()}
 function tabs(){const t=[['home','Réviser',IC.home],['texts','Textes',IC.book],['list','Cartes',IC.grid],['stats','Progrès',IC.chart],['settings','Réglages',IC.gear]];
   return `<nav class="tabs"><div>${t.map(x=>`<button data-go="${x[0]}" class="${view.n===x[0]?'on':''}">${x[2]}${x[1]}</button>`).join('')}</div></nav>`}
 function applyTheme(){const t=S.set.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):S.set.theme;document.documentElement.dataset.theme=t}
@@ -323,24 +329,34 @@ function pickQcm(o){const Q=view.a;if(Q.pick!=null)return;const q=Q.qs[Q.i];cons
 const TBYLV={};(typeof TEXTS!=='undefined'?TEXTS:[]).forEach(t=>(TBYLV[t.lv]=TBYLV[t.lv]||[]).push(t));
 const TBYID={};(typeof TEXTS!=='undefined'?TEXTS:[]).forEach(t=>TBYID[t.id]=t);
 function tlv(){const l=S.set.tlv;return l&&TBYLV[l]?l:Math.max(...S.set.lv.filter(x=>x<7).concat([1]))}
-function vTexts(){const l=tlv(),ts=TBYLV[l]||[];const lu=ts.filter(t=>S.lus[t.id]).length;
+function vTexts(){const l=tlv(),ts=TBYLV[l]||[],ex=S.set.tmode==='e';const lu=ex?(EBYLV[l]||[]).filter(e=>S.lus[e.id]).length:ts.filter(t=>S.lus[t.id]).length,tot=ex?(EBYLV[l]||[]).length:ts.length;
   let ch='';for(let i=1;i<=6;i++)ch+=`<button class="chip ${i===l?'on':''}" data-tlv="${i}">${LV[i]}</button>`;
-  return `<div class="top"><h1>Textes</h1><div class="sp"></div><span class="streak">${lu} / ${ts.length} lus</span></div>
-  <div class="stack"><div class="chips">${ch}</div>
-  <div class="small mute">Des petits textes pour lire en chinois. Touche un caractère pour l'entendre et voir son sens ; fais glisser le doigt sur deux caractères ou plus pour un mot.</div>
-  <div class="tlist">${ts.map((t,i)=>`<button class="titem ${S.lus[t.id]?'lu':''}" data-topen="${t.id}"><span class="n">${S.lus[t.id]?'✓':i+1}</span><span class="sp"><span class="zt fz" lang="zh-Hans">${esc(t.z)}</span><small>${esc(t.t)}</small></span></button>`).join('')}</div></div>`}
+  return `<div class="top"><h1>Textes</h1><div class="sp"></div><span class="streak">${lu} / ${tot} ${ex?'connues':'lus'}</span></div>
+  <div class="stack"><div class="seg"><button class="${ex?'':'on'}" data-tmode="t">Textes</button><button class="${ex?'on':''}" data-tmode="e">Expressions</button></div><div class="chips">${ch}</div>
+  ${ex?`<div class="small mute">20 expressions pour la classe, chacune avec un exemple. Touche un caractère, ou glisse le doigt sur plusieurs.</div>${vExprs(l)}</div>`:`<div class="small mute">Des petits textes pour lire en chinois. Touche un caractère pour l'entendre et voir son sens ; fais glisser le doigt sur deux caractères ou plus pour un mot.</div>
+  <div class="tlist">${ts.map((t,i)=>`<button class="titem ${S.lus[t.id]?'lu':''}" data-topen="${t.id}"><span class="n">${S.lus[t.id]?'✓':i+1}</span><span class="sp"><span class="zt fz" lang="zh-Hans">${esc(t.z)}</span><small>${esc(t.t)}</small></span></button>`).join('')}</div></div>`}`}
 let TX=null;
-function openText(id){const t=TBYID[id];if(!t)return;const g=[];
-  t.s.forEach((s,si)=>{let w=0;s[0].forEach((x,ti)=>{if(typeof x==='string')return;const ps=x[1].split(' ');[...x[0]].forEach((c,k)=>g.push({c,p:ps[k]||'',s:si,t:ti,w:x[0],wp:x[1]}))})});
+function buildG(S){const g=[];S.forEach((s,si)=>{s[0].forEach((x,ti)=>{if(typeof x==='string')return;const ps=x[1].split(' ');[...x[0]].forEach((c,k)=>g.push({c,p:ps[k]||'',s:si,t:ti,w:x[0],wp:x[1]}))})});return g}
+const EBYLV={};(typeof EXPR!=='undefined'?EXPR:[]).forEach(e=>(EBYLV[e.lv]=EBYLV[e.lv]||[]).push(e));
+function exprTX(l){if(TX&&TX.t.id==='expr'+l)return TX;const L=EBYLV[l]||[];const S=[];L.forEach(e=>{S.push([e.x,e.s]);S.push(e.e)});TX={t:{id:'expr'+l,lv:l,s:S},g:buildG(S),sel:null,play:-1};return TX}
+function openText(id){const t=TBYID[id];if(!t)return;const g=buildG(t.s);
   TX={t,g,sel:null,play:-1};speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();view={n:'text',a:id};window.scrollTo(0,0);render()}
 const rubyOf=(c,p)=>S.set.tpy?`<ruby>${esc(c)}<rt class="${p==='r'?'':'t'+toneOf(p)}">${esc(p)}</rt></ruby>`:esc(c);
+function spans(toks,gi0){let gi=gi0;const h=toks.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:[...x[0]].map(()=>{const o=TX.g[gi];return `<span class="hz" data-g="${gi++}">${rubyOf(o.c,o.p)}</span>`}).join('')).join('');return[h,gi]}
+function vExprs(l){const L=EBYLV[l]||[];exprTX(l);let gi=0;
+  const cards=L.map((e,i)=>{const[a,g1]=spans(e.x,gi);gi=g1;const[b,g2]=spans(e.e[0],gi);gi=g2;const k=S.lus[e.id];
+    return `<div class="ecard ${k?'lu':''}"><div class="ex1 fz" lang="zh-Hans">${a}</div><div class="es">${esc(e.s)}</div>
+    <div class="ee"><div class="zl fz" lang="zh-Hans">${b}</div>${S.set.ttr?`<div class="tr">${esc(e.e[1])}</div>`:''}</div>
+    <div class="acts"><button class="act" data-ssay="${2*i}">${IC.snd}Expression</button><button class="act" data-ssay="${2*i+1}">${IC.snd}Exemple</button><button class="tog ${k?'on':''}" data-eknow="${e.id}">${k?'✓ Je la connais':'Je la connais'}</button></div></div>`}).join('');
+  return `<div class="acts" style="justify-content:flex-start"><button class="tog ${S.set.tpy?'on':''}" data-ttog="tpy">Pinyin</button><button class="tog ${S.set.ttr?'on':''}" data-ttog="ttr">Traduction</button></div>
+  <div class="tx ${S.set.tpy?'pyon':''}" id="tx"><div class="stack">${cards}</div></div>`}
 function vText(){const t=TX.t;let gi=0;
   const body=t.s.map((s,si)=>{const zl=s[0].map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:[...x[0]].map(()=>{const o=TX.g[gi];return `<span class="hz" data-g="${gi++}">${rubyOf(o.c,o.p)}</span>`}).join('')).join('');
     return `<div class="tsent ${TX.play===si?'on':''}" data-si="${si}"><div class="sp"><div class="zl fz" lang="zh-Hans">${zl}</div>${S.set.ttr?`<div class="tr">${esc(s[1])}</div>`:''}</div><button class="say" data-ssay="${si}" aria-label="Écouter la phrase">${IC.snd}</button></div>`}).join('');
   const lst=TBYLV[t.lv],k=lst.indexOf(t);
   return `<div class="row" style="margin-bottom:10px"><button class="iconb" data-go="texts" aria-label="Retour aux textes">${IC.back}</button><div class="sp"><div class="fz" lang="zh-Hans" style="font-size:22px;font-weight:700">${esc(t.z)}</div><div class="small mute">${LVN[t.lv]} · texte ${k+1} sur ${lst.length} · ${esc(t.t)}</div></div></div>
   <div class="acts" style="justify-content:flex-start;margin-bottom:6px"><button class="tog" data-tall="1">${IC.snd.replace('<svg','<svg width="17" height="17" style="fill:none;stroke:currentColor;stroke-width:2"')}${TX.play>=0?'Arrêter':'Tout écouter'}</button><button class="tog ${S.set.tpy?'on':''}" data-ttog="tpy">Pinyin</button><button class="tog ${S.set.ttr?'on':''}" data-ttog="ttr">Traduction</button></div>
-  <div class="tx ${S.set.tpy?'py':''}" id="tx">${body}</div>
+  <div class="tx ${S.set.tpy?'pyon':''}" id="tx">${body}</div>
   <div class="small mute center" style="margin:12px 0">Touche un caractère, ou glisse le doigt sur plusieurs.</div>
   <div class="stack"><button class="btn" data-tread="1">${S.lus[t.id]?'Je l\'ai relu':'J\'ai lu ce texte'}</button></div>`}
 function vTdone(){const t=TBYID[view.a],lst=TBYLV[t.lv],nx=lst[lst.indexOf(t)+1];const lu=lst.filter(x=>S.lus[x.id]).length;
@@ -483,6 +499,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
   else if(d.hint){quiz&&quiz.hint()}
   else if(d.redo){quiz&&quiz.restart()}
   else if(d.tlv){S.set.tlv=+d.tlv;save();render()}
+  else if(d.tmode){S.set.tmode=d.tmode;save();render()}
+  else if(d.eknow){if(S.lus[d.eknow])delete S.lus[d.eknow];else{S.lus[d.eknow]=today();const t0=today();const lg=S.log[t0]||(S.log[t0]={n:0});lg.n=(lg.n||0)+1}save();const y=window.scrollY;render();window.scrollTo(0,y)}
   else if(d.topen){openText(d.topen)}
   else if(d.ttog){S.set[d.ttog]=!S.set[d.ttog];save();const y=window.scrollY;render();window.scrollTo(0,y)}
   else if(d.tall){readAll()}

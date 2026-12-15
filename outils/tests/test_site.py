@@ -236,6 +236,20 @@ def t_textes(br):
     check('Hanzi : « J\'ai lu ce texte » enregistre la lecture et propose le texte suivant', '3-1' in (lu or {}) and pg.locator('[data-topen="3-2"]').count() == 1 and not pg.errs, (lu, pg.errs))
     ctx.close()
 
+@group('expressions')
+def t_expressions(br):
+    ctx, pg = new(br)
+    ctx.add_init_script("window.__dit=[];SpeechSynthesis.prototype.speak=function(u){window.__dit.push(u.text)};SpeechSynthesis.prototype.cancel=function(){}")
+    app(pg, 'hanzi', 'brune'); click(pg, '[data-go="texts"]'); click(pg, '[data-tmode="e"]')
+    n = pg.evaluate("[1,2,3,4,5,6].map(l=>EXPR.filter(e=>e.lv===l).length)")
+    check('Hanzi : 20 expressions pour chacune des 6 classes', n == [20] * 6 and pg.locator('.ecard').count() == 20, n)
+    click(pg, '.hz[data-g="0"]')
+    check('Hanzi : un caractère d\'expression touché est lu et expliqué', pg.locator('#modal .py').count() == 1 and len(pg.evaluate("window.__dit")) == 1)
+    click(pg, '[data-close]'); click(pg, '[data-eknow]')
+    lu = pg.evaluate("JSON.parse(localStorage.getItem('hanzi-eclair-v1')).lus")
+    check('Hanzi : « Je la connais » est enregistré', 'e3-1' in (lu or {}) and not pg.errs, (lu, pg.errs))
+    ctx.close()
+
 @group('dictee')
 def t_dictee(br):
     ctx, pg = new(br, vp=(390, 844))

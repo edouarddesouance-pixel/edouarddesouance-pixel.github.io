@@ -3,10 +3,12 @@
     python3 outils/textes/construire_textes.py apps/hanzi-textes.js
 Format d'un texte : « ## Titre français | 中文标题 », puis une ligne chinoise (mots séparés par des espaces)
 suivie de sa traduction, autant de fois que de phrases."""
-import json, re, sys, unicodedata
+import json, re, sys, os, unicodedata
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from verif import parse, D, CH, W, G, isH, PUNCT
+from verif import parse, parse_expr, expr_gloss, D, CH, W, G, isH, PUNCT
+ICI = os.path.dirname(os.path.abspath(__file__))
+EXP = parse_expr(os.path.join(ICI, 'expressions.txt')); expr_gloss(EXP)
 from pypinyin import lazy_pinyin, Style, load_phrases_dict
 
 TM = {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'ü': 'ǖǘǚǜ'}
@@ -92,7 +94,7 @@ MANUEL = {  # tons neutres et lectures que pypinyin donne mal
     '好': 'hǎo', '看': 'kàn', '和': 'hé', '中': 'zhōng', '分': 'fēn', '干': 'gàn', '当': 'dāng', '号': 'hào', '家': 'jiā',
     '画': 'huà', '饭': 'fàn', '大': 'dà', '发': 'fā', '更': 'gèng', '没': 'méi', '难': 'nán', '倒': 'dào', '传': 'chuán',
     '量': 'liàng', '尽': 'jìn', '处': 'chù', '降': 'jiàng', '假': 'jià', '调': 'diào', '亲': 'qīn', '血': 'xuè', '朝': 'cháo',
-    '王': 'Wáng', '李': 'Lǐ', '地上': 'dì shàng', '李白': 'Lǐ Bái', '长安': 'Cháng ān', '唐朝': 'Táng cháo', '明朝': 'Míng cháo', '清朝': 'Qīng cháo', '宋国': 'Sòng guó', '愚公': 'Yú gōng', '博瓦尔': 'Bó wǎ ěr', '故宫': 'Gù gōng', '紫禁城': 'Zǐ jìn chéng', '京剧': 'Jīng jù', '丝绸之路': 'Sī chóu zhī lù', '张': 'zhāng', '谁': 'shéi', '只': 'zhǐ', '这时': 'zhè shí', '那时候': 'nà shí hou', '这样': 'zhè yàng', '那样': 'nà yàng',
+    '王': 'Wáng', '李': 'Lǐ', '马马虎虎': 'mǎ ma hū hū', '早上好': 'zǎo shang hǎo', '不好意思': 'bù hǎo yì si', '来不及': 'lái bu jí', '来得及': 'lái de jí', '一日千里': 'yí rì qiān lǐ', '叶公好龙': 'Yè gōng hào lóng', '地上': 'dì shàng', '李白': 'Lǐ Bái', '长安': 'Cháng ān', '唐朝': 'Táng cháo', '明朝': 'Míng cháo', '清朝': 'Qīng cháo', '宋国': 'Sòng guó', '愚公': 'Yú gōng', '博瓦尔': 'Bó wǎ ěr', '故宫': 'Gù gōng', '紫禁城': 'Zǐ jìn chéng', '京剧': 'Jīng jù', '丝绸之路': 'Sī chóu zhī lù', '张': 'zhāng', '谁': 'shéi', '只': 'zhǐ', '这时': 'zhè shí', '那时候': 'nà shí hou', '这样': 'zhè yàng', '那样': 'nà yàng',
     '这里': 'zhè lǐ', '里面': 'lǐ miàn', '家里': 'jiā li', '里': 'lǐ', '上': 'shàng', '下': 'xià', '边': 'biān', '旁边': 'páng biān',
     '后边': 'hòu bian', '前边': 'qián bian', '外边': 'wài bian', '里边': 'lǐ bian', '左边': 'zuǒ bian', '南边': 'nán bian',
     '两边': 'liǎng biān', '身边': 'shēn biān', '海边': 'hǎi biān', '那个': 'nà ge', '这个': 'zhè ge', '几个': 'jǐ ge',
@@ -136,7 +138,7 @@ def sandhi(toks):
     return toks
 
 def sentence(zh):
-    words = zh.split(); out = []
+    words = zh.split(); out = []; fixe = []
     flat = []
     for w in words:
         if all(c in PUNCT or c == '…' for c in w):
@@ -155,7 +157,10 @@ def sentence(zh):
             raise SystemExit(f'pinyin {w} {p}')
         cell = [[c, x] for c, x in zip(hs, p)]
         flat.extend(cell); out.append(cell)
+        if w in MANUEL and len(w) > 1: fixe.append((cell, [x for _, x in cell]))
     sandhi(flat)
+    for cell, xs in fixe:
+        for k, x in enumerate(xs): cell[k][1] = x
     res = []
     for o in out:
         if isinstance(o, str): res.append(o)
@@ -186,8 +191,21 @@ for lv in range(1, 7):
             S.append([toks, fr])
         texts.append({'id': f'{lv}-{k + 1}', 'lv': lv, 't': t['t'], 'z': t['z'], 's': S})
 
+def addlex(toks):
+    for x in toks:
+        if isinstance(x, list):
+            w = x[0]; g = gloss(w)
+            if (len(w) > 1 and not all(c in NUM for c in w)) or (len(w) == 1 and w not in CH and g):
+                lex[w] = [x[1], g]
+expr = []
+for lv in sorted(EXP):
+    for k, (x, s, ex, tr) in enumerate(EXP[lv]):
+        X = sentence(x); E2 = sentence(ex); addlex(X); addlex(E2)
+        expr.append({'id': f'e{lv}-{k + 1}', 'lv': lv, 'x': X, 's': s, 'e': [E2, tr]})
+
 js = '/* Textes de lecture de Hanzi Éclair : généré par outils/textes/construire_textes.py, ne pas modifier à la main. */\n'
 js += 'const TEXTS=' + json.dumps(texts, ensure_ascii=False, separators=(',', ':')) + ';\n'
+js += 'const EXPR=' + json.dumps(expr, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js += 'const LEX=' + json.dumps(lex, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(sys.argv[1], 'w', encoding='utf8').write(js)
-print(len(texts), 'textes', len(lex), 'mots', len(js) // 1024, 'Ko')
+print(len(texts), 'textes', len(expr), 'expressions', len(lex), 'mots', len(js) // 1024, 'Ko')

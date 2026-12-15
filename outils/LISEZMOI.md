@@ -45,3 +45,5 @@ Les mots absents du dictionnaire de l'appli vont dans `outils/textes/glossaire.t
 1. Vérifier : `python3 outils/textes/verif.py outils/textes/n*.txt` (la ligne « manquants » doit être vide).
 2. Construire : `pip install pypinyin`, puis `python3 outils/textes/construire_textes.py apps/hanzi-textes.js` (le pinyin est calculé, tons de 一 et 不 compris).
 3. Reprendre « Modifier le site » à l'étape 2.
+
+Les expressions (20 par classe) sont dans `outils/textes/expressions.txt` : sous `## classe`, une ligne `expression | sens`, puis une ligne `exemple (mots séparés par des espaces) | traduction`. Vérifier avec `python3 -c "import sys; sys.path.insert(0,'outils/textes'); import verif; verif.check_expr('outils/textes/expressions.txt')"`, puis reconstruire comme les textes.

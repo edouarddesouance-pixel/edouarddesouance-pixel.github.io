@@ -1,0 +1,248 @@
+# Expressions : « ## classe », puis pour chaque expression deux lignes :
+# expression | sens        puis        phrase d'exemple (mots séparés par des espaces) | traduction
+## 1
+你好 | Bonjour
+你好 ！ 我 叫 安娜 。 | Bonjour ! Je m'appelle Anna.
+谢谢 | Merci
+谢谢 你 ， 王 老师 ！ | Merci, professeur Wang !
+不客气 | De rien, je vous en prie
+谢谢 ！ — 不客气 ！ | Merci ! — De rien !
+对不起 | Pardon, excuse-moi
+对不起 ， 我 来 晚 了 。 | Pardon, je suis en retard.
+没关系 | Ce n'est pas grave
+对不起 ！ — 没关系 。 | Pardon ! — Ce n'est pas grave.
+再见 | Au revoir
+明天 见 ！ 再见 ！ | À demain ! Au revoir !
+早上好 | Bonjour (le matin)
+妈妈 ， 早上好 ！ | Bonjour maman !
+晚安 | Bonne nuit
+爸爸 ， 晚安 ！ | Bonne nuit papa !
+请问 | Excusez-moi, s'il vous plaît (pour poser une question)
+请问 ， 你 叫 什么 名字 ？ | Excuse-moi, comment t'appelles-tu ?
+多少钱 | Combien ça coûte ?
+这个 多少钱 ？ | Combien coûte ceci ?
+我不知道 | Je ne sais pas
+他 是 谁 ？ — 我不知道 。 | Qui est-ce ? — Je ne sais pas.
+没问题 | Pas de problème
+明天 你 来 我 家 ， 好 吗 ？ — 没问题 ！ | Tu viens chez moi demain ? — Pas de problème !
+生日快乐 | Joyeux anniversaire
+小红 ， 生日快乐 ！ | Joyeux anniversaire, Xiaohong !
+新年快乐 | Bonne année
+大家 新年快乐 ！ | Bonne année à tous !
+欢迎 | Bienvenue
+欢迎 来 我 家 ！ | Bienvenue chez moi !
+请进 | Entrez, je vous en prie
+老师 ， 您 好 ！ 请进 ！ | Bonjour, professeur ! Entrez !
+请坐 | Asseyez-vous
+请坐 ， 请 喝 茶 。 | Asseyez-vous, prenez un thé.
+好的 | D'accord
+我们 去 吃 饭 吧 。 — 好的 ！ | Allons manger. — D'accord !
+太好了 | Super ! Génial !
+明天 不 上课 ？ 太好了 ！ | Pas cours demain ? Génial !
+我饿了 | J'ai faim
+妈妈 ， 我饿了 ！ | Maman, j'ai faim !
+## 2
+好久不见 | Ça fait longtemps (qu'on ne s'est pas vus)
+好久不见 ！ 你 最近 好 吗 ？ | Ça fait longtemps ! Tu vas bien en ce moment ?
+慢慢来 | Prends ton temps, doucement
+别 着急 ， 慢慢来 。 | Ne t'inquiète pas, prends ton temps.
+加油 | Courage ! Allez !
+明天 考试 ， 加油 ！ | Examen demain, courage !
+小心 | Attention ! Fais attention
+小心 ！ 车 来 了 ！ | Attention ! Une voiture arrive !
+没事 | Ce n'est rien, ça va
+你 怎么 了 ？ — 没事 ， 我 很 好 。 | Qu'est-ce que tu as ? — Rien, je vais bien.
+等一下 | Attends un peu
+等一下 ， 我 马上 来 ！ | Attends un peu, j'arrive tout de suite !
+真的吗 | C'est vrai ? Vraiment ?
+我 哥哥 会 说 五 种 语言 。 — 真的吗 ？ | Mon frère parle cinq langues. — C'est vrai ?
+怎么样 | Comment ça va ? Qu'en penses-tu ?
+这 个 电影 怎么样 ？ | Comment est ce film ?
+随便 | Comme tu veux, n'importe
+你 想 吃 什么 ？ — 随便 ！ | Tu veux manger quoi ? — Comme tu veux !
+一路平安 | Bon voyage
+明天 你 去 中国 ？ 一路平安 ！ | Tu pars en Chine demain ? Bon voyage !
+祝你好运 | Bonne chance
+明天 考试 ， 祝你好运 ！ | Examen demain, bonne chance !
+辛苦了 | Merci pour ta peine, tu as bien travaillé
+妈妈 ， 你 辛苦了 ！ | Maman, merci pour tout ce que tu fais !
+不好意思 | Désolé, excusez-moi (gêne)
+不好意思 ， 我 忘 了 。 | Désolé, j'ai oublié.
+别客气 | Ne fais pas de manières, je t'en prie
+别客气 ， 多 吃 一点儿 ！ | Ne te gêne pas, mange un peu plus !
+干杯 | Santé ! (en trinquant)
+为 我们 的 友谊 干杯 ！ | À notre amitié, santé !
+来不及 | Ne pas avoir le temps, être trop tard
+快 走 吧 ， 来不及 了 ！ | Dépêchons-nous, on va être en retard !
+差不多 | À peu près, presque pareil
+这 两 件 衣服 差不多 。 | Ces deux vêtements se ressemblent presque.
+好主意 | Bonne idée
+我们 去 公园 吧 ！ — 好主意 ！ | Allons au parc ! — Bonne idée !
+有意思 | Intéressant, amusant
+这 本 书 很 有意思 。 | Ce livre est très intéressant.
+没办法 | On n'y peut rien
+下 雨 了 ， 没办法 ， 我们 在 家 吧 。 | Il pleut, on n'y peut rien, restons à la maison.
+## 3
+马马虎虎 | Comme ci comme ça ; négligent
+你 的 汉语 怎么样 ？ — 马马虎虎 。 | Ton chinois, ça donne quoi ? — Comme ci comme ça.
+一边 … 一边 … | Faire deux choses à la fois
+他 一边 吃 饭 ， 一边 看 电视 。 | Il mange tout en regardant la télévision.
+越来越 | De plus en plus
+天气 越来越 冷 了 。 | Il fait de plus en plus froid.
+又 … 又 … | À la fois… et…
+这 个 苹果 又 大 又 好吃 。 | Cette pomme est à la fois grosse et délicieuse.
+一模一样 | Exactement pareil, identique
+她们 两 个 长 得 一模一样 。 | Elles deux se ressemblent comme deux gouttes d'eau.
+乱七八糟 | Sens dessus dessous, en désordre
+你 的 房间 乱七八糟 ！ | Ta chambre est sens dessus dessous !
+人山人海 | Une marée humaine, foule immense
+春节 的 时候 ， 火车站 人山人海 。 | Pendant la fête du Printemps, la gare est noire de monde.
+七上八下 | Être très inquiet, avoir le cœur qui bat
+考试 以前 ， 我 心里 七上八下 。 | Avant l'examen, j'avais le cœur qui battait la chamade.
+自言自语 | Se parler à soi-même
+他 一边 走 ， 一边 自言自语 。 | Il marche en se parlant à lui-même.
+千万 | Surtout, absolument (insistance)
+你 千万 别 忘 了 带 作业 ！ | Surtout, n'oublie pas d'apporter tes devoirs !
+不见不散 | On s'attend jusqu'à ce qu'on se voie (rendez-vous ferme)
+明天 八 点 ， 学校 门口 ， 不见不散 ！ | Demain huit heures, devant l'école, on s'attend !
+一举两得 | Faire d'une pierre deux coups
+骑 自行车 上学 ， 又 运动 又 省钱 ， 一举两得 。 | Aller à l'école à vélo, c'est faire du sport et économiser : d'une pierre deux coups.
+三心二意 | Hésiter, être distrait
+做 作业 的 时候 不 要 三心二意 。 | Quand tu fais tes devoirs, ne te disperse pas.
+半途而废 | Abandonner à mi-chemin
+学 汉语 不 能 半途而废 。 | On ne peut pas abandonner le chinois à mi-chemin.
+十全十美 | Parfait en tout point
+世界 上 没有 十全十美 的 人 。 | Personne au monde n'est parfait.
+入乡随俗 | À Rome, fais comme les Romains
+在 中国 用 筷子 吃 饭 ， 这 叫 入乡随俗 。 | En Chine, on mange avec des baguettes : à Rome, fais comme les Romains.
+笨鸟先飞 | L'oiseau lent s'envole le premier (compenser par l'effort)
+我 学 得 慢 ， 所以 笨鸟先飞 ， 每天 早 起 复习 。 | J'apprends lentement, alors je compense : je me lève tôt pour réviser.
+一路顺风 | Bon voyage (bon vent)
+祝 你 一路顺风 ！ | Je te souhaite bon voyage !
+走后门 | Passer par la porte de derrière (pistonner)
+他 找 工作 是 走后门 的 。 | Il a trouvé son travail par piston.
+吃醋 | Être jaloux (litt. « manger du vinaigre »)
+我 跟 别的 女孩 说话 ， 她 就 吃醋 了 。 | Je parle à une autre fille, et elle devient jalouse.
+## 4
+画蛇添足 | Ajouter des pattes au serpent (en faire trop)
+文章 已经 很 好 了 ， 再 加 就是 画蛇添足 。 | Le texte est déjà très bien, en ajouter serait en faire trop.
+对牛弹琴 | Jouer du luth à une vache (parler à un mur)
+跟 他 讲 道理 ， 真是 对牛弹琴 。 | Lui faire entendre raison, c'est parler à un mur.
+半信半疑 | Moitié convaincu, moitié sceptique
+听 了 他 的 话 ， 我 半信半疑 。 | En l'entendant, j'étais à moitié convaincu.
+一心一意 | De tout son cœur, avec application
+她 一心一意 地 学习 。 | Elle étudie avec une application totale.
+井底之蛙 | La grenouille au fond du puits (esprit borné)
+不 去 看 世界 ， 就 会 成为 井底之蛙 。 | Si l'on ne va pas voir le monde, on devient une grenouille au fond du puits.
+马到成功 | Succès immédiat (souhait de réussite)
+祝 你 考试 马到成功 ！ | Je te souhaite une réussite éclatante à l'examen !
+九牛一毛 | Une goutte d'eau dans l'océan
+这 点 钱 对 他 来说 是 九牛一毛 。 | Pour lui, cette somme est une goutte d'eau dans l'océan.
+自相矛盾 | Se contredire
+你 说 的 话 自相矛盾 。 | Tu te contredis.
+左右为难 | Être pris entre deux feux
+爸爸 和 妈妈 意见 不同 ， 我 左右为难 。 | Papa et maman ne sont pas d'accord, je suis pris entre deux feux.
+好好学习 ， 天天向上 | Étudie bien et progresse chaque jour
+老师 常 说 ： 好好学习 ， 天天向上 ！ | Le professeur répète : étudie bien et progresse chaque jour !
+熟能生巧 | C'est en forgeant qu'on devient forgeron
+写 汉字 要 多 练习 ， 熟能生巧 。 | Il faut s'entraîner à écrire les caractères : c'est en forgeant qu'on devient forgeron.
+有志者事竟成 | Qui veut peut
+只要 你 努力 ， 有志者事竟成 。 | Si tu fais des efforts, tu y arriveras : qui veut peut.
+一言为定 | Marché conclu, c'est promis
+明天 一起 去 博物馆 ？ — 一言为定 ！ | Demain on va au musée ensemble ? — C'est promis !
+心不在焉 | Avoir la tête ailleurs
+上课 的 时候 ， 他 心不在焉 。 | En cours, il a la tête ailleurs.
+津津有味 | Avec délectation, avec grand intérêt
+孩子们 听 故事 听 得 津津有味 。 | Les enfants écoutent l'histoire avec passion.
+无精打采 | Abattu, sans entrain
+他 今天 无精打采 的 ， 可能 生病 了 。 | Il est sans entrain aujourd'hui, il est peut-être malade.
+兴高采烈 | Fou de joie, enthousiaste
+放假 了 ， 学生们 兴高采烈 。 | C'est les vacances, les élèves sont fous de joie.
+一石二鸟 | Faire d'une pierre deux coups
+这 个 办法 一石二鸟 。 | Cette méthode fait d'une pierre deux coups.
+不三不四 | Louche, ni fait ni à faire
+别 跟 那些 不三不四 的 人 来往 。 | Ne fréquente pas ces gens louches.
+百闻不如一见 | Mieux vaut voir une fois qu'entendre cent fois
+百闻不如一见 ， 你 应该 亲自 去 长城 看看 。 | Mieux vaut voir que d'en entendre parler : va voir la Grande Muraille toi-même.
+## 5
+守株待兔 | Attendre le lièvre près de la souche (compter sur la chance)
+不 努力 ， 只是 守株待兔 ， 是 不 会 成功 的 。 | Sans effort, en attendant que la chance arrive, on ne réussit pas.
+塞翁失马 | Un malheur peut cacher un bonheur
+没 考 上 那 所 学校 也许 是 塞翁失马 。 | Ne pas avoir été admis dans cette école est peut-être un mal pour un bien.
+亡羊补牢 | Réparer l'enclos après la perte du mouton (mieux vaut tard que jamais)
+这 次 考 得 不 好 ， 亡羊补牢 ， 现在 开始 努力 还 来得及 。 | L'examen s'est mal passé, mais mieux vaut tard que jamais : il est encore temps de s'y mettre.
+愚公移山 | Le vieux fou qui déplaça les montagnes (persévérance)
+学 语言 要 有 愚公移山 的 精神 。 | Apprendre une langue demande la persévérance du vieux fou qui déplaça les montagnes.
+刻舟求剑 | Marquer le bateau pour retrouver l'épée (agir sans tenir compte du changement)
+世界 在 变 ， 用 老 办法 就是 刻舟求剑 。 | Le monde change, garder les vieilles méthodes est absurde.
+拔苗助长 | Tirer sur les pousses pour les faire grandir (vouloir aller trop vite)
+让 孩子 学 太 多 东西 ， 是 拔苗助长 。 | Faire apprendre trop de choses à un enfant, c'est vouloir aller trop vite.
+杯弓蛇影 | Voir un serpent dans le reflet d'un arc (avoir peur de son ombre)
+别 杯弓蛇影 了 ， 那 只是 风 的 声音 。 | N'aie pas peur de ton ombre, ce n'est que le bruit du vent.
+狐假虎威 | Le renard qui emprunte le prestige du tigre
+他 狐假虎威 ， 总 说 自己 的 爸爸 是 校长 。 | Il se donne de l'importance en répétant que son père est le directeur.
+画龙点睛 | Peindre les yeux du dragon (la touche finale)
+这 句 话 是 文章 的 画龙点睛 之 笔 。 | Cette phrase est la touche finale de l'article.
+掩耳盗铃 | Se boucher les oreilles pour voler la cloche (se leurrer)
+不 复习 就 去 考试 ， 简直 是 掩耳盗铃 。 | Passer l'examen sans réviser, c'est vraiment se voiler la face.
+一见钟情 | Coup de foudre
+他们 是 一见钟情 。 | Ce fut le coup de foudre entre eux.
+三人行 ， 必有我师 | On peut apprendre de chacun
+孔子 说 ： 三人行 ， 必有我师 。 | Confucius a dit : on peut apprendre de chacun.
+入木三分 | Pénétrer de trois fen dans le bois (analyse profonde)
+他 的 分析 入木三分 。 | Son analyse est très profonde.
+胸有成竹 | Avoir le bambou en tête (savoir exactement quoi faire)
+考试 以前 ， 她 已经 胸有成竹 了 。 | Avant l'examen, elle savait déjà exactement quoi faire.
+一日千里 | Progresser à pas de géant
+中国 的 经济 发展 一日千里 。 | L'économie chinoise progresse à pas de géant.
+众所周知 | Comme chacun sait
+众所周知 ， 长城 是 世界 上 最 长 的 建筑 。 | Comme chacun sait, la Grande Muraille est la plus longue construction du monde.
+大同小异 | Presque identique, à peu de chose près
+这 两 个 办法 大同小异 。 | Ces deux méthodes sont presque identiques.
+千方百计 | Par tous les moyens
+他 千方百计 地 帮助 我 。 | Il m'aide par tous les moyens.
+全力以赴 | Tout donner, faire de son mieux
+为了 考试 ， 我 会 全力以赴 。 | Pour l'examen, je vais tout donner.
+各有千秋 | Chacun a ses mérites
+这 两 部 电影 各有千秋 。 | Ces deux films ont chacun leurs mérites.
+## 6
+卧薪尝胆 | Dormir sur des broussailles et goûter le fiel (endurer pour se venger ou réussir)
+他 卧薪尝胆 三 年 ， 终于 考 上 了 理想 的 大学 。 | Après trois ans d'efforts acharnés, il a enfin été admis dans l'université de ses rêves.
+破釜沉舟 | Brûler ses vaisseaux
+他 决定 破釜沉舟 ， 辞职 创业 。 | Il a décidé de brûler ses vaisseaux : il a démissionné pour créer son entreprise.
+纸上谈兵 | Faire la guerre sur le papier (théorie sans pratique)
+没有 经验 ， 只 会 纸上谈兵 是 不 够 的 。 | Sans expérience, la seule théorie ne suffit pas.
+叶公好龙 | Le seigneur Ye aimait les dragons (aimer en apparence seulement)
+他 说 喜欢 运动 ， 其实 是 叶公好龙 。 | Il dit aimer le sport, mais ce n'est qu'en apparence.
+三顾茅庐 | Trois visites à la chaumière (insister humblement pour recruter quelqu'un)
+为了 请 这 位 专家 ， 公司 三顾茅庐 。 | Pour recruter cet expert, l'entreprise a insisté avec humilité.
+四面楚歌 | Encerclé de chants de Chu (être isolé de toutes parts)
+公司 现在 四面楚歌 ， 情况 很 危险 。 | L'entreprise est attaquée de toutes parts, la situation est critique.
+望梅止渴 | Étancher sa soif en regardant des prunes (se consoler d'illusions)
+这些 承诺 只是 望梅止渴 。 | Ces promesses ne sont que des illusions consolatrices.
+朝三暮四 | Trois le matin, quatre le soir (changer sans cesse d'avis)
+做 事情 不 能 朝三暮四 。 | On ne peut pas changer d'avis sans arrêt.
+青出于蓝 | L'élève dépasse le maître
+学生 的 水平 超过 了 老师 ， 真是 青出于蓝 。 | Le niveau de l'élève a dépassé celui du maître : l'élève dépasse le maître.
+滴水穿石 | La goutte d'eau perce la pierre (persévérance)
+学习 就 像 滴水穿石 ， 要 每天 坚持 。 | Apprendre, c'est comme la goutte qui perce la pierre : il faut persévérer chaque jour.
+温故知新 | Revoir l'ancien pour apprendre le nouveau
+孔子 说 要 温故知新 。 | Confucius disait qu'il faut revoir l'ancien pour comprendre le nouveau.
+见贤思齐 | Voyant un sage, chercher à l'égaler
+我们 应该 见贤思齐 ， 向 优秀 的 人 学习 。 | Nous devons imiter les meilleurs et apprendre d'eux.
+知己知彼 ， 百战不殆 | Qui connaît l'autre et se connaît lui-même ne sera jamais vaincu
+比赛 以前 要 了解 对手 ， 知己知彼 ， 百战不殆 。 | Avant un match, il faut connaître l'adversaire : qui se connaît et connaît l'autre ne perd jamais.
+千里之行 ， 始于足下 | Un voyage de mille lieues commence par un pas
+千里之行 ， 始于足下 ， 先 从 每天 十 个 汉字 开始 吧 。 | Un voyage de mille lieues commence par un pas : commence par dix caractères par jour.
+己所不欲 ， 勿施于人 | Ne fais pas aux autres ce que tu ne voudrais pas qu'on te fasse
+孔子 说 ： 己所不欲 ， 勿施于人 。 | Confucius a dit : ne fais pas aux autres ce que tu ne voudrais pas qu'on te fasse.
+学无止境 | On n'a jamais fini d'apprendre
+学无止境 ， 毕业 不 是 结束 。 | On n'a jamais fini d'apprendre, le diplôme n'est pas une fin.
+物极必反 | Toute chose poussée à l'extrême se retourne en son contraire
+压力 太 大 ， 物极必反 ， 学习 效果 反而 不 好 。 | Trop de pression finit par se retourner : on apprend au contraire moins bien.
+饮水思源 | En buvant l'eau, penser à la source (reconnaissance)
+我们 要 饮水思源 ， 不 能 忘记 父母 的 付出 。 | Il faut être reconnaissants et ne pas oublier ce que nos parents ont donné.
+锦上添花 | Ajouter des fleurs à la soie (embellir ce qui est déjà beau)
+这 张 画 已经 很 美 ， 再 加 一 首 诗 更是 锦上添花 。 | Ce tableau est déjà très beau, y ajouter un poème l'embellit encore.
+雪中送炭 | Apporter du charbon sous la neige (aider au bon moment)
+朋友 在 困难 的 时候 帮助 你 ， 才 是 雪中送炭 。 | Un ami qui t'aide dans la difficulté, c'est une aide au bon moment.

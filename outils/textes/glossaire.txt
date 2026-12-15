@@ -649,3 +649,29 @@
 高山|haute montagne
 诗|poème
 地上|sur le sol, par terre
+# expressions (15 déc. 2026)
+省钱|économiser de l'argent
+别的|autre
+加|ajouter
+亲自|en personne, soi-même
+学生们|les élèves
+意见|avis, opinion
+来往|fréquenter
+真是|vraiment
+那些|ces, ceux-là
+分析|analyse, analyser
+来得及|avoir le temps, ne pas être trop tard
+简直|vraiment, carrément
+专家|expert
+付出|ce qu'on donne, efforts consentis
+创业|créer une entreprise
+坚持|persévérer
+够|suffire, assez
+承诺|promesse
+结束|fin, finir
+辞职|démissionner
+超过|dépasser
+经验|expérience
+对手|adversaire
+更是|encore plus
+理想|idéal, rêvé
