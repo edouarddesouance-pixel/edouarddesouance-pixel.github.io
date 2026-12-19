@@ -75,7 +75,7 @@
     /* une séance compte si l'écran de fin apparaît après au moins 90 secondes de travail */
     var done = function () { if (active - mark < 90) return false; mark = active; bump(0, 1); return true };
     window.clubLog = { done: done, add: tick };
-    var END = { maths: '.hero.end', premiere: '.hero.end', virgule: '.card.center .stats3', calcul: '[data-act="replay"]', gwg: '[data-act="again"]', hanzi: '.stack .btn[data-go="home"]', brevet: '[data-act="again"]' };
+    var END = { maths: '.hero.end', premiere: '.hero.end', virgule: '.card.center .stats3', calcul: '[data-act="replay"]', gwg: '[data-act="again"]', hanzi: '.stack .btn[data-go="home"]', brevet: '[data-act="again"]', anglais: '.fin [data-act="liste"]' };
     addEventListener('DOMContentLoaded', function () {
       var sel = END[appId]; if (!sel) return; var shown = false, tm = 0;
       new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(function () { var on = !!document.querySelector(sel); if (on && !shown) done(); shown = on }, 300) })

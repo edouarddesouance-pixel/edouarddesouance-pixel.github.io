@@ -1,0 +1,66 @@
+# Points de grammaire : code | famille | classe | titre | explication
+# familles : temps, possession, modal, comparer, pronom, structure, outil
+be | temps | 6e | Be au présent : am, is, are | « Être » : I am, you are, he/she/it is, we/they are. Formes courtes : I'm, it's, they're. Négation : is not = isn't.
+have | possession | 6e | Have got : posséder | « Avoir » au sens de posséder : I have got (I've got), she has got (she's got). Négation : haven't got / hasn't got.
+pos | possession | 6e | Le cas possessif 's | Tom's dog = le chien de Tom. Le possesseur vient d'abord, suivi de 's, puis l'objet possédé. Au pluriel en -s : my parents' car (apostrophe seule).
+adj | possession | 6e | Les adjectifs possessifs | my, your, his (à lui), her (à elle), its (à une chose, un animal), our, their. Ils s'accordent avec le possesseur, jamais avec l'objet : her brother = son frère (à elle).
+plur | possession | 6e | Le pluriel des noms | On ajoute -s (cats), -es après s, x, ch, sh (boxes, buses). Pluriels irréguliers : children, men, women, feet, teeth, mice.
+there | outil | 6e | There is / there are | « Il y a » : there is + singulier, there are + pluriel. Question : Is there…? Are there…?
+ps | temps | 6e | Le présent simple | Pour les habitudes et les vérités générales. À la 3e personne du singulier (he, she, it), on ajoute -s : she plays, he watches.
+do | temps | 6e | L'auxiliaire do / does | Au présent simple, les questions et les négations se font avec do (does à la 3e personne) : Do you like…? She doesn't eat meat. Le verbe reste alors à la base verbale.
+ing | temps | 6e | Le présent be + -ing | Pour une action en train de se dérouler : I am reading = je suis en train de lire. Se forme avec be au présent + verbe en -ing.
+can | modal | 6e | Can / can't | Capacité (savoir, pouvoir) ou permission : I can swim. Can I go out? Can est suivi de la base verbale, sans to, et ne prend jamais de -s.
+imp | structure | 6e | L'impératif | Pour donner un ordre ou un conseil : base verbale seule (Look! Sit down!). Négatif : Don't run! Pour proposer : Let's go! (allons-y).
+prep | outil | 6e | Les prépositions de lieu | in (dans), on (sur), under (sous), next to (à côté de), behind (derrière), in front of (devant), between (entre).
+like | structure | 6e | Like / love / hate + -ing | Pour parler de ses goûts, le verbe qui suit se met en -ing : I love dancing, he hates getting up early.
+pret | temps | 5e | Le prétérit des verbes réguliers | Pour une action terminée dans le passé, à un moment précis : on ajoute -ed (played, watched, stopped). Même forme à toutes les personnes.
+preti | temps | 5e | Le prétérit des verbes irréguliers | Certains verbes ont un prétérit à apprendre par cœur : go → went, see → saw, have → had, buy → bought, eat → ate.
+was | temps | 5e | Was / were | Be au prétérit : I/he/she/it was, you/we/they were. Négation : wasn't, weren't.
+did | temps | 5e | L'auxiliaire did | Au prétérit, questions et négations avec did, et le verbe revient à la base verbale : Did you see it? I didn't go.
+comp | comparer | 5e | Le comparatif | Adjectif court + -er than (taller than) ; adjectif long : more … than (more interesting than). Égalité : as … as. Irréguliers : good → better, bad → worse.
+sup | comparer | 5e | Le superlatif | the + adjectif court + -est (the tallest) ; adjectif long : the most … (the most beautiful). Irréguliers : the best, the worst.
+quant | comparer | 5e | Les quantifieurs | some (des, phrase affirmative), any (questions et négations), much (indénombrable : much time), many (dénombrable : many friends), a lot of (beaucoup de, dans tous les cas).
+freq | outil | 5e | Les adverbes de fréquence | always, usually, often, sometimes, rarely, never. Ils se placent avant le verbe (I often walk) mais après be (she is always late).
+going | temps | 5e | Be going to | Pour une intention ou un projet déjà décidé, ou ce qui va arriver de façon évidente : I'm going to visit my aunt.
+ago | outil | 5e | Ago | « Il y a » pour situer dans le passé, toujours avec le prétérit et placé après la durée : two years ago = il y a deux ans.
+obj | pronom | 5e | Les pronoms compléments | me, you, him, her, it, us, them : après un verbe ou une préposition. Call me! I like them.
+pp | temps | 4e | Le present perfect | have/has + participe passé : relie le passé au présent (bilan, expérience, conséquence visible). I have lost my keys = j'ai perdu mes clés (et je ne les ai toujours pas).
+forsince | outil | 4e | For / since | Avec le present perfect pour une action qui dure encore : for + durée (for three years = depuis trois ans), since + point de départ (since 2020 = depuis 2020).
+yet | outil | 4e | Already / yet / just | already = déjà ; yet = déjà (question) ou pas encore (négation), en fin de phrase ; just = venir de (I've just arrived = je viens d'arriver).
+will | temps | 4e | Will : le futur | will + base verbale pour une prédiction, une décision prise sur le moment ou une promesse : It will rain. I'll help you. Négation : won't.
+must | modal | 4e | Must / mustn't | must = obligation forte ou nécessité (on doit). mustn't = interdiction (il ne faut pas). Suivi de la base verbale.
+haveto | modal | 4e | Have to / don't have to | have to = obligation imposée par les circonstances. don't have to = absence d'obligation (pas besoin de), à ne pas confondre avec mustn't.
+should | modal | 4e | Should | Conseil ou recommandation : You should sleep more = tu devrais dormir davantage. Négation : shouldn't.
+rel | pronom | 4e | Les pronoms relatifs who / which / that | who pour une personne, which pour une chose ou un animal, that pour les deux : the girl who lives next door, the book which/that I read.
+pcont | temps | 4e | Le prétérit be + -ing | was/were + verbe en -ing : action en cours à un moment du passé, souvent interrompue par une autre au prétérit : I was reading when the phone rang.
+usedto | temps | 4e | Used to | Habitude passée qui n'existe plus : I used to play the piano = avant, je jouais du piano (plus maintenant). Suivi de la base verbale.
+pass | structure | 3e | La voix passive | be (au bon temps) + participe passé ; l'agent est introduit par by : The bridge was built in 1890. The cake was eaten by the dog.
+if1 | structure | 3e | Le conditionnel réel : if + présent | Condition possible : if + présent simple, puis will dans la proposition principale. If it rains, we will stay at home (jamais de will après if).
+if2 | structure | 3e | Le conditionnel irréel : if + prétérit | Situation imaginaire : if + prétérit, puis would + base verbale. If I had wings, I would fly. Avec be, on peut dire if I were.
+rep | structure | 3e | Le discours indirect | Rapporter des paroles : He said that he was tired. She asked if I was ready. Les temps reculent d'un cran (présent → prétérit, will → would).
+ppc | temps | 3e | Le present perfect be + -ing | have/has been + verbe en -ing : activité commencée dans le passé qui dure encore ou dont on voit le résultat : I've been waiting for an hour.
+tag | structure | 3e | Les question tags | Petite question en fin de phrase pour demander confirmation (« n'est-ce pas ? ») : auxiliaire + pronom, de signe contraire. It's cold, isn't it? You can swim, can't you?
+tooenough | comparer | 3e | Too / enough | too + adjectif = trop (too cold) ; adjectif + enough = assez (old enough) ; enough + nom = assez de (enough money).
+might | modal | 3e | May / might | Probabilité : may (assez probable), might (moins sûr) : It might snow tonight = il se pourrait qu'il neige.
+refl | pronom | 3e | Les pronoms réfléchis | myself, yourself, himself, herself, itself, ourselves, yourselves, themselves : l'action revient sur le sujet (He hurt himself) ou insiste (I did it myself = moi-même).
+plup | temps | 2de | Le past perfect | had + participe passé : action antérieure à une autre action passée (« plus-que-parfait ») : When we arrived, the film had already started.
+ded | modal | 2de | Les modaux de déduction au passé | must have + participe passé = il a sûrement… ; can't have + participe passé = il n'a sûrement pas… ; might have = il a peut-être…
+whose | pronom | 2de | Whose, where, when | whose = dont (possession) : the boy whose father is a pilot. where = où (lieu), when = où (temps) : the day when we met.
+ger | structure | 2de | Verbe + -ing ou verbe + to | Certains verbes se construisent avec -ing (enjoy, avoid, finish, keep, mind), d'autres avec to (decide, hope, want, refuse, manage). Après une préposition : toujours -ing.
+phr | structure | 2de | Les verbes à particule | Verbe + particule qui change le sens : give up (abandonner), find out (découvrir), look after (s'occuper de), turn down (refuser), get over (se remettre de).
+wish | structure | 2de | Wish / if only | Regret sur le présent : wish + prétérit (I wish I had more time = j'aimerais avoir plus de temps). Regret sur le passé : wish + past perfect (I wish I had listened).
+make | structure | 2de | Make / let + base verbale | make somebody do = obliger quelqu'un à faire ; let somebody do = laisser quelqu'un faire. Pas de to après make et let.
+if3 | structure | 1re | Le conditionnel passé : if + had + participe | Hypothèse sur le passé, qui ne s'est pas réalisée : If I had known, I would have come = si j'avais su, je serais venu.
+passmod | structure | 1re | Le passif aux temps composés et avec modal | has been + participe (has been sold), will be / must be / can be + participe (must be done), is being + participe (is being repaired).
+caus | structure | 1re | Have / get something done | Faire faire quelque chose par quelqu'un d'autre : I had my bike repaired = j'ai fait réparer mon vélo. She got her hair cut.
+emph | structure | 1re | Do / did d'insistance | Dans une phrase affirmative, do/does/did accentué renforce le verbe : I do like it! = je l'aime vraiment ! He did try = il a vraiment essayé.
+rather | modal | 1re | Would rather / had better | would rather + base verbale = préférer (I'd rather stay) ; had better + base verbale = ferait mieux de (You'd better hurry).
+beused | structure | 1re | Be used to + -ing | Être habitué à : I'm used to getting up early. Ne pas confondre avec used to + base verbale (habitude passée révolue).
+conc | outil | 1re | La concession : although, even though, despite | although / even though + proposition (bien que) ; despite / in spite of + nom ou -ing (malgré) : Despite the rain, they went out.
+mixed | structure | Tle | Le conditionnel mixte | Mélange passé et présent : If I had studied medicine, I would be a doctor now (condition passée, conséquence présente).
+subj | structure | Tle | Le subjonctif anglais | Après insist, suggest, demand, it is essential that…, le verbe reste à la base verbale, sans -s : The doctor insisted that he stay in bed.
+cleft | structure | Tle | Les phrases clivées | Pour mettre un élément en relief : It was Sarah who called (c'est Sarah qui a appelé). What I need is a break (ce dont j'ai besoin, c'est d'une pause).
+partc | structure | Tle | Les propositions participiales | Un participe remplace une proposition : Having finished his work, he left (après avoir fini). Built in 1900, the house… (construite en 1900). Walking home, I saw… (en rentrant).
+inv | structure | Tle | L'inversion après une expression négative | Après never, rarely, hardly, not only, no sooner… en tête de phrase, on inverse sujet et auxiliaire : Never have I seen such a thing. Not only did she win, but…
+regret | modal | Tle | Should have / needn't have | should have + participe = reproche ou regret (tu aurais dû) ; needn't have + participe = c'était inutile, mais on l'a fait : You needn't have bought flowers.
+said | structure | Tle | Is said to / is thought to | Passif + infinitif pour une rumeur ou une opinion répandue : He is said to be very rich = on dit qu'il est très riche. Au passé : is thought to have left.

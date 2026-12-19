@@ -105,7 +105,7 @@ def t_enfants(br):
     ctx, pg = new(br)
     pg.goto(B + '/'); pg.click('[data-k="paul"]')
     hrefs = pg.eval_on_selector_all('a.app', 'a=>a.map(x=>x.getAttribute("href"))')
-    check('menu de Paul : chaque appli du site porte ?k=paul', all(h.endswith('?k=paul') for h in hrefs if h.startswith('/apps/')) and len(hrefs) == 5, hrefs)
+    check('menu de Paul : chaque appli du site porte ?k=paul', all(h.endswith('?k=paul') for h in hrefs if h.startswith('/apps/')) and len(hrefs) == 6, hrefs)
     bad = []
     for a in APPS:
         app(pg, a, 'paul')
@@ -269,6 +269,28 @@ def t_dictee(br):
     click(pg, '.dcard[data-dict="sand2023"]'); click(pg, '[data-dact="skip"]', wait=4000)
     check('Brevet, dictées : « Passer à la dictée » saute la première lecture', pg.evaluate("window.__dit.some(function(t){return t.indexOf('Je me souviens')===0&&t.indexOf('virgule')>0})"), pg.evaluate("window.__dit.slice(-3)"))
     check('aucune erreur dans les dictées', not pg.errs, pg.errs)
+    ctx.close()
+
+@group('anglais')
+def t_anglais(br):
+    ctx, pg = new(br, vp=(390, 844))
+    ctx.add_init_script("window.__dit=[];SpeechSynthesis.prototype.getVoices=function(){return [{name:'Voix en',lang:'en-GB'}]};"
+        "SpeechSynthesis.prototype.speak=function(u){window.__dit.push(u.text);setTimeout(function(){u.onend&&u.onend()},15)};SpeechSynthesis.prototype.cancel=function(){}")
+    app(pg, 'anglais', 'thais')
+    lv = pg.inner_text('.lv [aria-pressed=true]'); n = pg.locator('.tcard').count()
+    check('Anglais : Thaïs arrive en 4e, 10 textes par classe', lv == '4e' and n == 10, (lv, n))
+    click(pg, '.tcard'); click(pg, '.g')
+    fiche = pg.inner_text('#sheet h3'); dit = pg.evaluate('window.__dit')
+    check('Anglais : un point de grammaire touché est lu et expliqué', bool(fiche) and len(dit) == 1, (fiche, dit))
+    click(pg, '[data-act=close]'); click(pg, '[data-act=tr]')
+    check('Anglais : la traduction s\'affiche sous chaque phrase', pg.locator('.fr:not([hidden])').count() == pg.locator('.s').count(), pg.locator('.fr:not([hidden])').count())
+    click(pg, '[data-act=all]', wait=4500)
+    check('Anglais : « Écouter le texte » lit toutes les phrases', len(pg.evaluate('window.__dit')) >= 1 + pg.locator('.s').count(), pg.evaluate('window.__dit'))
+    click(pg, '[data-act=lu]')
+    check('Anglais : écran de fin et texte compté comme lu', pg.locator('.fin [data-act=liste]').count() == 1, pg.inner_text('#app')[:120])
+    r = back(pg, 1)
+    check('Anglais : Retour ramène à la liste des textes', pg.locator('.tcard.lu').count() == 1, r)
+    check('aucune erreur dans Anglais en couleurs', not pg.errs, pg.errs)
     ctx.close()
 
 @group('claude')

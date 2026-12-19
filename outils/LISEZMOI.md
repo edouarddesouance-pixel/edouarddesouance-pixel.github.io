@@ -8,7 +8,7 @@ L'artefact Claude qui a servi à le créer n'est plus utilisé : ne plus y copie
 1. Modifier directement les fichiers : `index.html` (page d'accueil du Club), `apps/*.html` (les applis), `club.js` (script commun), `parents.html` (suivi).
 2. Régénérer le cache hors ligne : `python3 outils/construire.py .`
    Sans cette étape, la tablette ne voit pas qu'une nouvelle version existe.
-3. Tester : `python3 outils/tests/test_site.py` (67 contrôles, 3 minutes environ). Ne publier que si tout passe.
+3. Tester : `python3 outils/tests/test_site.py` (90 contrôles, 3 minutes environ). Ne publier que si tout passe.
 4. Pousser sur `main`. GitHub relance les tests ; la tablette reçoit la nouvelle version à l'ouverture suivante.
 
 ## Ajouter une appli
@@ -47,3 +47,13 @@ Les mots absents du dictionnaire de l'appli vont dans `outils/textes/glossaire.t
 3. Reprendre « Modifier le site » à l'étape 2.
 
 Les expressions (20 par classe) sont dans `outils/textes/expressions.txt` : sous `## classe`, une ligne `expression | sens`, puis une ligne `exemple (mots séparés par des espaces) | traduction`. Vérifier avec `python3 -c "import sys; sys.path.insert(0,'outils/textes'); import verif; verif.check_expr('outils/textes/expressions.txt')"`, puis reconstruire comme les textes.
+
+## Textes d'Anglais en couleurs
+
+Les 70 textes (10 par classe, de la 6e à la terminale) sont dans `outils/anglais/6e.txt` … `tle.txt` :
+une ligne `## Titre français | English title`, puis pour chaque phrase une ligne en anglais et sa traduction.
+Dans la phrase anglaise, un point de grammaire se balise `{mots|code}`, par exemple `{Tom's|pos} dog`.
+Les codes, leur famille de couleur, leur classe et leur explication sont dans `outils/anglais/grammaire.txt`.
+
+1. Construire : `python3 outils/anglais/construire.py` (écrit `apps/anglais-textes.js` ; signale un code inconnu, une traduction manquante ou un point utilisé avant sa classe).
+2. Reprendre « Modifier le site » à l'étape 2.
