@@ -3,7 +3,8 @@
    2. Journal d'activité (temps actif, séances terminées) et validation automatique de la journée.
    3. Bouton « Retour » commun, boutons flottants, corrections de lisibilité.
    4. Claude en direct si un parent saisit une clé API ; sinon la correction s'ouvre dans Claude.
-   5. Réglages parents : sauvegarde globale des progressions, lien vers le suivi. */
+   5. Réglages parents : sauvegarde globale des progressions, lien vers le suivi.
+   6. Voix de synthèse plus fiable sur Android. */
 (function () {
   'use strict';
   var P = Storage.prototype, G = P.getItem, S = P.setItem, R = P.removeItem, L = null;
@@ -445,4 +446,41 @@
       return 'href="' + a[2] + '?k=' + k.id + '"';
     }
   };
+
+  /* ---------- 6. voix de synthèse plus fiable sur Android ----------
+     Sur Chrome Android (tablette Lenovo notamment), une phrase lancée juste après speechSynthesis.cancel()
+     est souvent ignorée, la synthèse peut rester bloquée en pause, et une voix doit parfois être choisie
+     explicitement. On corrige ces trois points pour toutes les applis, et on prévient si aucun son ne part. */
+  try {
+    var SS = window.speechSynthesis, SP = SS && Object.getPrototypeOf(SS);
+    if (SP && SP.speak && !SP.__club) {
+      var speak0 = SP.speak, cancel0 = SP.cancel, lastCancel = 0, ttsOk = false, warned = false;
+      SP.__club = 1;
+      SP.cancel = function () { lastCancel = Date.now(); try { return cancel0.call(this) } catch (e) {} };
+      SP.speak = function (u) {
+        var self = this, t0 = Date.now(), started = false;
+        try { self.resume() } catch (e) {}
+        try {
+          if (u && !u.voice) {
+            var want = String(u.lang || document.documentElement.lang || 'fr').toLowerCase().replace('_', '-');
+            var vs = (self.getVoices() || []).filter(function (v) { return v && v.lang });
+            var norm = function (v) { return v.lang.toLowerCase().replace('_', '-') };
+            var v = vs.filter(function (x) { return norm(x) === want && x.localService })[0] || vs.filter(function (x) { return norm(x) === want })[0] ||
+              vs.filter(function (x) { return norm(x).slice(0, 2) === want.slice(0, 2) })[0];
+            if (v) { try { u.voice = v; u.lang = v.lang } catch (e) {} }
+          }
+          u.addEventListener('start', function () { started = true; ttsOk = true });
+        } catch (e) {}
+        var go = function () {
+          try { speak0.call(self, u) } catch (e) {}
+          setTimeout(function () {
+            if (started || ttsOk || warned || lastCancel > t0) return;
+            warned = true;
+            toast('Pas de son ? Monte le volume « Multimédia » de la tablette, puis vérifie Paramètres › Accessibilité › Synthèse vocale : moteur Google, avec les voix français et anglais installées.');
+          }, 3500);
+        };
+        if (Date.now() - lastCancel < 150) setTimeout(go, 150); else go();
+      };
+    }
+  } catch (e) {}
 })();
