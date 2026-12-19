@@ -60,6 +60,9 @@ header.top h1{margin:0;font:700 26px/1.15 var(--en)}
 .sents{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
 .s{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:8px}
 .s.now{background:var(--sunk)}
+.s.pb{margin-top:14px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:16px}
+.voc{border-bottom:2px dotted var(--soft);cursor:pointer}
+.stand{font:italic 18px/1.4 var(--en);color:var(--ink)!important}
 .s .say{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:16px;line-height:1}
 .s .body{flex:1;min-width:0}
 .en{font:21px/1.7 var(--en)}
@@ -75,6 +78,18 @@ header.top h1{margin:0;font:700 26px/1.15 var(--en)}
 .sheet .ex{background:var(--paper);border-radius:12px;padding:10px 12px}
 .sheet .ex .en{font-size:19px}
 .sheet .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.qq{display:flex;gap:10px;align-items:flex-start}
+.qq p{margin:0;font:600 21px/1.4 var(--en)}
+.qq .say{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;font:18px/1.35 var(--en);min-height:52px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.bad{border-color:var(--f5);background:var(--t5)}
+.opt:disabled{color:var(--ink);cursor:default}
+.verdict{margin:0;font-weight:700}.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--f5)}
+.miss{text-align:left;background:var(--paper);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.miss p{margin:0;font-size:15px}
 .fin{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .fin .big{font-size:44px}
 .gp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px}
@@ -103,8 +118,9 @@ const NIV=['6e','5e','4e','3e','2de','1re','Tle'];
 const FAM=['Temps du verbe','Possession, pluriel','Modaux','Comparer, quantifier','Pronoms, relatifs','Construction de phrase','Petits mots outils'];
 const CLASSE={'Sixième':0,'Cinquième':1,'Quatrième':2,'Troisième':3,'Seconde':4,'Première':5,'Terminale':6};
 const KEY='anglais-v1';
-let S={lv:null,lus:{},tr:false,lent:false};
+let S={lv:null,lus:{},tr:false,lent:false,qcm:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x);}catch(e){}
+if(!S.qcm)S.qcm={};
 if(S.lv==null)S.lv=(window.clubKid&&CLASSE[window.clubKid.cl]!=null)?CLASSE[window.clubKid.cl]:0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const $=s=>document.querySelector(s),A=$('#app'),SH=$('#sheet');
@@ -124,12 +140,16 @@ function say(t,end){if(!canSpeak){end&&end();return;}try{const u=new SpeechSynth
 function hush(){PLAY=-1;try{speechSynthesis.cancel();}catch(e){}}
 
 /* ---------- navigation ---------- */
-let view={n:'list'},PLAY=-1,FOCUS=null,OPEN=null;
+let view={n:'list'},PLAY=-1,FOCUS=null,OPEN=null,Q=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQcm(id){const t=textById(id);Q={id,i:0,ok:0,pick:null,miss:[],qs:t.q.map(q=>({q:q[0],good:q[1][0],opts:shuffle(q[1])}))};go('qcm',id);}
 function go(n,a){hush();closeSheet();view={n,a};window.scrollTo(0,0);render();}
 function textById(id){return T.filter(t=>t.id===id)[0];}
-function codesOf(t){const c=[];t.s.forEach(p=>p[0].forEach(s=>{if(typeof s!=='string'&&c.indexOf(s[1])<0)c.push(s[1]);}));return c;}
+function codesOf(t){const c=[];t.s.forEach(p=>p[0].forEach(s=>{if(typeof s!=='string'&&s[1][0]!=='='&&c.indexOf(s[1])<0)c.push(s[1]);}));return c;}
+function nMots(t){return t.s.reduce((n,p)=>n+(plain(p[0]).match(/[A-Za-z’']+/g)||[]).length,0);}
 function segHTML(segs,sel){return segs.map((s,i)=>{
   if(typeof s==='string')return s.split(/(\s+)/).map(w=>/\S/.test(w)?'<span class="w">'+esc(w)+'</span>':w).join('');
+  if(s[1][0]==='=')return '<span class="voc" data-v="'+esc(s[1].slice(1))+'" role="button" tabindex="0">'+esc(s[0])+'</span>';
   const g=G[s[1]];return '<span class="g g'+g[0]+(sel===s[1]?' on':'')+'" data-g="'+s[1]+'" role="button" tabindex="0">'+esc(s[0])+'</span>';}).join('');}
 function lvChips(){return '<div class="lv" role="group" aria-label="Classe">'+NIV.map((n,i)=>'<button data-lv="'+i+'" aria-pressed="'+(S.lv===i)+'">'+n+'</button>').join('')+'</div>';}
 function seg(){return '<div class="seg"><button data-go="list" aria-pressed="'+(view.n==='list')+'">Textes</button><button data-go="gram" aria-pressed="'+(view.n==='gram')+'">Grammaire</button></div>';}
@@ -139,22 +159,27 @@ function render(){
   const lvT=T.filter(t=>t.lv===S.lv),nlu=lvT.filter(t=>S.lus[t.id]).length;
   if(view.n==='list'){
     A.innerHTML='<header class="top"><h1>Anglais en couleurs</h1><span class="pill">'+nlu+' / '+lvT.length+' lus</span></header>'+seg()+lvChips()+
-    '<p class="lead">Des textes en anglais, de plus en plus riches de la 6e à la terminale. Les points de grammaire sont en couleur : touche-les pour comprendre la règle. Touche un mot pour l\'entendre.</p>'+
+    '<p class="lead">Des textes en anglais, de plus en plus longs et difficiles, de la 6e jusqu\'à des articles de presse économique en terminale. Les points de grammaire sont en couleur : touche-les pour comprendre la règle. Les mots soulignés en pointillés ont leur traduction. Touche un mot pour l\'entendre.</p>'+
     '<div class="list">'+lvT.map((t,i)=>{const fams=[...new Set(codesOf(t).map(c=>G[c][0]))].sort();
-      return '<button class="tcard'+(S.lus[t.id]?' lu':'')+'" data-open="'+t.id+'"><span class="n">'+(S.lus[t.id]?'✓':(i+1))+'</span><span class="tt"><b lang="en">'+esc(t.e)+'</b><span>'+esc(t.t)+'</span></span><span class="dots" aria-hidden="true">'+fams.map(f=>'<i style="background:var(--f'+f+')"></i>').join('')+'</span></button>';}).join('')+'</div>'+famKey();
+      return '<button class="tcard'+(S.lus[t.id]?' lu':'')+'" data-open="'+t.id+'"><span class="n">'+(S.lus[t.id]?'✓':(i+1))+'</span><span class="tt"><b lang="en">'+esc(t.e)+'</b><span>'+esc(t.t)+' · '+nMots(t)+' mots'+(S.qcm[t.id]?' · QCM '+S.qcm[t.id].b+'/5':'')+'</span></span><span class="dots" aria-hidden="true">'+fams.map(f=>'<i style="background:var(--f'+f+')"></i>').join('')+'</span></button>';}).join('')+'</div>'+famKey();
   }else if(view.n==='text'){
     const t=textById(view.a),cs=codesOf(t);
-    A.innerHTML='<button class="back" data-go="list">← Retour aux textes</button><div class="thead"><span class="pill" style="align-self:flex-start">'+NIV[t.lv]+'</span><h2 lang="en">'+esc(t.e)+'</h2><p>'+esc(t.t)+'</p></div>'+
+    A.innerHTML='<button class="back" data-go="list">← Retour aux textes</button><div class="thead"><span class="pill" style="align-self:flex-start">'+NIV[t.lv]+'</span><h2 lang="en">'+esc(t.e)+'</h2>'+(t.c?'<p class="stand" lang="en">'+esc(t.c)+'</p>':'')+'<p>'+esc(t.t)+' · '+nMots(t)+' mots</p></div>'+
     '<div class="bar"><button class="btn go" data-act="all">'+(PLAY>=0?'■ Arrêter':'▶ Écouter le texte')+'</button><button class="btn" data-act="lent" aria-pressed="'+S.lent+'">'+(S.lent?'Lecture lente':'Lecture normale')+'</button><button class="btn" data-act="tr">'+(S.tr?'Masquer la traduction':'Afficher la traduction')+'</button></div>'+
     '<div class="legend" aria-label="Points de grammaire du texte">'+cs.map(c=>'<button class="c'+G[c][0]+'" data-leg="'+c+'" aria-pressed="'+(FOCUS===c)+'">'+esc(G[c][2])+'</button>').join('')+'</div>'+
-    '<div class="sents'+(FOCUS?' dim':'')+'">'+t.s.map((p,i)=>'<div class="s'+(PLAY===i?' now':'')+'" data-i="'+i+'"><button class="say" data-say="'+i+'" aria-label="Écouter la phrase">🔊</button><div class="body"><div class="en" lang="en">'+segHTML(p[0],FOCUS)+'</div>'+
+    '<div class="sents'+(FOCUS?' dim':'')+'">'+t.s.map((p,i)=>'<div class="s'+(PLAY===i?' now':'')+(p[2]?' pb':'')+'" data-i="'+i+'"><button class="say" data-say="'+i+'" aria-label="Écouter la phrase">🔊</button><div class="body"><div class="en" lang="en">'+segHTML(p[0],FOCUS)+'</div>'+
       '<div class="fr" id="fr'+i+'"'+(S.tr||OPEN===i?'':' hidden')+'>'+esc(p[1])+'</div>'+(S.tr?'':'<button class="trbtn" data-trs="'+i+'">'+(OPEN===i?'Masquer':'Traduction')+'</button>')+'</div></div>').join('')+'</div>'+
-    '<div class="bar" style="justify-content:center"><button class="btn go" data-act="lu">'+(S.lus[t.id]?'Relu ✓ : texte suivant':'J\'ai lu ce texte')+'</button></div>';
+    '<div class="bar" style="justify-content:center"><button class="btn go" data-act="lu">J\'ai lu ce texte : QCM de 5 questions</button></div>';
+  }else if(view.n==='qcm'){
+    const t=textById(view.a),q=Q.qs[Q.i],done=Q.pick!=null;
+    A.innerHTML='<button class="back" data-act="retexte">← Revoir le texte</button><div class="thead"><span class="pill" style="align-self:flex-start">QCM · question '+(Q.i+1)+' / '+Q.qs.length+'</span><h2 lang="en" style="font-size:22px">'+esc(t.e)+'</h2></div>'+
+    '<div class="qz"><div class="qq"><button class="say" data-sayp="'+esc(q.q)+'" aria-label="Écouter la question">🔊</button><p lang="en">'+esc(q.q)+'</p></div><div class="opts">'+q.opts.map((o,k)=>'<button class="opt'+(done?(o===q.good?' good':(k===Q.pick?' bad':'')):'')+'" data-opt="'+k+'"'+(done?' disabled':'')+' lang="en">'+esc(o)+'</button>').join('')+'</div>'+
+    (done?'<p class="verdict '+(q.opts[Q.pick]===q.good?'ok':'ko')+'">'+(q.opts[Q.pick]===q.good?'Bonne réponse !':'Pas tout à fait : la bonne réponse est « '+esc(q.good)+' ».')+'</p><div class="bar" style="justify-content:flex-end"><button class="btn go" data-act="qnext">'+(Q.i+1<Q.qs.length?'Question suivante':'Voir mon score')+'</button></div>':'')+'</div>';
   }else if(view.n==='fin'){
-    const t=textById(view.a),cs=codesOf(t),next=T.filter(x=>x.lv===t.lv&&!S.lus[x.id])[0];
-    A.innerHTML='<div class="fin"><div class="big">🎉</div><h2 style="margin:0;font:700 24px var(--en)">Texte lu !</h2><p class="note">'+nlu+' texte'+(nlu>1?'s':'')+' lu'+(nlu>1?'s':'')+' sur '+lvT.length+' en '+NIV[S.lv]+'.</p>'+
+    const t=textById(view.a),cs=codesOf(t),next=T.filter(x=>x.lv===t.lv&&!S.lus[x.id])[0],sc=Q&&Q.id===t.id?Q.ok:null;
+    A.innerHTML='<div class="fin"><div class="big">'+(sc==null?'🎉':sc===5?'🏆':sc>=3?'🎉':'💪')+'</div><h2 style="margin:0;font:700 24px var(--en)">'+(sc==null?'Texte lu !':'QCM : '+sc+' / 5')+'</h2>'+(sc!=null&&Q.miss.length?'<div class="miss"><p style="margin:0;font-weight:700">À revoir :</p>'+Q.miss.map(m=>'<p lang="en"><b>'+esc(m[0])+'</b><br>'+esc(m[1])+'</p>').join('')+'</div>':'')+'<p class="note">'+nlu+' texte'+(nlu>1?'s':'')+' lu'+(nlu>1?'s':'')+' sur '+lvT.length+' en '+NIV[S.lv]+'.</p>'+
     '<p style="margin:0">Points vus dans ce texte :</p><div class="legend" style="justify-content:center">'+cs.map(c=>'<button class="c'+G[c][0]+'" data-gram="'+c+'">'+esc(G[c][2])+'</button>').join('')+'</div>'+
-    '<div class="bar" style="justify-content:center">'+(next?'<button class="btn go" data-open="'+next.id+'">Texte suivant</button>':'')+'<button class="btn" data-act="liste">Retour aux textes</button></div></div>';
+    '<div class="bar" style="justify-content:center">'+(next?'<button class="btn go" data-open="'+next.id+'">Texte suivant</button>':'')+(sc!=null&&sc<5?'<button class="btn" data-act="refaire">Refaire le QCM</button>':'')+'<button class="btn" data-act="liste">Retour aux textes</button></div></div>';
   }else if(view.n==='gram'){
     const pts=Object.keys(G).filter(c=>G[c][1]===S.lv);
     A.innerHTML='<header class="top"><h1>Anglais en couleurs</h1><span class="pill">'+pts.length+' points</span></header>'+seg()+lvChips()+
@@ -174,6 +199,7 @@ function openSheet(code,i){
   '<div class="row">'+(p?'<button class="btn" data-say="'+i+'">🔊 Écouter</button>':'')+'<button class="btn" data-gram="'+code+'">Autres exemples</button><button class="btn go" data-act="close">Fermer</button></div></div>';
   SH.hidden=false;
 }
+function openVoc(w,v){SH.innerHTML='<div class="in" role="dialog" aria-label="Vocabulaire"><span class="fam" style="color:var(--soft)">Vocabulaire</span><h3 lang="en">'+esc(w)+'</h3><p style="font-size:19px">'+esc(v)+'</p><div class="row"><button class="btn" data-sayp="'+esc(w)+'">🔊 Écouter</button><button class="btn go" data-act="close">Fermer</button></div></div>';SH.hidden=false;}
 function closeSheet(){SH.hidden=true;SH.innerHTML='';}
 
 /* ---------- lecture du texte entier ---------- */
@@ -182,14 +208,16 @@ function playFrom(i){const t=textById(view.a);if(!t||i>=t.s.length){PLAY=-1;rend
   say(plain(t.s[i][0]),()=>{if(PLAY!==i||view.n!=='text')return;setTimeout(()=>{if(PLAY===i)playFrom(i+1);},450);});}
 
 function onClick(ev){
-  const b=ev.target.closest('[data-go],[data-lv],[data-open],[data-act],[data-say],[data-g],[data-leg],[data-trs],[data-gp],[data-gram],[data-sayp],.w');if(!b)return;
+  const b=ev.target.closest('[data-go],[data-lv],[data-open],[data-act],[data-say],[data-g],[data-v],[data-leg],[data-trs],[data-gp],[data-gram],[data-sayp],[data-opt],.w');if(!b)return;
   if(b.dataset.go)return go(b.dataset.go);
   if(b.dataset.lv){S.lv=+b.dataset.lv;save();view.a=null;render();return;}
   if(b.dataset.open){FOCUS=null;OPEN=null;return go('text',b.dataset.open);}
   if(b.dataset.gram){S.lv=G[b.dataset.gram][1];save();return go('gram',b.dataset.gram);}
   if(b.dataset.gp){view.a=view.a===b.dataset.gp?null:b.dataset.gp;render();return;}
   if(b.dataset.sayp!=null){say(b.dataset.sayp);return;}
+  if(b.dataset.opt!=null){if(!Q||Q.pick!=null)return;Q.pick=+b.dataset.opt;const q=Q.qs[Q.i];if(q.opts[Q.pick]===q.good)Q.ok++;else Q.miss.push([q.q,q.good]);render();return;}
   if(b.dataset.say!=null){const t=textById(view.a);hush();say(plain(t.s[+b.dataset.say][0]));return;}
+  if(b.dataset.v){say(b.textContent);openVoc(b.textContent,b.dataset.v);return;}
   if(b.dataset.g){const s=b.closest('.s');say(b.textContent);openSheet(b.dataset.g,s?+s.dataset.i:null);return;}
   if(b.dataset.leg){FOCUS=FOCUS===b.dataset.leg?null:b.dataset.leg;render();if(FOCUS)openSheet(FOCUS,null);else closeSheet();return;}
   if(b.dataset.trs!=null){const i=+b.dataset.trs;OPEN=OPEN===i?null:i;render();return;}
@@ -199,13 +227,14 @@ function onClick(ev){
   if(a==='all'){if(PLAY>=0){hush();render();}else playFrom(0);return;}
   if(a==='lent'){S.lent=!S.lent;save();render();return;}
   if(a==='tr'){S.tr=!S.tr;OPEN=null;save();render();return;}
-  if(a==='lu'){const id=view.a;const was=!!S.lus[id];S.lus[id]=today();save();
-    if(was){const lvT=T.filter(x=>x.lv===textById(id).lv),k=lvT.findIndex(x=>x.id===id),nx=lvT[k+1];if(nx){FOCUS=null;OPEN=null;return go('text',nx.id);} }
-    return go('fin',id);}
+  if(a==='lu'){const id=view.a;const t=textById(id);if(t.q&&t.q.length)return startQcm(id);S.lus[id]=today();save();return go('fin',id);}
+  if(a==='refaire')return startQcm(view.a);
+  if(a==='retexte'){const id=view.a;Q=null;FOCUS=null;OPEN=null;return go('text',id);}
+  if(a==='qnext'){Q.i++;Q.pick=null;if(Q.i>=Q.qs.length){const id=Q.id,prev=S.qcm[id];S.lus[id]=today();S.qcm[id]={b:Math.max(Q.ok,prev?prev.b:0),d:today(),last:Q.ok};save();return go('fin',id);}render();return;}
   if(a==='liste')return go('list');
 }
 document.addEventListener('click',onClick);
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.g){e.preventDefault();e.target.click();}if(e.key==='Escape'&&!SH.hidden)closeSheet();});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&(e.target.dataset.g||e.target.dataset.v)){e.preventDefault();e.target.click();}if(e.key==='Escape'&&!SH.hidden)closeSheet();});
 render();
 })();
 </script>

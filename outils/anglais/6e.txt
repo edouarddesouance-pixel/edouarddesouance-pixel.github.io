@@ -11,6 +11,11 @@ Son chat est noir et blanc.
 Notre maison a un grand jardin.
 My dad {cooks|ps} every evening.
 Mon père cuisine tous les soirs.
+? How old is Lily? | Eleven | Ten | Twelve | Seven
+? How many brothers has Lily got? | Two | One | Three | None
+? What is the name of Lily's sister? | Emma | Lily | Tom | Noah
+? What colour is Emma's cat? | Black and white | Brown | Grey | Orange
+? Who cooks every evening? | Lily's dad | Lily's mum | Emma | Lily
 
 ## Ma chambre | My Bedroom
 This is my bedroom.
@@ -25,6 +30,11 @@ My shoes are {under|prep} the bed.
 Mes chaussures sont sous le lit.
 My dog sleeps {behind|prep} the door.
 Mon chien dort derrière la porte.
+? Where is the bed? | Next to the window | Behind the door | Under the shelf | On the wall
+? How many posters are there on the wall? | Three | Two | Four | Five
+? Where are the books? | On the shelf | Under the bed | On the wall | Behind the door
+? What is under the bed? | The shoes | The dog | The books | The posters
+? Where does the dog sleep? | Behind the door | On the bed | Under the window | In the garden
 
 ## Le petit déjeuner | Breakfast
 Every morning, Tom {gets up|ps} at seven.
@@ -39,6 +49,11 @@ Sa mère adore lire le journal au petit déjeuner.
 Est-ce que tu prends un petit déjeuner tous les jours ?
 {Don't forget|imp} your bag, Tom!
 N'oublie pas ton sac, Tom !
+? What time does Tom get up? | At seven | At six | At eight | At half past seven
+? What does Tom drink? | Orange juice | Coffee | Tea | Milk
+? What doesn't Tom drink? | Coffee | Orange juice | Water | Milk
+? What does Tom's mother love doing at breakfast? | Reading the newspaper | Cooking | Listening to the radio | Watching TV
+? What mustn't Tom forget? | His bag | His coat | His keys | His lunch
 
 ## Au zoo | At the Zoo
 Today, the class {is visiting|ing} the zoo.
@@ -53,6 +68,11 @@ Les enfants rient.
 Les oreilles de l'éléphant sont énormes !
 {Let's take|imp} a photo!
 Prenons une photo !
+? Who is visiting the zoo? | The class | Tom's family | The teacher alone | Two friends
+? What are the monkeys doing? | Playing in the trees | Eating leaves | Sleeping | Laughing
+? What is the giraffe eating? | Leaves | Bananas | Grass | Bread
+? What is enormous? | The elephant's ears | The giraffe's neck | The monkeys' tails | The zoo
+? What do the children want to do at the end? | Take a photo | Go home | Feed the monkeys | Buy an ice cream
 
 ## Ce que je sais faire | What I Can Do
 I {can swim|can} and I {can ride|can} a bike.
@@ -67,6 +87,11 @@ Mon ami Sam parle trois langues.
 Il adore chanter, mais il déteste danser.
 {Can I come|can} to your house on Saturday?
 Est-ce que je peux venir chez toi samedi ?
+? What can the narrator do? | Swim and ride a bike | Play the guitar | Speak three languages | Read and dance
+? Who can't read yet? | The narrator's little brother | Sam | The narrator | The teacher
+? How many languages can Sam speak? | Three | Two | Four | One
+? What does Sam hate doing? | Dancing | Singing | Swimming | Reading
+? When does the narrator want to go to a friend's house? | On Saturday | On Sunday | On Monday | Tonight
 
 ## Mon animal | My Pet
 {I've got|have} a hamster called Pip.
@@ -81,6 +106,11 @@ He {doesn't like|do} cats!
 Il n'aime pas les chats !
 {My parents' bedroom|pos} is next to mine, so they {hear|ps} him every night.
 La chambre de mes parents est à côté de la mienne, alors ils l'entendent toutes les nuits.
+? What is Pip? | A hamster | A cat | A dog | A rabbit
+? What colour is Pip? | Brown | White | Black | Grey
+? When does Pip play? | At night | In the morning | All day | After school
+? What doesn't Pip like? | Cats | Children | His cage | Food
+? Where is the parents' bedroom? | Next to the narrator's bedroom | Downstairs | In the garden | Under the roof
 
 ## À l'école | At School
 {Our|adj} school {is|be} in the centre of the town.
@@ -95,6 +125,11 @@ At lunchtime, we {play|ps} football in the playground.
 À midi, nous jouons au football dans la cour.
 {I love learning|like} new words.
 J'adore apprendre des mots nouveaux.
+? Where is the school? | In the centre of the town | In the countryside | Next to the zoo | Near the beach
+? How many pupils are there in the class? | Twenty-five | Twenty | Thirty | Fifteen
+? Who is Mrs Clark? | The English teacher | The headteacher | A pupil | The cook
+? What do the pupils play at lunchtime? | Football | Basketball | Tennis | Cards
+? What does the narrator love doing? | Learning new words | Playing football | Reading books | Singing
 
 ## Le week-end | The Weekend
 On Saturdays, my family {goes|ps} to the market.
@@ -109,6 +144,11 @@ Il y a des vaches, des moutons et des poules.
 Est-ce que ta famille sort le week-end ?
 {I don't like|do} rainy weekends.
 Je n'aime pas les week-ends pluvieux.
+? Where does the family go on Saturdays? | To the market | To the farm | To the cinema | To the beach
+? What does the mum buy? | Fruit and vegetables | Clothes | Meat and fish | Books
+? Whose farm do they visit on Sundays? | The grandparents' farm | A friend's farm | Their uncle's farm | Mrs Clark's farm
+? Which animals are on the farm? | Cows, sheep and chickens | Horses and pigs | Dogs and cats | Goats and ducks
+? What doesn't the narrator like? | Rainy weekends | Sundays | The market | Animals
 
 ## Au téléphone | On the Phone
 "Hello, Jack! What {are you doing|ing}?"
@@ -123,6 +163,11 @@ Je n'aime pas les week-ends pluvieux.
 « Je ne peux pas, je fais mes devoirs. »
 "OK. {Call|imp} me later!"
 « D'accord. Appelle-moi plus tard ! »
+? What is Jack doing? | Watching a film | Doing his homework | Playing football | Reading
+? Who is Jack with? | His cousin | His sister | His mother | His dog
+? What is the film like? | Funny | Sad | Boring | Scary
+? Why can't the friend come? | He is doing his homework | He is ill | He is at school | He is watching TV
+? What does the friend ask Jack to do? | Call him later | Come to his house | Send him the film | Go to the cinema
 
 ## Mon meilleur ami | My Best Friend
 My best friend {is|be} called Noah.
@@ -137,3 +182,8 @@ We {like going|like} to the cinema together.
 Nous aimons aller au cinéma ensemble.
 {Their|adj} flat {is|be} {between|prep} the library and the bakery.
 Leur appartement est entre la bibliothèque et la boulangerie.
+? What is the name of the best friend? | Noah | Tom | Jack | Sam
+? What colour are Noah's eyes? | Blue | Brown | Green | Black
+? What is Noah's favourite sport? | Basketball | Football | Tennis | Swimming
+? When does Noah play his sport? | On Wednesday afternoons | On Saturday mornings | Every evening | On Sundays
+? Where is Noah's family's flat? | Between the library and the bakery | Next to the school | Behind the cinema | In the countryside

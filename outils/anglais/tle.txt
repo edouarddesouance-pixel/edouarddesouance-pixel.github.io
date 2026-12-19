@@ -1,159 +1,729 @@
-## Le choix d'une vie | A Life-Changing Choice
-{If I had chosen|mixed} to study medicine five years ago, I {would be|mixed} working in a hospital today.
-Si j'avais choisi d'étudier la médecine il y a cinq ans, je travaillerais aujourd'hui dans un hôpital.
-{What I really wanted|cleft}, however, {was|cleft} to become a journalist and travel the world.
-Ce que je voulais vraiment, cependant, c'était devenir journaliste et parcourir le monde.
-My parents {insisted that I apply|subj} to a medical school, just in case.
-Mes parents ont insisté pour que je postule dans une école de médecine, au cas où.
-{Never had I felt|inv} so torn between my own wishes and their expectations.
-Jamais je ne m'étais senti aussi déchiré entre mes propres envies et leurs attentes.
-{Having thought|partc} about it for months, I finally followed my instinct.
-Après y avoir réfléchi pendant des mois, j'ai finalement suivi mon instinct.
-Looking back, I {needn't have worried|regret} so much: they are proud of me now.
-Avec le recul, je n'avais pas besoin de m'inquiéter autant : ils sont fiers de moi aujourd'hui.
-{It was|cleft} my grandmother {who|cleft} convinced them that I was right.
-C'est ma grand-mère qui les a convaincus que j'avais raison.
+## Venise et le surtourisme | Too much of a good thing | Venice is trying to charge day-trippers. Will it work?
+¶
+Few cities {are said to be|said} as beautiful as Venice, and few have paid such a high price for their beauty.
+Peu de villes passent pour être aussi belles que Venise, et peu ont payé un prix aussi élevé pour leur beauté.
+The historic centre now has fewer than 50,000 residents, less than a third of its population in the 1950s.
+Le centre historique compte aujourd'hui moins de 50 000 habitants, moins d'un tiers de sa population des années 1950.
+Meanwhile, tens of millions of visitors {pour in|=affluent} every year, most of them for a single day.
+Pendant ce temps, des dizaines de millions de visiteurs affluent chaque année, la plupart pour une seule journée.
+¶
+{What worries the locals|cleft} {is|cleft} not tourism itself, but its {sheer scale|=ampleur même}.
+Ce qui inquiète les habitants, ce n'est pas le tourisme lui-même, mais son ampleur même.
+{Squeezed|partc} by rising rents, families have moved to the mainland, while flats have been turned into holiday lets.
+Étranglées par la hausse des loyers, des familles sont parties sur le continent, tandis que des appartements ont été transformés en locations de vacances.
+Bakeries and hardware shops have given way to stalls selling masks and {fridge magnets|=magnets pour réfrigérateur}.
+Les boulangeries et les quincailleries ont laissé place à des échoppes vendant des masques et des magnets.
+¶
+In 2024 the city became the first in the world to charge day-trippers an entry fee, initially of five euros.
+En 2024, la ville est devenue la première au monde à faire payer un droit d'entrée aux visiteurs à la journée, d'abord de cinq euros.
+Critics {insisted that the city remain|subj} open to all, arguing that a fee would turn it into a theme park.
+Les détracteurs ont exigé que la ville reste ouverte à tous, estimant qu'un droit d'entrée la transformerait en parc d'attractions.
+Supporters replied that, in a sense, it {had already become|plup} one.
+Les partisans ont répondu qu'en un sens, elle l'était déjà devenue.
+¶
+The early results {are thought to have been|said} modest: a few euros is unlikely to {deter|=dissuader} someone who has crossed an ocean.
+On estime que les premiers résultats ont été modestes : quelques euros ne dissuaderont guère quelqu'un qui a traversé un océan.
+{Not only is|inv} the fee small, {but|inv} it applies only on the busiest days.
+Non seulement la taxe est faible, mais elle ne s'applique que les jours les plus chargés.
+{Had the city acted|inv} twenty years ago, many argue, the exodus of residents {might have been slowed|if3}.
+Si la ville avait agi il y a vingt ans, estiment beaucoup, l'exode des habitants aurait peut-être été freiné.
+¶
+Venice is hardly alone. Across southern Europe, cheap flights and short-term rental platforms have transformed historic centres within a single decade.
+Venise est loin d'être seule. Dans tout le sud de l'Europe, les vols bon marché et les plateformes de location de courte durée ont transformé les centres historiques en l'espace d'une décennie.
+In Barcelona, the mayor has promised to {phase out|=supprimer progressivement} tourist flats altogether, {arguing|partc} that housing should serve residents first.
+À Barcelone, la maire a promis de supprimer progressivement les appartements touristiques, estimant que le logement devait d'abord servir aux habitants.
+Amsterdam has banned new hotels in its centre and {is said to be|said} discouraging the rowdiest visitors with targeted advertising.
+Amsterdam a interdit les nouveaux hôtels dans son centre et chercherait à décourager les visiteurs les plus bruyants grâce à des publicités ciblées.
+{What these cities share|cleft} {is|cleft} a growing suspicion that more visitors no longer means more prosperity for those who live there.
+Ce que ces villes ont en commun, c'est le soupçon grandissant que davantage de visiteurs ne signifie plus davantage de prospérité pour ceux qui y vivent.
+¶
+Economists have a name for the problem: an {externality|=externalité}, a cost that the person causing it does not pay.
+Les économistes ont un nom pour ce problème : une externalité, un coût que celui qui le provoque ne paie pas.
+A day-tripper who {clogs|=engorge} the streets, fills the bins and buys nothing but a sandwich imposes a burden that is borne by residents.
+Un visiteur à la journée qui engorge les rues, remplit les poubelles et n'achète qu'un sandwich impose une charge que supportent les habitants.
+A fee, in theory, makes visitors pay for that burden; in practice, it must be high enough to change behaviour.
+Une taxe, en théorie, fait payer cette charge aux visiteurs ; en pratique, elle doit être assez élevée pour modifier les comportements.
+{Were the charge|inv} raised to fifty euros, some economists argue, the crowds would thin out almost overnight.
+Si la taxe était portée à cinquante euros, affirment certains économistes, la foule diminuerait presque du jour au lendemain.
+Politicians, however, are wary of {pricing out|=exclure par les prix} students and families, who are precisely the visitors they hope to attract.
+Les responsables politiques craignent toutefois d'exclure par les prix les étudiants et les familles, précisément les visiteurs qu'ils espèrent attirer.
+Booking systems, which {cap|=plafonnent} numbers rather than raise prices, may prove a fairer alternative.
+Les systèmes de réservation, qui plafonnent le nombre de visiteurs plutôt que d'augmenter les prix, pourraient se révéler une solution plus équitable.
+¶
+Residents themselves are divided. Gondoliers, hoteliers and shopkeepers depend on visitors, and many fear that a fee will {scare off|=fera fuir} their customers.
+Les habitants eux-mêmes sont divisés. Gondoliers, hôteliers et commerçants dépendent des visiteurs, et beaucoup craignent qu'une taxe ne fasse fuir leurs clients.
+Others reply that a city cannot live on souvenirs alone, and that a {diversified|=diversifiée} economy would be more resilient.
+D'autres répondent qu'une ville ne peut pas vivre uniquement de souvenirs, et qu'une économie diversifiée serait plus résistante.
+The pandemic offered an {eerie|=étrange} glimpse of the alternative: canals so clear that fish could be seen, and streets so empty that shops went bankrupt.
+La pandémie a offert un aperçu étrange de l'alternative : des canaux si clairs qu'on pouvait voir les poissons, et des rues si vides que des boutiques ont fait faillite.
+{What Venice needs|cleft} {is|cleft} neither the crowds of 2019 nor the silence of 2020, but something in between.
+Ce dont Venise a besoin, ce n'est ni de la foule de 2019 ni du silence de 2020, mais d'un juste milieu.
+Some planners {propose that the city offer|subj} cheap rents to young families and remote workers willing to settle there.
+Certains urbanistes proposent que la ville offre des loyers modérés aux jeunes familles et aux télétravailleurs prêts à s'y installer.
+Repopulating the city, rather than merely managing its visitors, may be the only lasting cure.
+Repeupler la ville, plutôt que simplement gérer ses visiteurs, est peut-être le seul remède durable.
+¶
+{If Venice had protected|mixed} its housing earlier, it {would be|mixed} a living city today rather than an open-air museum.
+Si Venise avait protégé ses logements plus tôt, ce serait aujourd'hui une ville vivante plutôt qu'un musée à ciel ouvert.
+Other destinations, from Barcelona to Amsterdam, {are watching|ing} closely.
+D'autres destinations, de Barcelone à Amsterdam, observent attentivement.
+The lesson may be {uncomfortable|=dérangeante}: a city that sells itself to everyone may end up belonging to no one.
+La leçon est peut-être dérangeante : une ville qui se vend à tout le monde risque de n'appartenir à personne.
+? How has the population of Venice's historic centre changed since the 1950s? | It has fallen to less than a third | It has doubled | It has stayed the same | It has fallen by ten per cent
+? What did Venice introduce in 2024? | An entry fee for day-trippers | A ban on cruise ships | A tax on hotels | A limit on gondolas
+? According to the article, why have the early results been modest? | A few euros is unlikely to deter long-distance visitors | Nobody pays the fee | The fee is too high | Tourists avoid Venice in winter
+? What is an "externality", as explained in the article? | A cost that the person causing it does not pay | A tax paid by foreigners | A profit made abroad | A visitor who stays overnight
+? What may be the only lasting cure, according to the conclusion? | Repopulating the city | Raising the fee to a hundred euros | Building more hotels | Closing the city to tourists
 
-## Le manoir hanté | The Haunted Manor
-Blackwood Manor {is said to be|said} the most haunted house in Yorkshire.
-On dit que le manoir de Blackwood est la maison la plus hantée du Yorkshire.
-{Built|partc} in 1620 by a wealthy merchant, it has been empty for decades.
-Construit en 1620 par un riche marchand, il est vide depuis des décennies.
-The last owner {is thought to have disappeared|said} on a stormy night in 1953.
-On pense que le dernier propriétaire a disparu par une nuit d'orage en 1953.
-{Hardly had|inv} the investigators entered the library {when|inv} the candles went out.
-À peine les enquêteurs étaient-ils entrés dans la bibliothèque que les bougies se sont éteintes.
-{What frightened them most|cleft} {was|cleft} the sound of footsteps upstairs.
-Ce qui les a le plus effrayés, c'est le bruit de pas à l'étage.
-"We {should have brought|regret} more torches," one of them whispered.
-« Nous aurions dû apporter plus de lampes torches », a murmuré l'un d'eux.
-{Not only did|inv} they hear footsteps, {but|inv} they also saw a door open by itself.
-Non seulement ils ont entendu des pas, mais ils ont aussi vu une porte s'ouvrir toute seule.
+## La semaine de quatre jours | Thank God it's Thursday | Shorter weeks are spreading. The evidence is encouraging, but incomplete
+¶
+For most of the twentieth century, the working week shrank steadily, from six days to five.
+Pendant la plus grande partie du XXᵉ siècle, la semaine de travail s'est réduite régulièrement, de six jours à cinq.
+Then, {for reasons that economists still debate|=pour des raisons dont les économistes débattent encore}, the shrinking stopped.
+Puis, pour des raisons dont les économistes débattent encore, la réduction s'est arrêtée.
+Now a growing number of firms {are experimenting with|=font l'essai de} a four-day week, with no loss of pay.
+Aujourd'hui, de plus en plus d'entreprises font l'essai de la semaine de quatre jours, sans baisse de salaire.
+¶
+In 2022 some sixty British companies took part in a six-month trial, {monitored|partc} by researchers.
+En 2022, une soixantaine d'entreprises britanniques ont participé à un essai de six mois, suivi par des chercheurs.
+By the end, the vast majority {had decided|plup} to keep the arrangement.
+À la fin, la grande majorité avaient décidé de conserver l'organisation.
+Employees reported less stress and fewer sick days; {what surprised the bosses|cleft} {was|cleft} that output barely fell.
+Les salariés ont fait état de moins de stress et de moins d'arrêts maladie ; ce qui a surpris les patrons, c'est que la production a à peine baissé.
+¶
+Sceptics {insist that such results be|subj} treated with caution.
+Les sceptiques insistent pour que ces résultats soient considérés avec prudence.
+The firms that volunteered {are thought to have been|said} unusually keen, and many were small office-based businesses.
+On pense que les entreprises volontaires étaient particulièrement motivées, et beaucoup étaient de petites structures de bureau.
+{Rarely does|inv} a hospital or a factory find it so easy to {squeeze|=faire tenir} five days of work into four.
+Il est rare qu'un hôpital ou une usine parvienne aussi facilement à faire tenir cinq jours de travail en quatre.
+¶
+{Having cut|partc} pointless meetings, some companies discovered how much time they {had been wasting|plup}.
+Après avoir supprimé les réunions inutiles, certaines entreprises ont découvert combien de temps elles avaient gaspillé.
+{It is|cleft} this {reorganisation|=réorganisation}, rather than the extra day off, {that|cleft} may explain the gains.
+C'est cette réorganisation, plutôt que le jour de repos supplémentaire, qui pourrait expliquer les gains.
+Managers {should have questioned|regret} their habits long ago, one participant admitted.
+Les managers auraient dû remettre en question leurs habitudes depuis longtemps, a reconnu un participant.
+¶
+The idea is not new. In 1930 John Maynard Keynes predicted that his grandchildren would work about fifteen hours a week.
+L'idée n'est pas nouvelle. En 1930, John Maynard Keynes prédisait que ses petits-enfants travailleraient environ quinze heures par semaine.
+He was right that productivity would soar; he was wrong about how people would choose to spend the gains.
+Il avait raison de penser que la productivité allait s'envoler ; il se trompait sur la façon dont les gens choisiraient d'utiliser ces gains.
+{It is|cleft} consumption, rather than leisure, {that|cleft} most workers have chosen when given the choice.
+C'est la consommation, plutôt que le loisir, que la plupart des travailleurs ont choisie quand on leur a laissé le choix.
+Some economists suspect that this {reflects|=reflète} social pressure as much as genuine preference.
+Certains économistes soupçonnent que cela reflète la pression sociale autant qu'une véritable préférence.
+¶
+Countries that have tried shorter hours by law offer mixed lessons.
+Les pays qui ont essayé de réduire le temps de travail par la loi offrent des enseignements mitigés.
+France's thirty-five-hour week, {introduced|partc} around 2000, {is thought to have created|said} fewer jobs than its supporters had hoped.
+On pense que les 35 heures en France, introduites vers 2000, ont créé moins d'emplois que leurs partisans ne l'avaient espéré.
+Iceland, by contrast, cut hours for many public employees after trials that were widely praised.
+L'Islande, en revanche, a réduit le temps de travail de nombreux agents publics après des essais largement salués.
+The difference may lie in the method: {imposed|partc} from above, shorter weeks can feel like a constraint; negotiated firm by firm, they feel like a reward.
+La différence tient peut-être à la méthode : imposée d'en haut, la semaine raccourcie peut sembler une contrainte ; négociée entreprise par entreprise, elle ressemble à une récompense.
+There is also the question of {fairness|=équité}: a nurse cannot work from a laptop on Friday afternoons.
+Il y a aussi la question de l'équité : une infirmière ne peut pas travailler depuis un ordinateur portable le vendredi après-midi.
+Unless public services are given extra staff, a four-day week could widen the gap between office workers and everyone else.
+À moins que les services publics ne reçoivent du personnel supplémentaire, la semaine de quatre jours pourrait creuser l'écart entre les employés de bureau et tous les autres.
+¶
+For firms, the main attraction may be {recruitment|=le recrutement}. In a tight labour market, an extra day off costs less than a large pay rise.
+Pour les entreprises, le principal attrait est peut-être le recrutement. Sur un marché du travail tendu, un jour de repos supplémentaire coûte moins cher qu'une forte augmentation.
+Some companies report that applications doubled after they advertised a four-day week.
+Certaines entreprises disent que les candidatures ont doublé après avoir annoncé une semaine de quatre jours.
+{Not only does|inv} the policy attract candidates, {but|inv} it also seems to reduce the number of staff who {quit|=démissionnent}.
+Non seulement cette mesure attire des candidats, mais elle semble aussi réduire le nombre de salariés qui démissionnent.
+Critics warn that the benefits may fade once the novelty wears off and every competitor offers the same.
+Les détracteurs avertissent que les bénéfices pourraient s'estomper une fois la nouveauté passée, quand tous les concurrents proposeront la même chose.
+{It is|cleft} long-term evidence, which no trial has yet provided, {that|cleft} will settle the argument.
+Ce sont les données sur le long terme, qu'aucun essai n'a encore fournies, qui trancheront le débat.
+¶
+{If the trend had started|mixed} before the pandemic, the debate {would be|mixed} far more advanced today.
+Si la tendance avait commencé avant la pandémie, le débat serait aujourd'hui bien plus avancé.
+Governments are unlikely to impose the change by law; employers competing for talent may do it for them.
+Il est peu probable que les gouvernements imposent ce changement par la loi ; les employeurs en concurrence pour attirer les talents pourraient le faire à leur place.
+The weekend, after all, was once a radical idea too.
+Le week-end, après tout, a lui aussi été une idée radicale.
+? What did most companies decide after the 2022 British trial? | To keep the four-day week | To return to five days | To reduce pay | To hire more staff
+? What surprised the bosses? | Output barely fell | Employees were more stressed | Sick days increased | Profits doubled
+? What did Keynes predict in 1930? | His grandchildren would work about fifteen hours a week | Machines would replace all workers | The weekend would disappear | Wages would fall
+? What may explain the gains, according to the article? | The reorganisation of work | The extra day off itself | Higher salaries | New technology
+? Why might the four-day week be unfair? | Some jobs, like nursing, cannot be done remotely | It only benefits bosses | It reduces pay | It is imposed by law
 
-## L'intelligence artificielle | Artificial Intelligence
-Artificial intelligence {is thought to be|said} the most important invention of our century.
-On considère que l'intelligence artificielle est l'invention la plus importante de notre siècle.
-{Trained|partc} on billions of texts, some programs can now write essays and poems.
-Entraînés sur des milliards de textes, certains programmes peuvent aujourd'hui écrire des dissertations et des poèmes.
-Many teachers {demand that every student explain|subj} how they have used these tools.
-Beaucoup de professeurs exigent que chaque élève explique comment il a utilisé ces outils.
-{What worries some experts|cleft} {is|cleft} not the technology itself, but how we use it.
-Ce qui inquiète certains experts, ce n'est pas la technologie elle-même, mais la façon dont nous l'utilisons.
-{Rarely has|inv} a technology spread so quickly across the world.
-Rarement une technologie s'est-elle diffusée aussi vite dans le monde.
-{If governments had acted|mixed} earlier, there {would be|mixed} clearer rules today.
-Si les gouvernements avaient agi plus tôt, il y aurait des règles plus claires aujourd'hui.
-{It is|cleft} our generation {that|cleft} must decide what kind of future we want.
-C'est notre génération qui doit décider quel genre d'avenir nous voulons.
+## Le Japon vieillit | Grey matters | Japan offers a preview of the world's demographic future
+¶
+Japan's population peaked around 2008 and has been falling ever since.
+La population du Japon a atteint son maximum vers 2008 et ne cesse de diminuer depuis.
+Nearly three in ten Japanese are now over 65, the highest share of any large country.
+Près de trois Japonais sur dix ont aujourd'hui plus de 65 ans, la proportion la plus élevée de tous les grands pays.
+{What makes Japan interesting|cleft} {is|cleft} that much of the rich world {is heading|ing} in the same direction.
+Ce qui rend le Japon intéressant, c'est qu'une grande partie du monde riche va dans la même direction.
+¶
+{Faced|partc} with a shrinking workforce, firms have turned to robots, older workers and, more cautiously, immigrants.
+Face à une main-d'œuvre en baisse, les entreprises se sont tournées vers les robots, les travailleurs âgés et, plus prudemment, les immigrés.
+Convenience stores {are said to be|said} testing shelves stocked by machines {operated|partc} remotely.
+On dit que des supérettes testent des rayons approvisionnés par des machines pilotées à distance.
+In rural areas, entire villages {have been abandoned|passmod}, and millions of houses stand empty.
+Dans les zones rurales, des villages entiers ont été abandonnés, et des millions de maisons sont vides.
+¶
+Governments have long tried to persuade young couples to have more children, with little success.
+Les gouvernements essaient depuis longtemps de convaincre les jeunes couples d'avoir plus d'enfants, sans grand succès.
+{Not only are|inv} housing and childcare expensive, {but|inv} long working hours leave little time for family life.
+Non seulement le logement et la garde d'enfants coûtent cher, mais les longues journées de travail laissent peu de temps pour la vie de famille.
+Experts {recommend that fathers take|subj} more parental leave, which many are still reluctant to do.
+Les experts recommandent que les pères prennent davantage de congé parental, ce que beaucoup hésitent encore à faire.
+¶
+{If Japan had opened|mixed} its doors to immigrants in the 1990s, its economy {would probably be|mixed} larger today.
+Si le Japon avait ouvert ses portes aux immigrés dans les années 1990, son économie serait probablement plus importante aujourd'hui.
+Some politicians now admit that the country {should have acted|regret} sooner.
+Certains responsables politiques admettent aujourd'hui que le pays aurait dû agir plus tôt.
+Yet ageing is not only a burden: older Japanese are healthier and more active than any previous generation.
+Pourtant, le vieillissement n'est pas seulement un fardeau : les Japonais âgés sont en meilleure santé et plus actifs que toutes les générations précédentes.
+¶
+The {fiscal|=budgétaire} consequences are already visible. Japan's public debt is the highest of any rich country, at more than twice the size of its economy.
+Les conséquences budgétaires sont déjà visibles. La dette publique du Japon est la plus élevée de tous les pays riches, à plus de deux fois la taille de son économie.
+Pensions and health care absorb a growing share of the budget, while the number of taxpayers falls.
+Les retraites et la santé absorbent une part croissante du budget, tandis que le nombre de contribuables diminue.
+The government {has raised|pp} the retirement age gradually, and many Japanese now work well into their seventies.
+Le gouvernement a relevé progressivement l'âge de la retraite, et beaucoup de Japonais travaillent désormais bien après soixante-dix ans.
+{What is striking|cleft} {is|cleft} how calmly the country has absorbed changes that would cause riots elsewhere.
+Ce qui est frappant, c'est le calme avec lequel le pays a absorbé des changements qui provoqueraient des émeutes ailleurs.
+¶
+Technology may offer partial relief. Japanese firms lead the world in care robots, which help to lift and move frail patients.
+La technologie pourrait apporter un soulagement partiel. Les entreprises japonaises sont à la pointe mondiale des robots d'assistance, qui aident à soulever et déplacer les patients fragiles.
+Yet care homes report that residents still prefer a human face to a machine, however {sophisticated|=perfectionnée}.
+Pourtant, les maisons de retraite constatent que les résidents préfèrent toujours un visage humain à une machine, aussi perfectionnée soit-elle.
+Immigration, once {taboo|=tabou}, has quietly increased: the number of foreign workers has more than doubled in a decade.
+L'immigration, autrefois taboue, a discrètement augmenté : le nombre de travailleurs étrangers a plus que doublé en dix ans.
+Many arrive from Vietnam and the Philippines on {temporary schemes|=dispositifs temporaires} that offer little chance of settling permanently.
+Beaucoup viennent du Vietnam et des Philippines dans le cadre de dispositifs temporaires qui offrent peu de chances de s'installer durablement.
+{Were Japan to welcome|inv} them as future citizens rather than guests, it might find the young taxpayers it so badly needs.
+Si le Japon les accueillait comme de futurs citoyens plutôt que comme des invités, il pourrait trouver les jeunes contribuables dont il a tant besoin.
+Other ageing societies, from South Korea to Italy, face the same dilemma, often with even lower birth rates.
+D'autres sociétés vieillissantes, de la Corée du Sud à l'Italie, sont face au même dilemme, souvent avec des taux de natalité encore plus faibles.
+¶
+Ageing also changes politics. Older voters turn out in greater numbers, and they tend to favour pensions over spending on schools.
+Le vieillissement change aussi la politique. Les électeurs âgés votent davantage, et ils privilégient souvent les retraites plutôt que les dépenses d'éducation.
+Some economists worry that ageing societies become more {cautious|=prudentes}, less inventive and less willing to take risks.
+Certains économistes craignent que les sociétés vieillissantes deviennent plus prudentes, moins inventives et moins enclines à prendre des risques.
+Others point out that experience has value, and that many successful companies {were founded|pass} by people over fifty.
+D'autres font remarquer que l'expérience a de la valeur, et que beaucoup d'entreprises prospères ont été fondées par des personnes de plus de cinquante ans.
+{What matters|cleft} {is|cleft} whether older people stay healthy, active and connected to the rest of society.
+Ce qui compte, c'est que les personnes âgées restent en bonne santé, actives et liées au reste de la société.
+In Japan, some towns {have opened|pp} nurseries inside care homes, so that toddlers and pensioners spend their days together.
+Au Japon, certaines villes ont ouvert des crèches à l'intérieur de maisons de retraite, pour que les tout-petits et les retraités passent leurs journées ensemble.
+Both groups {are said to benefit|said}, and the idea is being copied abroad.
+On dit que les deux groupes en bénéficient, et l'idée est copiée à l'étranger.
+¶
+The real question is not whether societies will age, but how {gracefully|=avec élégance} they do so.
+La vraie question n'est pas de savoir si les sociétés vont vieillir, mais avec quelle élégance elles le feront.
+On that score, the rest of the world {had better|rather} take notes.
+Sur ce point, le reste du monde ferait bien de prendre des notes.
+? When did Japan's population peak? | Around 2008 | Around 1990 | Around 2020 | Around 1950
+? What share of Japanese people are over 65? | Nearly three in ten | One in ten | Half | One in a hundred
+? Why have young couples not had more children, according to the article? | Housing, childcare and long working hours | Lack of interest in family | Government bans | Too much immigration
+? Where do Japanese care robots help? | Lifting and moving frail patients | Teaching in schools | Driving buses | Cooking meals
+? What have some Japanese towns opened inside care homes? | Nurseries | Schools | Shops | Gyms
 
-## La lettre jamais envoyée | The Letter Never Sent
-{Having found|partc} an old box in the attic, Claire discovered a letter her mother had written in 1989.
-Ayant trouvé une vieille boîte au grenier, Claire a découvert une lettre que sa mère avait écrite en 1989.
-{Addressed|partc} to a man called Daniel, it had never been posted.
-Adressée à un homme nommé Daniel, elle n'avait jamais été postée.
-{Not until|inv} she read the last line {did she understand|inv} who Daniel was.
-Ce n'est qu'en lisant la dernière ligne qu'elle a compris qui était Daniel.
-Her mother {should have told|regret} her the truth a long time ago.
-Sa mère aurait dû lui dire la vérité depuis longtemps.
-{If she had sent|mixed} that letter, Claire's life {would be|mixed} completely different now.
-Si elle avait envoyé cette lettre, la vie de Claire serait complètement différente aujourd'hui.
-{What Claire needed|cleft} {was|cleft} time to think before talking to her.
-Ce dont Claire avait besoin, c'était de temps pour réfléchir avant de lui parler.
-She {suggested that her mother come|subj} for dinner on Sunday, without saying why.
-Elle a proposé à sa mère de venir dîner dimanche, sans dire pourquoi.
+## L'IA et les emplois de bureau | White-collar blues | Artificial intelligence is coming for the office. How worried should workers be?
+¶
+For two centuries, machines mostly replaced muscle; the new wave of artificial intelligence {threatens|=menace} the mind.
+Pendant deux siècles, les machines ont surtout remplacé les muscles ; la nouvelle vague d'intelligence artificielle menace l'esprit.
+Programs {trained|partc} on vast amounts of text can now draft contracts, summarise reports and write computer code.
+Des programmes entraînés sur d'immenses quantités de textes peuvent désormais rédiger des contrats, résumer des rapports et écrire du code informatique.
+{Never before have|inv} lawyers, accountants and translators felt so {exposed|=exposés}.
+Jamais auparavant les avocats, les comptables et les traducteurs ne s'étaient sentis aussi exposés.
+¶
+History offers some reassurance. When cash machines spread in the 1970s, many predicted the end of bank tellers.
+L'histoire offre de quoi se rassurer. Quand les distributeurs de billets se sont répandus dans les années 1970, beaucoup ont prédit la fin des guichetiers.
+Instead, banks opened more branches, and tellers {were redeployed|pass} to sell services.
+Au lieu de cela, les banques ont ouvert davantage d'agences, et les guichetiers ont été redéployés pour vendre des services.
+{It was|cleft} cheaper branches, not fewer workers, {that|cleft} the new technology produced.
+Ce sont des agences moins coûteuses, et non moins de salariés, que la nouvelle technologie a produites.
+¶
+This time may be different, warn some economists, because AI {improves|=progresse} so quickly.
+Cette fois pourrait être différente, avertissent certains économistes, car l'IA progresse très vite.
+{What matters|cleft} {is|cleft} not whether jobs disappear, but how fast workers can {retrain|=se reconvertir}.
+Ce qui compte, ce n'est pas que des emplois disparaissent, mais la vitesse à laquelle les travailleurs peuvent se reconvertir.
+Several unions {have demanded that employers consult|subj} staff before introducing such tools.
+Plusieurs syndicats ont exigé que les employeurs consultent leurs salariés avant d'introduire de tels outils.
+¶
+Early studies {are said to show|said} that the least experienced employees benefit most, as AI helps them catch up.
+Selon les premières études, ce sont les salariés les moins expérimentés qui en profitent le plus, car l'IA les aide à rattraper leur retard.
+{Used|partc} wisely, it could {narrow|=réduire} rather than widen inequality within firms.
+Utilisée avec discernement, elle pourrait réduire plutôt qu'accroître les inégalités au sein des entreprises.
+{Had regulators prepared|inv} earlier, they would be less {flustered|=décontenancés} now.
+Si les régulateurs s'étaient préparés plus tôt, ils seraient moins décontenancés aujourd'hui.
+¶
+Much depends on who captures the gains. If productivity rises but wages do not, the benefits will {flow|=iront} mainly to shareholders.
+Tout dépend de qui récupère les gains. Si la productivité augmente mais pas les salaires, les bénéfices iront surtout aux actionnaires.
+That is what happened, some economists argue, during the early decades of the industrial revolution, when workers' living standards {stagnated|=stagnèrent} for a generation.
+C'est ce qui s'est passé, selon certains économistes, au cours des premières décennies de la révolution industrielle, quand le niveau de vie des ouvriers a stagné pendant une génération.
+{It was|cleft} trade unions, new laws and mass education {that|cleft} eventually spread the rewards more widely.
+Ce sont les syndicats, de nouvelles lois et l'éducation de masse qui ont finalement réparti les gains plus largement.
+Similar institutions may be needed again, {adapted|partc} to a world in which software can learn.
+Des institutions semblables pourraient être de nouveau nécessaires, adaptées à un monde où les logiciels peuvent apprendre.
+¶
+Governments are also {grappling with|=se débattent avec} questions of responsibility. When an AI system makes a costly mistake, who is to blame?
+Les gouvernements se débattent aussi avec des questions de responsabilité. Quand un système d'IA commet une erreur coûteuse, qui est responsable ?
+The European Union has passed a law that classifies uses of AI according to their risk, from chatbots to medical diagnosis.
+L'Union européenne a adopté une loi qui classe les usages de l'IA selon leur niveau de risque, des agents conversationnels au diagnostic médical.
+American officials {are said to fear|said} that strict rules would hand the lead to Chinese competitors.
+Les responsables américains craindraient que des règles strictes ne donnent l'avantage aux concurrents chinois.
+Meanwhile, schools and universities are rethinking how they assess students who can ask a machine to write their essays.
+Pendant ce temps, les écoles et les universités repensent la manière d'évaluer des étudiants qui peuvent demander à une machine d'écrire leurs dissertations.
+Some have returned to handwritten exams; others {require that students explain|subj} their reasoning orally.
+Certaines sont revenues aux examens manuscrits ; d'autres exigent que les étudiants expliquent leur raisonnement à l'oral.
+Either way, the ability to judge whether an answer is right may matter more than the ability to produce one.
+Quoi qu'il en soit, la capacité à juger si une réponse est juste pourrait compter davantage que la capacité à en produire une.
+¶
+Workers themselves are less pessimistic than the headlines suggest. Many already use AI tools to draft emails or summarise documents.
+Les salariés eux-mêmes sont moins pessimistes que ne le laissent penser les gros titres. Beaucoup utilisent déjà des outils d'IA pour rédiger des courriels ou résumer des documents.
+Surveys {suggest that most of them see|rep} the technology as an assistant rather than a rival.
+Les enquêtes indiquent que la plupart d'entre eux voient la technologie comme un assistant plutôt que comme un rival.
+The risk, some psychologists argue, is not unemployment but {deskilling|=perte de compétences}: if machines do the thinking, people may forget how.
+Le risque, selon certains psychologues, n'est pas le chômage mais la perte de compétences : si les machines réfléchissent à notre place, nous risquons d'oublier comment faire.
+Pilots offer a {cautionary tale|=exemple à méditer}: decades of automation have left some less able to fly by hand in an emergency.
+Les pilotes en offrent un exemple à méditer : des décennies d'automatisation en ont rendu certains moins capables de piloter à la main en cas d'urgence.
+{Were office workers to rely|inv} entirely on AI, they might find themselves in the same position.
+Si les employés de bureau se reposaient entièrement sur l'IA, ils pourraient se retrouver dans la même situation.
+¶
+Students choosing a career face an awkward bet. The safest skills may be the most human: judgement, persuasion, care.
+Les étudiants qui choisissent un métier font face à un pari délicat. Les compétences les plus sûres sont peut-être les plus humaines : le jugement, la persuasion, le soin.
+Those who learn to work alongside the machines, rather than against them, {will probably fare|will} best.
+Ceux qui apprendront à travailler avec les machines, plutôt que contre elles, s'en sortiront probablement le mieux.
+? What did people predict when cash machines spread in the 1970s? | The end of bank tellers | The end of banks | More jobs in banks | The end of cash
+? What actually happened to bank tellers? | They were redeployed to sell services | They all lost their jobs | They became managers | They built cash machines
+? According to early studies, who benefits most from AI? | The least experienced employees | Managers | Shareholders only | Lawyers
+? What is "deskilling"? | People forgetting how to do tasks that machines do | Learning new skills | Losing a job | Training workers
+? Which skills may be the safest, according to the article? | Judgement, persuasion and care | Writing code | Translating texts | Summarising reports
 
-## Le marathon | The Marathon
-{Having trained|partc} for eight months, Maya was finally ready for the London Marathon.
-Après s'être entraînée pendant huit mois, Maya était enfin prête pour le marathon de Londres.
-Her coach {recommended that she start|subj} slowly and keep some energy for the end.
-Son entraîneur lui avait recommandé de partir doucement et de garder de l'énergie pour la fin.
-{No sooner had|inv} the race started {than|inv} it began to pour with rain.
-À peine la course avait-elle commencé qu'il s'est mis à pleuvoir à verse.
-{Running|partc} through the streets of the capital, she felt the crowd carrying her forward.
-En courant dans les rues de la capitale, elle sentait la foule la porter.
-At the twentieth mile, she realised she {should have drunk|regret} more water.
-Au trentième kilomètre, elle s'est rendu compte qu'elle aurait dû boire davantage.
-{It was|cleft} the memory of her father {that|cleft} gave her the strength to go on.
-C'est le souvenir de son père qui lui a donné la force de continuer.
-She crossed the line in four hours, {exhausted|partc} but radiant.
-Elle a franchi la ligne en quatre heures, épuisée mais rayonnante.
+## La génération des locataires | Generation rent | Why owning a home has become a distant dream for the young
+¶
+A generation ago, a young couple with two modest salaries could expect to buy a home by their late twenties.
+Il y a une génération, un jeune couple avec deux salaires modestes pouvait espérer acheter un logement avant la trentaine.
+Today, in many rich countries, the average first-time buyer is in their thirties, often helped by their parents.
+Aujourd'hui, dans beaucoup de pays riches, l'acheteur moyen d'un premier logement a plus de trente ans et se fait souvent aider par ses parents.
+House prices have risen far faster than wages, {fuelled|partc} by low interest rates and a shortage of new homes.
+Les prix de l'immobilier ont augmenté bien plus vite que les salaires, alimentés par des taux d'intérêt bas et une pénurie de logements neufs.
+¶
+{What economists blame most|cleft} {is|cleft} not greed but planning rules.
+Ce que les économistes mettent le plus en cause, ce n'est pas la cupidité mais les règles d'urbanisme.
+In many cities, local residents can block new buildings that might {spoil their view|=gâcher leur vue} or lower the value of their homes.
+Dans beaucoup de villes, les riverains peuvent bloquer de nouvelles constructions qui risqueraient de gâcher leur vue ou de faire baisser la valeur de leur logement.
+{Not only does|inv} this keep supply low, {but|inv} it also pushes young people towards distant suburbs.
+Non seulement cela maintient l'offre à un niveau bas, mais cela pousse aussi les jeunes vers des banlieues éloignées.
+¶
+{Locked out|partc} of ownership, young adults pay a growing share of their income in rent.
+Exclus de la propriété, les jeunes adultes consacrent une part croissante de leurs revenus au loyer.
+Some {are thought to be|said} delaying marriage and children as a result.
+On pense que certains retardent le mariage et les enfants pour cette raison.
+{If governments had built|mixed} more homes in the 2000s, rents {would be|mixed} far lower now.
+Si les gouvernements avaient construit davantage de logements dans les années 2000, les loyers seraient bien plus bas aujourd'hui.
+¶
+Politicians of every party now promise to build hundreds of thousands of homes a year.
+Les responsables politiques de tous les partis promettent désormais de construire des centaines de milliers de logements par an.
+Few have managed it; many {should have resisted|regret} the temptation to please existing homeowners, who vote in large numbers.
+Peu y sont parvenus ; beaucoup auraient dû résister à la tentation de plaire aux propriétaires actuels, qui votent en grand nombre.
+Some economists {propose that every city set|subj} a target for new homes and lose funding if it misses it.
+Certains économistes proposent que chaque ville se fixe un objectif de logements neufs et perde des financements si elle ne l'atteint pas.
+¶
+The consequences {extend|=s'étendent} well beyond housing. Wealth in many rich countries is increasingly inherited rather than earned.
+Les conséquences dépassent largement le logement. Dans beaucoup de pays riches, le patrimoine est de plus en plus hérité plutôt que gagné.
+Young people whose parents own property can count on help with a deposit; those whose parents rent cannot.
+Les jeunes dont les parents sont propriétaires peuvent compter sur une aide pour l'apport ; ceux dont les parents sont locataires, non.
+{It is|cleft} the bank of mum and dad, rather than hard work, {that|cleft} increasingly decides who climbs the property ladder.
+C'est la « banque de papa et maman », plutôt que le travail, qui décide de plus en plus qui accède à la propriété.
+Social mobility, already {sluggish|=poussive}, risks slowing further as a result.
+La mobilité sociale, déjà poussive, risque de ralentir encore en conséquence.
+¶
+There are signs of change. New Zealand's largest city, Auckland, {loosened|=a assoupli} its planning rules in 2016, allowing taller buildings on many plots.
+Il y a des signes de changement. La plus grande ville de Nouvelle-Zélande, Auckland, a assoupli ses règles d'urbanisme en 2016, autorisant des immeubles plus hauts sur de nombreuses parcelles.
+Construction {is reported to have increased|said} sharply, and rents rose more slowly than elsewhere in the country.
+La construction aurait fortement augmenté, et les loyers ont progressé plus lentement qu'ailleurs dans le pays.
+Several American cities have followed, {abolishing|partc} rules that allowed only single-family houses on most residential land.
+Plusieurs villes américaines ont suivi, en supprimant les règles qui n'autorisaient que les maisons individuelles sur la plupart des terrains résidentiels.
+{Had more cities done|inv} the same a decade ago, the crisis {would be|if2} far less acute.
+Si davantage de villes avaient fait de même il y a dix ans, la crise serait bien moins aiguë.
+The reform requires political courage: the costs fall on vocal homeowners, while the benefits go to future residents who do not yet vote there.
+La réforme exige du courage politique : les coûts pèsent sur des propriétaires qui se font entendre, tandis que les bénéfices vont à de futurs habitants qui n'y votent pas encore.
+That {asymmetry|=asymétrie} explains why housing is so easy to promise and so hard to deliver.
+Cette asymétrie explique pourquoi il est si facile de promettre des logements et si difficile d'en livrer.
+¶
+Renting need not be a misfortune. In Germany and Switzerland, most people rent all their lives and few complain.
+La location n'est pas forcément un malheur. En Allemagne et en Suisse, la plupart des gens sont locataires toute leur vie et peu s'en plaignent.
+{What makes the difference|cleft} {is|cleft} security: tenants there enjoy long contracts and strict limits on rent increases.
+Ce qui fait la différence, c'est la sécurité : les locataires y bénéficient de baux longs et de limites strictes à la hausse des loyers.
+In Britain, by contrast, tenants could until recently be evicted with two months' notice and no reason given.
+En Grande-Bretagne, au contraire, les locataires pouvaient jusqu'à récemment être expulsés avec un préavis de deux mois, sans motif.
+{Rent controls|=encadrement des loyers}, however, have a mixed record: when set too low, they discourage landlords from investing.
+L'encadrement des loyers a cependant un bilan mitigé : fixé trop bas, il dissuade les propriétaires d'investir.
+The surest remedy, most economists agree, remains the {least popular|=le moins populaire}: building many more homes.
+Le remède le plus sûr, s'accordent à dire la plupart des économistes, reste le moins populaire : construire beaucoup plus de logements.
+¶
+{Rarely has|inv} an issue so clearly divided the generations.
+Rarement un sujet a-t-il aussi nettement divisé les générations.
+The young {are not asking for|=ne demandent pas} charity, merely for the chance their parents had.
+Les jeunes ne demandent pas la charité, simplement la chance qu'ont eue leurs parents.
+? What do economists blame most for high house prices? | Planning rules | Greedy landlords | Foreign buyers | High interest rates
+? What do young people increasingly rely on to buy a home? | Help from their parents | Government gifts | Lottery wins | Their employers
+? What happened after Auckland loosened its planning rules in 2016? | Construction increased and rents rose more slowly | Prices doubled | Nobody built anything | Residents left the city
+? Why is renting less of a problem in Germany and Switzerland? | Tenants have long contracts and limits on rent increases | Rents are free | Everyone owns a home | Landlords are paid by the state
+? What is the surest remedy, according to most economists? | Building many more homes | Rent controls | Higher taxes on homeowners | Giving money to young people
 
-## Le roman qui dérange | The Controversial Novel
-The novel, {published|partc} in 1932, {is considered to be|said} a masterpiece of dystopian fiction.
-Le roman, publié en 1932, est considéré comme un chef-d'œuvre de la fiction dystopique.
-{It was|cleft} Aldous Huxley {who|cleft} imagined a society where happiness is produced in laboratories.
-C'est Aldous Huxley qui a imaginé une société où le bonheur est fabriqué en laboratoire.
-{Seldom has|inv} a book described our modern obsession with comfort so accurately.
-Rarement un livre a-t-il décrit aussi justement notre obsession moderne du confort.
-Some parents once {demanded that it be|subj} removed from school libraries.
-Certains parents ont un jour exigé qu'il soit retiré des bibliothèques scolaires.
-{What makes it so powerful|cleft} {is|cleft} that its world seems pleasant at first.
-Ce qui le rend si fort, c'est que son monde paraît agréable au premier abord.
-{If Huxley had lived|mixed} longer, he {would probably be|mixed} amazed by social media.
-Si Huxley avait vécu plus longtemps, il serait probablement stupéfait par les réseaux sociaux.
-Readers who discover it late often feel they {should have read|regret} it much earlier.
-Les lecteurs qui le découvrent tard ont souvent le sentiment qu'ils auraient dû le lire bien plus tôt.
+## Le mythe du recyclage | Wasted effort | Most plastic is never recycled. Why do we pretend otherwise?
+¶
+Every week, conscientious households carefully rinse their yoghurt pots and sort them into the right bin.
+Chaque semaine, des foyers consciencieux rincent soigneusement leurs pots de yaourt et les trient dans la bonne poubelle.
+{What few of them realise|cleft} {is|cleft} that most plastic is never actually recycled.
+Ce que peu d'entre eux savent, c'est que la plupart du plastique n'est jamais réellement recyclé.
+Globally, less than a tenth of the plastic ever made {is estimated to have been|said} recycled.
+À l'échelle mondiale, on estime que moins d'un dixième du plastique jamais produit a été recyclé.
+¶
+The problem is partly chemical. Plastics come in thousands of {blends|=mélanges}, many of which cannot be melted down together.
+Le problème est en partie chimique. Les plastiques existent en des milliers de mélanges, dont beaucoup ne peuvent pas être fondus ensemble.
+{Mixed|partc} with food or other materials, they quickly become worthless.
+Mélangés à des restes de nourriture ou à d'autres matériaux, ils perdent rapidement toute valeur.
+It is also economic: new plastic, {made|partc} from cheap oil, often costs less than the recycled kind.
+Il est aussi économique : le plastique neuf, fabriqué à partir de pétrole bon marché, coûte souvent moins cher que le plastique recyclé.
+¶
+For years, rich countries {shipped|=expédiaient} their plastic waste to Asia and {called it|=appelaient cela} recycling.
+Pendant des années, les pays riches ont expédié leurs déchets plastiques en Asie et ont appelé cela du recyclage.
+{Not until|inv} China banned most imports in 2018 {did|inv} the scale of the problem become clear.
+Ce n'est que lorsque la Chine a interdit la plupart des importations en 2018 que l'ampleur du problème est apparue clairement.
+Much of that waste, it {is now thought|said}, was burned or dumped.
+Une grande partie de ces déchets, pense-t-on aujourd'hui, a été brûlée ou déversée dans la nature.
+¶
+Campaigners {demand that producers be|subj} made responsible for the packaging they sell.
+Les militants exigent que les producteurs soient tenus responsables des emballages qu'ils vendent.
+{If industry had designed|mixed} simpler packaging decades ago, recycling {would be|mixed} far easier today.
+Si l'industrie avait conçu des emballages plus simples il y a des décennies, le recyclage serait bien plus facile aujourd'hui.
+Consumers, too, {needn't have felt|regret} so virtuous about their sorting.
+Les consommateurs, eux aussi, n'avaient pas lieu de se sentir aussi vertueux en faisant leur tri.
+¶
+Some materials are recycled far more successfully. Aluminium cans can be melted down and reused almost indefinitely, with little loss of quality.
+Certains matériaux sont recyclés avec bien plus de succès. Les canettes en aluminium peuvent être fondues et réutilisées presque indéfiniment, sans grande perte de qualité.
+Paper and glass also have {well-established|=bien établies} markets, although both require clean, carefully sorted waste.
+Le papier et le verre ont aussi des débouchés bien établis, même si tous deux exigent des déchets propres et soigneusement triés.
+{What sets plastic apart|cleft} {is|cleft} that it {degrades|=se dégrade} each time it is processed, so a bottle rarely becomes a bottle again.
+Ce qui distingue le plastique, c'est qu'il se dégrade à chaque traitement, si bien qu'une bouteille redevient rarement une bouteille.
+More often it is turned into lower-value products, such as fleece jackets or park benches, which are then thrown away.
+Le plus souvent, il est transformé en produits de moindre valeur, comme des vestes polaires ou des bancs publics, qui finissent ensuite à la poubelle.
+¶
+Deposit-return schemes offer a promising model. In Germany and Norway, shoppers pay a small deposit on each bottle and get it back when they return it.
+Les systèmes de consigne offrent un modèle prometteur. En Allemagne et en Norvège, les consommateurs paient une petite consigne sur chaque bouteille et la récupèrent en la rapportant.
+{Return rates|=taux de retour} in such countries {are reported to exceed|said} ninety per cent.
+Les taux de retour dans ces pays dépasseraient quatre-vingt-dix pour cent.
+{Collected|partc} separately and kept clean, these bottles are far easier to recycle into new ones.
+Collectées séparément et gardées propres, ces bouteilles sont bien plus faciles à recycler en nouvelles bouteilles.
+Negotiations on a global treaty to limit plastic pollution have {stalled|=sont au point mort}, largely over whether to cap production.
+Les négociations sur un traité mondial visant à limiter la pollution plastique sont au point mort, surtout sur la question d'un plafonnement de la production.
+Oil-producing countries {would rather|rather} focus on waste management than on making less plastic in the first place.
+Les pays producteurs de pétrole préféreraient se concentrer sur la gestion des déchets plutôt que sur la réduction de la production.
+¶
+Some companies {have been accused|passmod} of "greenwashing", advertising recyclable packaging that almost nobody actually recycles.
+Certaines entreprises ont été accusées d'« écoblanchiment », en vantant des emballages recyclables que presque personne ne recycle réellement.
+Regulators in several countries now {require that such claims be|subj} backed by evidence.
+Dans plusieurs pays, les régulateurs exigent désormais que ces affirmations soient étayées par des preuves.
+Meanwhile, scientists are developing enzymes that can break down certain plastics into their original components.
+Pendant ce temps, des scientifiques mettent au point des enzymes capables de décomposer certains plastiques en leurs composants d'origine.
+{If such methods are scaled up|if1}, chemical recycling {could|if1} one day {close the loop|=boucler la boucle}.
+Si ces méthodes sont développées à grande échelle, le recyclage chimique pourrait un jour boucler la boucle.
+{What sceptics fear|cleft} {is|cleft} that such promises will once again serve as an excuse to keep producing more.
+Ce que craignent les sceptiques, c'est que ces promesses servent une fois de plus d'excuse pour continuer à produire davantage.
+¶
+The most effective solution is the least glamorous: using less plastic in the first place.
+La solution la plus efficace est la moins séduisante : utiliser moins de plastique dès le départ.
+Recycling still has a role, but it should be the last line of defence, not an {alibi|=alibi}.
+Le recyclage garde un rôle, mais il devrait être le dernier rempart, pas un alibi.
+? What share of all plastic ever made has been recycled? | Less than a tenth | About half | Almost all | About a third
+? Why is new plastic often cheaper than recycled plastic? | It is made from cheap oil | It is subsidised | It is made in Asia | It contains less material
+? What happened in 2018? | China banned most plastic waste imports | Europe banned plastic bags | Recycling became compulsory | A global treaty was signed
+? Which material can be recycled almost indefinitely? | Aluminium | Plastic | Paper | Wood
+? What is the most effective solution, according to the article? | Using less plastic in the first place | Recycling more | Burning plastic | Exporting waste
 
-## L'expédition polaire | The Polar Expedition
-In 1914, Ernest Shackleton set sail for Antarctica, {determined|partc} to cross the continent on foot.
-En 1914, Ernest Shackleton est parti pour l'Antarctique, déterminé à traverser le continent à pied.
-{Trapped|partc} in the ice for ten months, his ship, the Endurance, was finally crushed.
-Pris dans les glaces pendant dix mois, son navire, l'Endurance, a fini par être broyé.
-{Never had|inv} his men faced such extreme conditions.
-Jamais ses hommes n'avaient affronté des conditions aussi extrêmes.
-{It was|cleft} Shackleton's leadership {that|cleft} kept all twenty-eight men alive.
-C'est le sens du commandement de Shackleton qui a maintenu en vie les vingt-huit hommes.
-He {is said to have advertised|said} for "men wanted for hazardous journey", but historians doubt it.
-On dit qu'il aurait passé une annonce pour « hommes recherchés pour voyage périlleux », mais les historiens en doutent.
-{Had the rescue failed|inv}, nobody would ever have heard of them.
-Si le sauvetage avait échoué, personne n'aurait jamais entendu parler d'eux.
-The wreck of the Endurance, {discovered|partc} in 2022, lies three kilometres under the sea.
-L'épave de l'Endurance, découverte en 2022, repose à trois kilomètres sous la mer.
+## La taxe sur le sucre | Sweet nothing | Taxing sugary drinks seems to work. Why stop there?
+¶
+In 2018 Britain introduced a levy on soft drinks, {graded|partc} according to how much sugar they contain.
+En 2018, la Grande-Bretagne a instauré une taxe sur les sodas, modulée selon leur teneur en sucre.
+{What made it unusual|cleft} {was|cleft} that it targeted manufacturers rather than shoppers.
+Ce qui la rendait inhabituelle, c'est qu'elle visait les fabricants plutôt que les consommateurs.
+Rather than pay, many companies {reformulated|=ont modifié la recette de} their drinks before the tax came into force.
+Plutôt que de payer, beaucoup d'entreprises ont modifié la recette de leurs boissons avant l'entrée en vigueur de la taxe.
+¶
+The amount of sugar sold in soft drinks {is estimated to have fallen|said} by around a third in a few years.
+On estime que la quantité de sucre vendue dans les sodas a baissé d'environ un tiers en quelques années.
+{Not only did|inv} sales hold up, {but|inv} the revenue was spent on school sports.
+Non seulement les ventes se sont maintenues, mais les recettes ont été consacrées au sport à l'école.
+Critics {had warned|plup} that the poor, who drink more sugary drinks, would bear the cost.
+Les détracteurs avaient prévenu que les plus modestes, qui boivent plus de boissons sucrées, en supporteraient le coût.
+¶
+{Encouraged|partc} by the results, health campaigners now want to extend the idea to biscuits, cakes and sweets.
+Encouragés par les résultats, des militants de la santé veulent maintenant étendre l'idée aux biscuits, aux gâteaux et aux bonbons.
+Some doctors {recommend that the tax apply|subj} to salt as well.
+Certains médecins recommandent que la taxe s'applique aussi au sel.
+Food companies reply that obesity has many causes, and that a cake is not a can of cola.
+Les industriels de l'alimentation répondent que l'obésité a de nombreuses causes, et qu'un gâteau n'est pas une canette de cola.
+¶
+{If Britain had acted|mixed} earlier, fewer of its children {would be|mixed} overweight today.
+Si la Grande-Bretagne avait agi plus tôt, moins de ses enfants seraient en surpoids aujourd'hui.
+Governments {should have recognised|regret} long ago that information campaigns alone change little.
+Les gouvernements auraient dû reconnaître depuis longtemps que les campagnes d'information seules changent peu de choses.
+{It is|cleft} the {nudge|=coup de pouce} given to producers, not the lecture given to consumers, {that|cleft} seems to work.
+C'est le coup de pouce donné aux producteurs, et non le sermon adressé aux consommateurs, qui semble fonctionner.
+¶
+The British levy was not the first. Mexico introduced a tax on sugary drinks in 2014, in a country with one of the world's highest rates of diabetes.
+La taxe britannique n'était pas la première. Le Mexique a instauré une taxe sur les boissons sucrées en 2014, dans un pays qui a l'un des taux de diabète les plus élevés du monde.
+Studies there {suggest that purchases fell|rep} noticeably, especially among poorer households.
+Les études menées là-bas indiquent que les achats ont nettement baissé, surtout parmi les ménages modestes.
+{What remains uncertain|cleft} {is|cleft} whether lower sales translate into better health, since people may simply eat sugar in other forms.
+Ce qui reste incertain, c'est de savoir si la baisse des ventes se traduit par une meilleure santé, car les gens peuvent simplement consommer du sucre sous d'autres formes.
+Measuring the effect on obesity takes years, and {disentangling|=démêler} it from other trends is notoriously difficult.
+Mesurer l'effet sur l'obésité prend des années, et le démêler des autres tendances est notoirement difficile.
+¶
+Industry lobbyists argue that such taxes are {regressive|=régressives}, hitting the poor hardest.
+Les lobbyistes de l'industrie affirment que ces taxes sont régressives et frappent d'abord les plus modestes.
+Health economists reply that the poor also suffer most from diet-related diseases, and so stand to gain most.
+Les économistes de la santé répondent que les plus modestes souffrent aussi davantage des maladies liées à l'alimentation, et ont donc le plus à y gagner.
+{Were the revenue spent|inv} on cheaper fruit and vegetables, the argument for fairness would be stronger still.
+Si les recettes étaient consacrées à rendre les fruits et légumes moins chers, l'argument de l'équité serait encore plus fort.
+Some countries now {require that packets carry|subj} warning labels, a black octagon in the case of Chile.
+Certains pays exigent désormais que les paquets portent des avertissements, un octogone noir dans le cas du Chili.
+Others {have restricted|pp} advertising of unhealthy food to children, particularly on television and social media.
+D'autres ont restreint la publicité pour la malbouffe destinée aux enfants, en particulier à la télévision et sur les réseaux sociaux.
+No single measure is a {silver bullet|=remède miracle}; together, they appear to shift habits slowly but measurably.
+Aucune mesure n'est un remède miracle ; ensemble, elles semblent faire évoluer les habitudes lentement mais de façon mesurable.
+¶
+The food industry has learnt to adapt. Many products now contain {sweeteners|=édulcorants} instead of sugar, which taste similar but contain almost no calories.
+L'industrie agroalimentaire a appris à s'adapter. Beaucoup de produits contiennent désormais des édulcorants à la place du sucre, qui ont un goût proche mais presque pas de calories.
+Their long-term effects on health {are still being studied|passmod}, and the evidence so far is contradictory.
+Leurs effets à long terme sur la santé sont encore à l'étude, et les données dont on dispose sont contradictoires.
+{What is clear|cleft} {is|cleft} that taste can be retrained: people who cut sugar for a few weeks often find sweet drinks unpleasant afterwards.
+Ce qui est clair, c'est que le goût peut se rééduquer : les personnes qui réduisent le sucre pendant quelques semaines trouvent souvent les boissons sucrées désagréables ensuite.
+Schools have a particular role to play, since habits formed in childhood {tend to last|=ont tendance à durer}.
+Les écoles ont un rôle particulier à jouer, car les habitudes prises dans l'enfance ont tendance à durer.
+Several have banned sugary drinks altogether, {replacing|partc} vending machines with water fountains.
+Plusieurs les ont totalement interdites, en remplaçant les distributeurs par des fontaines à eau.
+¶
+Taxes are blunt instruments, and nobody likes paying them.
+Les taxes sont des instruments grossiers, et personne n'aime les payer.
+But when the alternative is a generation of diabetic adults, a few pence on a fizzy drink looks like a bargain.
+Mais quand l'alternative est une génération d'adultes diabétiques, quelques centimes sur une boisson gazeuse ressemblent à une bonne affaire.
+? Who was the British sugar levy aimed at? | Manufacturers | Shoppers | Shops | Schools
+? How did many companies react? | They reformulated their drinks | They raised their prices a lot | They stopped selling drinks | They moved abroad
+? By how much did sugar in soft drinks fall, according to estimates? | Around a third | Ten per cent | Half | Ninety per cent
+? Which country introduced a sugary drinks tax in 2014? | Mexico | Chile | Britain | France
+? What does Chile put on unhealthy food packets? | A black octagon | A red circle | A skull | A green star
 
-## Le stage à Londres | An Internship in London
-{Having graduated|partc} in June, Hugo found an internship in a London start-up.
-Diplômé en juin, Hugo a trouvé un stage dans une start-up londonienne.
-His manager {insisted that he attend|subj} every meeting, even the boring ones.
-Sa responsable a insisté pour qu'il assiste à chaque réunion, même les plus ennuyeuses.
-{What surprised him most|cleft} {was|cleft} how informal the British office culture was.
-Ce qui l'a le plus surpris, c'est le caractère informel de la culture de bureau britannique.
-{Not only was|inv} everyone on first-name terms, {but|inv} the boss also made tea for the whole team.
-Non seulement tout le monde s'appelait par son prénom, mais la patronne faisait aussi le thé pour toute l'équipe.
-He {should have improved|regret} his English before arriving, he admits.
-Il aurait dû améliorer son anglais avant d'arriver, reconnaît-il.
-{If he hadn't taken|mixed} that risk, he {wouldn't speak|mixed} English so fluently now.
-S'il n'avait pas pris ce risque, il ne parlerait pas anglais aussi couramment aujourd'hui.
-The company {is believed to be|said} one of the fastest-growing in Europe.
-On pense que l'entreprise est l'une de celles qui connaissent la croissance la plus rapide en Europe.
+## La conquête spatiale privée | Rocket economics | Private companies have made space cheaper. Who will profit?
+¶
+For half a century, getting into space was the {preserve|=chasse gardée} of governments and their enormous budgets.
+Pendant un demi-siècle, aller dans l'espace était la chasse gardée des États et de leurs budgets colossaux.
+Rockets were used once and then {thrown away|=jetées}, rather like building an aeroplane for a single flight.
+Les fusées ne servaient qu'une fois avant d'être jetées, un peu comme si l'on construisait un avion pour un seul vol.
+{It was|cleft} SpaceX, the firm founded by Elon Musk, {that|cleft} first made reusable boosters routine.
+C'est SpaceX, l'entreprise fondée par Elon Musk, qui la première a rendu banale la réutilisation des propulseurs.
+¶
+{Having landed|partc} its first booster in 2015, the company now launches more rockets than any country.
+Après avoir fait atterrir son premier propulseur en 2015, l'entreprise lance aujourd'hui plus de fusées que n'importe quel pays.
+The cost of sending a kilogram into orbit {is thought to have fallen|said} dramatically as a result.
+On pense que le coût de la mise en orbite d'un kilogramme a fortement baissé en conséquence.
+{What cheaper launches have made possible|cleft} {is|cleft} {constellations|=constellations} of thousands of small satellites.
+Ce que les lancements moins chers ont rendu possible, ce sont des constellations de milliers de petits satellites.
+¶
+These now provide internet access to ships, remote villages and, controversially, armies at war.
+Ils fournissent désormais un accès à internet aux navires, aux villages isolés et, ce qui fait débat, à des armées en guerre.
+{Never before has|inv} so much strategic power rested in the hands of a single private company.
+Jamais auparavant un tel pouvoir stratégique n'avait reposé entre les mains d'une seule entreprise privée.
+Astronomers complain that the satellites {streak|=zèbrent} across their images of the night sky.
+Les astronomes se plaignent que les satellites zèbrent leurs images du ciel nocturne.
+¶
+Regulators {should have anticipated|regret} the crowding of low orbits, where debris now poses a growing risk.
+Les régulateurs auraient dû anticiper l'encombrement des orbites basses, où les débris représentent un risque croissant.
+Some experts {insist that every operator remove|subj} its dead satellites within a few years.
+Certains experts exigent que chaque opérateur retire ses satellites hors d'usage en quelques années.
+{If Europe had invested|mixed} in reusable rockets earlier, it {would not depend|mixed} so heavily on American launchers today.
+Si l'Europe avait investi plus tôt dans les fusées réutilisables, elle ne dépendrait pas autant des lanceurs américains aujourd'hui.
+¶
+Competition is intensifying. Several American firms are building their own reusable rockets, and Chinese companies are not far behind.
+La concurrence s'intensifie. Plusieurs entreprises américaines construisent leurs propres fusées réutilisables, et les entreprises chinoises ne sont pas loin derrière.
+Europe, whose Ariane rockets once dominated the commercial market, has been forced to {play catch-up|=rattraper son retard}.
+L'Europe, dont les fusées Ariane dominaient autrefois le marché commercial, a été contrainte de rattraper son retard.
+{It is|cleft} the cost per launch, more than prestige, {that|cleft} now decides who wins contracts.
+C'est le coût par lancement, plus que le prestige, qui décide désormais de qui remporte les contrats.
+Governments have become customers rather than {sole operators|=seuls opérateurs}, buying rides from private firms much as they buy flights from airlines.
+Les États sont devenus des clients plutôt que les seuls opérateurs, achetant des places à des entreprises privées comme ils achètent des billets aux compagnies aériennes.
+¶
+Cheaper access has also revived dreams of {mining|=exploiter} asteroids and building bases on the Moon.
+Un accès moins cher a aussi ravivé les rêves d'exploitation minière des astéroïdes et de bases sur la Lune.
+Such projects {are thought to be|said} decades away from making money, if they ever do.
+On pense que de tels projets sont à des décennies d'être rentables, si jamais ils le deviennent.
+The legal framework is {patchy|=lacunaire}: the Outer Space Treaty of 1967 forbids countries from claiming territory, but says little about private firms.
+Le cadre juridique est lacunaire : le traité de l'espace de 1967 interdit aux États de revendiquer un territoire, mais ne dit pas grand-chose des entreprises privées.
+America has passed laws allowing its companies to own resources they extract, which other countries {view with suspicion|=voient d'un mauvais œil}.
+Les États-Unis ont adopté des lois permettant à leurs entreprises de posséder les ressources qu'elles extraient, ce que d'autres pays voient d'un mauvais œil.
+{Not until|inv} these questions are settled {will|inv} investors commit the sums required.
+Ce n'est que lorsque ces questions seront réglées que les investisseurs engageront les sommes nécessaires.
+¶
+Space has also become a {battleground|=terrain d'affrontement} between great powers, which rely on satellites for navigation, communication and surveillance.
+L'espace est aussi devenu un terrain d'affrontement entre grandes puissances, qui dépendent des satellites pour la navigation, la communication et la surveillance.
+In 2021 Russia destroyed one of its own satellites with a missile, creating thousands of pieces of debris.
+En 2021, la Russie a détruit l'un de ses propres satellites avec un missile, créant des milliers de débris.
+{What alarmed other nations|cleft} {was|cleft} not the test itself but the threat it implied for their own satellites.
+Ce qui a inquiété les autres pays, ce n'est pas le test lui-même, mais la menace qu'il faisait peser sur leurs propres satellites.
+Many governments {have since pledged|pp} not to carry out such tests again.
+Beaucoup de gouvernements se sont depuis engagés à ne plus mener de tels essais.
+{Should a single collision trigger|inv} a chain reaction of debris, whole orbits could become unusable for decades.
+Si une seule collision déclenchait une réaction en chaîne de débris, des orbites entières pourraient devenir inutilisables pendant des décennies.
+¶
+Space has become a business like any other, only with higher stakes.
+L'espace est devenu un secteur comme un autre, mais avec des enjeux plus élevés.
+The question is no longer whether we can get there cheaply, but who will {set the rules|=fixer les règles} once we do.
+La question n'est plus de savoir si l'on peut y aller à moindre coût, mais qui fixera les règles une fois que ce sera le cas.
+? Which company first made reusable boosters routine? | SpaceX | NASA | Ariane | IBM
+? When did SpaceX first land a booster? | In 2015 | In 1997 | In 2022 | In 2008
+? What have cheaper launches made possible? | Constellations of thousands of small satellites | Holidays on the Moon | Mining asteroids | Bases on Mars
+? Why do astronomers complain? | Satellites streak across their images | Rockets are too noisy | They lost their funding | Telescopes are too expensive
+? What did Russia do in 2021? | It destroyed one of its own satellites with a missile | It landed on the Moon | It launched a space station | It signed a treaty
 
-## Le procès | The Trial
-{Accused|partc} of a crime he had not committed, the young man spent two years in prison.
-Accusé d'un crime qu'il n'avait pas commis, le jeune homme a passé deux ans en prison.
-His lawyer {demanded that the case be|subj} reopened when new evidence appeared.
-Son avocate a exigé que l'affaire soit rouverte quand de nouvelles preuves sont apparues.
-{It was|cleft} a security camera {that|cleft} finally proved his innocence.
-C'est une caméra de surveillance qui a finalement prouvé son innocence.
-{Only then did|inv} the police admit that they had made a mistake.
-Ce n'est qu'alors que la police a reconnu son erreur.
-The investigators {should have checked|regret} the recordings from the very beginning.
-Les enquêteurs auraient dû vérifier les enregistrements dès le début.
-{If they had done so|mixed}, he {would not be|mixed} struggling to rebuild his life today.
-S'ils l'avaient fait, il n'aurait pas aujourd'hui autant de mal à reconstruire sa vie.
-The case {is expected to change|said} the way such evidence is examined.
-On s'attend à ce que l'affaire change la façon dont ce type de preuves est examiné.
+## Le boom des échecs | Check, mate | An ancient game is enjoying an unlikely revival online
+¶
+Chess was supposed to have been killed by computers. In 1997 IBM's Deep Blue defeated Garry Kasparov, the world champion.
+Les échecs étaient censés avoir été tués par les ordinateurs. En 1997, Deep Blue, d'IBM, a battu Garry Kasparov, le champion du monde.
+{What happened instead|cleft} {was|cleft} the opposite: the game has never been more popular.
+Ce qui s'est produit, c'est l'inverse : le jeu n'a jamais été aussi populaire.
+Online platforms now host millions of games a day, many {played|partc} by teenagers on their phones.
+Les plateformes en ligne accueillent aujourd'hui des millions de parties par jour, dont beaucoup sont jouées par des adolescents sur leur téléphone.
+¶
+The boom {is said to have been|said} triggered by two events in 2020: the lockdowns and a television series.
+On dit que le boom a été déclenché par deux événements en 2020 : les confinements et une série télévisée.
+{Stuck|partc} at home, millions of people {took up|phr} the game or rediscovered it.
+Coincés chez eux, des millions de gens se sont mis au jeu ou l'ont redécouvert.
+Streamers turned it into entertainment, commenting on games with the energy of football pundits.
+Des streameurs en ont fait un divertissement, commentant les parties avec l'énergie de consultants de football.
+¶
+Far from {spoiling|=gâcher} the game, computers have become its best teachers.
+Loin de gâcher le jeu, les ordinateurs en sont devenus les meilleurs professeurs.
+{Not only do|inv} engines analyse every move instantly, {but|inv} they also suggest ideas that humans had never considered.
+Non seulement les logiciels analysent chaque coup instantanément, mais ils suggèrent aussi des idées que les humains n'avaient jamais envisagées.
+Young players {are thought to improve|said} far faster than previous generations did.
+On pense que les jeunes joueurs progressent bien plus vite que les générations précédentes.
+¶
+There is a darker side: cheating with hidden software {has become|pp} a constant worry at every level.
+Il y a un revers : la triche à l'aide de logiciels cachés est devenue une préoccupation permanente à tous les niveaux.
+Organisers {insist that players be|subj} searched and, at top tournaments, scanned for electronic devices.
+Les organisateurs exigent que les joueurs soient fouillés et, dans les grands tournois, contrôlés à la recherche d'appareils électroniques.
+{If chess had stayed|mixed} an offline game, it {would be|mixed} smaller but perhaps more trusting.
+Si les échecs étaient restés un jeu hors ligne, ils seraient moins répandus, mais peut-être plus empreints de confiance.
+¶
+The boom has also changed who plays. Girls and women, long {underrepresented|=sous-représentées}, are joining clubs in growing numbers.
+Le boom a aussi changé le profil des joueurs. Les filles et les femmes, longtemps sous-représentées, rejoignent les clubs de plus en plus nombreuses.
+Many cite the television series, whose heroine is an orphan who rises to the top of a male-dominated game.
+Beaucoup citent la série télévisée, dont l'héroïne est une orpheline qui se hisse au sommet d'un jeu dominé par les hommes.
+{What still holds many back|cleft} {is|cleft} the atmosphere of tournaments, which some describe as unwelcoming.
+Ce qui en retient encore beaucoup, c'est l'ambiance des tournois, que certaines jugent peu accueillante.
+Federations have responded with women-only events and mentoring schemes, with mixed success.
+Les fédérations ont réagi avec des compétitions réservées aux femmes et des programmes de parrainage, avec un succès mitigé.
+¶
+Schools have noticed too. Several countries have added chess to the curriculum, {citing|partc} studies that link it to better concentration.
+Les écoles l'ont remarqué aussi. Plusieurs pays ont ajouté les échecs aux programmes, en s'appuyant sur des études qui les associent à une meilleure concentration.
+The evidence is less {robust|=solide} than enthusiasts claim: children who choose chess may already be good at maths.
+Les preuves sont moins solides que ne le prétendent les passionnés : les enfants qui choisissent les échecs sont peut-être déjà bons en maths.
+Still, few games teach patience and the acceptance of defeat so {relentlessly|=implacablement}.
+Reste que peu de jeux enseignent la patience et l'acceptation de la défaite de façon aussi implacable.
+Money has followed the players: sponsors now fund online events with prizes that would have seemed unimaginable a decade ago.
+L'argent a suivi les joueurs : des sponsors financent désormais des tournois en ligne avec des prix qui auraient semblé inimaginables il y a dix ans.
+{Were the boom to continue|inv}, chess could become a genuine spectator sport, complete with fan clubs and transfer rumours.
+Si le boom se poursuivait, les échecs pourraient devenir un véritable sport-spectacle, avec ses clubs de supporters et ses rumeurs de transferts.
+¶
+Artificial intelligence has also changed the way the best players prepare for their games.
+L'intelligence artificielle a aussi changé la façon dont les meilleurs joueurs préparent leurs parties.
+Top professionals now spend hours memorising {computer-approved|=validées par l'ordinateur} openings, sometimes twenty or thirty moves deep.
+Les grands professionnels passent maintenant des heures à mémoriser des ouvertures validées par l'ordinateur, parfois sur vingt ou trente coups.
+Some, including the former world champion Magnus Carlsen, complain that this makes classical chess predictable.
+Certains, dont l'ancien champion du monde Magnus Carlsen, se plaignent que cela rend les échecs classiques prévisibles.
+{It is|cleft} partly for this reason {that|cleft} variants in which the pieces start in random positions have become popular.
+C'est en partie pour cette raison que des variantes où les pièces démarrent dans des positions aléatoires sont devenues populaires.
+{Deprived|partc} of their memorised lines, players must rely on creativity from the very first move.
+Privés de leurs variantes apprises par cœur, les joueurs doivent compter sur leur créativité dès le premier coup.
+¶
+Kasparov, for his part, {needn't have feared|regret} the machines quite so much.
+Kasparov, pour sa part, n'avait pas besoin de craindre autant les machines.
+Defeat at their hands turned out to be the best thing that ever happened to his game.
+La défaite face à elles s'est révélée être la meilleure chose qui soit jamais arrivée à son jeu.
+? What happened in 1997? | Deep Blue defeated Garry Kasparov | Chess was banned in schools | Kasparov became world champion | A chess series came out
+? What triggered the chess boom in 2020? | Lockdowns and a television series | A new world champion | A video game | Free chess sets
+? What role do computers play today, according to the article? | They have become the best teachers | They have killed the game | They play all tournaments | They are banned
+? What is a constant worry at every level? | Cheating with hidden software | Lack of players | Lack of money | Slow games
+? Why have variants with random starting positions become popular? | Players cannot rely on memorised openings | They are faster | They are easier for children | Computers cannot play them
 
-## La ville de demain | The City of Tomorrow
-By 2050, two thirds of humanity {are expected to live|said} in cities.
-D'ici 2050, les deux tiers de l'humanité devraient vivre dans des villes.
-{Faced|partc} with rising temperatures, architects are designing buildings covered in plants.
-Face à la hausse des températures, des architectes conçoivent des immeubles couverts de plantes.
-{What cities need most|cleft} {is|cleft} not more roads, but more trees and public transport.
-Ce dont les villes ont le plus besoin, ce n'est pas de plus de routes, mais de plus d'arbres et de transports publics.
-Some urban planners {propose that every neighbourhood have|subj} its own park within ten minutes' walk.
-Certains urbanistes proposent que chaque quartier ait son propre parc à dix minutes à pied.
-{Rarely have|inv} citizens been so involved in deciding how their cities should look.
-Rarement les citoyens ont-ils été aussi impliqués dans les choix sur l'apparence de leur ville.
-{If we had invested|mixed} in cycle lanes thirty years ago, our streets {would be|mixed} much quieter today.
-Si nous avions investi dans les pistes cyclables il y a trente ans, nos rues seraient beaucoup plus calmes aujourd'hui.
-We {needn't have waited|regret} so long: the solutions already existed.
-Nous n'avions pas besoin d'attendre si longtemps : les solutions existaient déjà.
+## Le télétravail et les villes | Empty desks | Remote work has emptied offices. City centres must reinvent themselves
+¶
+Before the pandemic, the office was where most white-collar work happened; now it is often where it is {optional|=facultatif}.
+Avant la pandémie, le bureau était l'endroit où se faisait l'essentiel du travail de bureau ; il est souvent devenu facultatif.
+In many big cities, offices remain far emptier on Mondays and Fridays than they were in 2019.
+Dans beaucoup de grandes villes, les bureaux restent bien plus vides le lundi et le vendredi qu'en 2019.
+{What has suffered most|cleft} {is|cleft} the ecosystem around them: sandwich shops, dry cleaners and commuter trains.
+Ce qui en a le plus souffert, c'est tout l'écosystème qui les entoure : sandwicheries, pressings et trains de banlieue.
+¶
+Bosses are divided. Some {demand that staff return|subj} at least four days a week.
+Les patrons sont divisés. Certains exigent que leurs salariés reviennent au moins quatre jours par semaine.
+Others {have embraced|pp} hybrid work, {arguing|partc} that it helps them recruit talent from further afield.
+D'autres ont adopté le travail hybride, estimant qu'il les aide à recruter des talents venant de plus loin.
+Studies of productivity are {inconclusive|=peu concluantes}, which allows both sides to claim victory.
+Les études sur la productivité sont peu concluantes, ce qui permet aux deux camps de crier victoire.
+¶
+The value of office buildings {is thought to have fallen|said} sharply in several American cities.
+On pense que la valeur des immeubles de bureaux a fortement baissé dans plusieurs villes américaines.
+{Not only do|inv} landlords face empty floors, {but|inv} they also struggle to refinance their loans.
+Non seulement les propriétaires se retrouvent avec des étages vides, mais ils peinent aussi à refinancer leurs emprunts.
+{Built|partc} for another era, many towers cannot easily be converted into flats.
+Construites pour une autre époque, beaucoup de tours ne peuvent pas facilement être transformées en logements.
+¶
+City planners {should have prepared|regret} for this long ago, by mixing homes, shops and offices.
+Les urbanistes auraient dû s'y préparer depuis longtemps, en mêlant logements, commerces et bureaux.
+{If city centres had been|mixed} more residential before 2020, they {would be|mixed} far livelier today.
+Si les centres-villes avaient été plus résidentiels avant 2020, ils seraient bien plus animés aujourd'hui.
+{Rarely has|inv} a crisis offered such a chance to rethink how cities are used.
+Rarement une crise a-t-elle offert une telle occasion de repenser l'usage des villes.
+¶
+Not everyone has benefited equally from the shift. Junior employees {are said to learn|said} less when they cannot watch experienced colleagues at work.
+Tout le monde n'a pas profité de la même façon du changement. On dit que les jeunes salariés apprennent moins quand ils ne peuvent pas observer leurs collègues expérimentés au travail.
+{It is|cleft} the informal conversation by the coffee machine {that|cleft} many managers miss most.
+C'est la conversation informelle près de la machine à café qui manque le plus à beaucoup de managers.
+On the other hand, parents and people with disabilities have gained flexibility that they {would rather|rather} not give up.
+En revanche, les parents et les personnes handicapées ont gagné une souplesse à laquelle ils préféreraient ne pas renoncer.
+Commuters have also saved time: the average worker in a big city once spent close to an hour a day travelling.
+Les navetteurs ont aussi gagné du temps : le salarié moyen d'une grande ville passait autrefois près d'une heure par jour dans les transports.
+¶
+Some cities are already adapting. Offices are being converted into flats, laboratories and even vertical farms, though such conversions are costly.
+Certaines villes s'adaptent déjà. Des bureaux sont convertis en logements, en laboratoires et même en fermes verticales, même si ces reconversions coûtent cher.
+Deep floors without windows, {designed|partc} for rows of desks, are hard to turn into bedrooms.
+Les plateaux profonds sans fenêtres, conçus pour des rangées de bureaux, sont difficiles à transformer en chambres.
+Local authorities {have relaxed|pp} planning rules to speed up such projects, and some offer tax breaks.
+Les collectivités ont assoupli les règles d'urbanisme pour accélérer ces projets, et certaines accordent des allègements fiscaux.
+Transport operators face their own reckoning: {fewer|=moins nombreux} commuters mean lower fares revenue and harder choices about services.
+Les opérateurs de transport doivent eux aussi faire leurs comptes : moins de navetteurs signifie moins de recettes et des choix plus difficiles sur l'offre.
+{Should the trend persist|inv}, the morning rush hour may become a memory for many cities.
+Si la tendance se confirme, l'heure de pointe du matin pourrait devenir un souvenir pour beaucoup de villes.
+¶
+Not every city has suffered equally. Those with large populations of residents in their centres, such as Paris, have recovered faster.
+Toutes les villes n'ont pas souffert de la même façon. Celles qui comptent beaucoup d'habitants dans leur centre, comme Paris, se sont redressées plus vite.
+American downtowns, {built|partc} around cars and office towers, have found it much harder.
+Les centres-villes américains, construits autour de la voiture et des tours de bureaux, ont eu beaucoup plus de mal.
+{What attracts people back|cleft} {is|cleft} not desks but experiences: restaurants, theatres, markets and green spaces.
+Ce qui fait revenir les gens, ce ne sont pas les bureaux mais les expériences : restaurants, théâtres, marchés et espaces verts.
+Some employers now {redesign|=réaménagent} their offices as places for meetings and collaboration rather than for solitary work.
+Certains employeurs réaménagent désormais leurs bureaux pour en faire des lieux de réunion et de collaboration plutôt que de travail solitaire.
+{Had they done|inv} so earlier, they might have found it easier to persuade staff to return.
+S'ils l'avaient fait plus tôt, ils auraient peut-être eu moins de mal à convaincre leurs salariés de revenir.
+¶
+The downtown of the future may look more like a neighbourhood than a business district.
+Le centre-ville de demain ressemblera peut-être davantage à un quartier qu'à un quartier d'affaires.
+That would not be a {defeat|=défaite} for cities, but a return to what they once were.
+Ce ne serait pas une défaite pour les villes, mais un retour à ce qu'elles étaient autrefois.
+? On which days are offices especially empty? | Mondays and Fridays | Tuesdays and Thursdays | Wednesdays | Weekends only
+? What has suffered most from remote work? | The ecosystem around offices | Large companies | Internet providers | Suburbs
+? Why are many office towers hard to convert into flats? | Their deep floors have no windows | They are too old | They are too small | They are protected monuments
+? Which cities have recovered faster? | Those with many residents in their centres | American cities | Cities with big office towers | Cities without public transport
+? What does the article suggest the downtown of the future might look like? | A neighbourhood | A business district | A shopping centre | A park

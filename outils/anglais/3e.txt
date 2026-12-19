@@ -13,6 +13,28 @@ It's the most photographed place in town, {isn't it|tag}?
 C'est l'endroit le plus photographié de la ville, n'est-ce pas ?
 If you come in July, you {will see|if1} the bridge decorated with flowers.
 Si tu viens en juillet, tu verras le pont décoré de fleurs.
+¶
+According to a local legend, a young soldier and his fiancée met on the bridge every evening during the war.
+Selon une légende locale, un jeune soldat et sa fiancée se retrouvaient sur le pont tous les soirs pendant la guerre.
+One night in 1916, he {was called|pass} to the front and never came back.
+Une nuit de 1916, il a été appelé au front et n'est jamais revenu.
+Some people say that his fiancée {can still be seen|pass} waiting there on foggy nights.
+Certains disent qu'on peut encore voir sa fiancée l'attendre là-bas les nuits de brouillard.
+Of course, nobody really believes this story, but it attracts visitors, {doesn't it|tag}?
+Bien sûr, personne ne croit vraiment à cette histoire, mais elle attire les visiteurs, non ?
+The town council {has been discussing|ppc} plans to light the bridge at night for several months.
+Le conseil municipal discute depuis plusieurs mois d'un projet pour éclairer le pont la nuit.
+{If the project is accepted|if1}, the works {will start|if1} next spring.
+Si le projet est accepté, les travaux commenceront au printemps prochain.
+Some residents {said that the lights would|rep} spoil the charm of the old town.
+Certains habitants ont dit que les lumières gâcheraient le charme de la vieille ville.
+Personally, {if I were|if2} the mayor, I {would keep|if2} the bridge exactly as it is.
+Personnellement, si j'étais le maire, je garderais le pont exactement comme il est.
+? When was the bridge built? | In 1850 | In 1916 | In 1990 | In 1750
+? Why was the bridge closed to cars in 1990? | It was too fragile | It was too narrow | A car fell into the river | It was being repainted
+? Who repainted the bridge last year? | Local volunteers | The army | A private company | The mayor
+? According to the legend, what happened to the young soldier? | He went to the front and never came back | He married his fiancée | He built the bridge | He became mayor
+? What would the narrator do if he were the mayor? | Keep the bridge exactly as it is | Light the bridge at night | Open it to cars again | Build a new bridge
 
 ## Si j'étais invisible | If I Were Invisible
 {If I were|if2} invisible for a day, I {would go|if2} everywhere for free.
@@ -29,6 +51,28 @@ Maybe being invisible isn't {fun enough|tooenough} to be worth it.
 Peut-être qu'être invisible n'est pas assez amusant pour que ça en vaille la peine.
 What {would you do|if2} if you had a superpower?
 Que ferais-tu si tu avais un superpouvoir ?
+¶
+In H. G. Wells's novel The Invisible Man, a scientist discovers how to make his body transparent.
+Dans le roman L'Homme invisible de H. G. Wells, un scientifique découvre comment rendre son corps transparent.
+At first, he {is fascinated|pass} by his new power and uses it to steal money.
+Au début, il est fasciné par son nouveau pouvoir et s'en sert pour voler de l'argent.
+But he soon realises that he can't eat, sleep or go out in the rain without {being noticed|pass}.
+Mais il se rend vite compte qu'il ne peut ni manger, ni dormir, ni sortir sous la pluie sans être remarqué.
+{If he ate|if2} in public, people {would see|if2} the food floating inside his stomach!
+S'il mangeait en public, les gens verraient la nourriture flotter dans son estomac !
+Little by little, he becomes violent and is hunted by the whole village.
+Petit à petit, il devient violent et il est pourchassé par tout le village.
+The story {shows|ps} that power without friends {might lead|might} to madness.
+L'histoire montre que le pouvoir sans amis peut mener à la folie.
+{I've been thinking|ppc} about this book since we read it in class.
+Je repense à ce livre depuis que nous l'avons lu en classe.
+I would rather have a less dangerous superpower, like speaking every language in the world.
+Je préférerais avoir un superpouvoir moins dangereux, comme parler toutes les langues du monde.
+? What would the narrator do first if he were invisible? | Go everywhere for free | Steal money | Scare his friends | Stay at home
+? How might the narrator feel after a few hours? | Very lonely | Very rich | Very tired | Very hungry
+? In H. G. Wells's novel, what does the scientist first use his power for? | To steal money | To help the police | To travel | To spy on the government
+? Why can't the invisible man eat in public? | People would see the food inside him | He has no money | He is too shy | He is always hungry
+? What superpower would the narrator prefer? | Speaking every language in the world | Flying | Being very strong | Reading minds
 
 ## L'entretien avec la championne | The Interview with the Champion
 Last week, a journalist interviewed Amy, a young tennis champion.
@@ -45,6 +89,28 @@ Elle a répondu qu'elle se sentait toujours un peu anxieuse.
 Elle a ajouté qu'elle jouerait à Wimbledon l'année suivante.
 "{I've been dreaming|ppc} of this tournament since I was a child," she said.
 « Je rêve de ce tournoi depuis que je suis enfant », a-t-elle dit.
+¶
+Amy's training {is organised|pass} by her father, {who|rel} used to be a professional player himself.
+L'entraînement d'Amy est organisé par son père, qui était lui-même joueur professionnel.
+{She told the journalist that she didn't|rep} have much time for her friends.
+Elle a dit au journaliste qu'elle n'avait pas beaucoup de temps pour ses amis.
+She goes to school in the morning and {is coached|pass} every afternoon.
+Elle va à l'école le matin et elle est entraînée tous les après-midi.
+"It's hard, but {if you want|if1} to win, you {will have to|if1} make sacrifices," she explained.
+« C'est dur, mais si on veut gagner, il faudra faire des sacrifices », a-t-elle expliqué.
+The journalist {asked her what she would do|rep} if she couldn't play tennis any more.
+Le journaliste lui a demandé ce qu'elle ferait si elle ne pouvait plus jouer au tennis.
+{She replied that she would|rep} probably become a doctor.
+Elle a répondu qu'elle deviendrait probablement médecin.
+She is not {old enough|tooenough} to drive yet, but she has already travelled to twenty countries.
+Elle n'est pas encore assez âgée pour conduire, mais elle a déjà voyagé dans vingt pays.
+She {might become|might} the youngest British player to win Wimbledon.
+Elle pourrait devenir la plus jeune joueuse britannique à gagner Wimbledon.
+? How many hours a day does Amy train? | Four | Two | Six | Eight
+? At what age did she start tennis? | Five | Seven | Ten | Three
+? Who organises her training? | Her father | Her mother | A famous coach | Her school
+? What would she probably do if she couldn't play tennis? | Become a doctor | Become a journalist | Become a teacher | Play football
+? Which tournament will she play the following year? | Wimbledon | The Olympics | The US Open | Roland-Garros
 
 ## Le retard | Running Late
 "Where have you been? {I've been waiting|ppc} for you for forty minutes!"
@@ -61,6 +127,28 @@ Elle a ajouté qu'elle jouerait à Wimbledon l'année suivante.
 « Si on se dépêche, on verra la fin des publicités ! »
 "You're always optimistic, {aren't you|tag}?"
 « Tu es toujours optimiste, toi, hein ? »
+¶
+When they finally arrived at the cinema, the lights {had been switched|pass} off.
+Quand ils sont enfin arrivés au cinéma, les lumières avaient été éteintes.
+They {were shown|pass} to their seats by an usher with a torch.
+Une ouvreuse munie d'une lampe de poche les a conduits à leurs places.
+Unfortunately, they {had to sit|haveto} in the front row, {too close|tooenough} to the screen.
+Malheureusement, ils ont dû s'asseoir au premier rang, trop près de l'écran.
+After ten minutes, Sam {said that he had|rep} a headache.
+Au bout de dix minutes, Sam a dit qu'il avait mal à la tête.
+"{If we arrived|if2} on time for once, we {would get|if2} better seats," Emma whispered.
+« Si on arrivait à l'heure pour une fois, on aurait de meilleures places », a murmuré Emma.
+"It's not my fault, {is it|tag}? It's my keys' fault!" Sam replied.
+« Ce n'est pas ma faute, si ? C'est la faute de mes clés ! » a répondu Sam.
+Despite everything, they both enjoyed the film and laughed all the way home.
+Malgré tout, ils ont tous les deux aimé le film et ont ri tout le long du chemin du retour.
+Next time, {if Sam loses|if1} his keys, Emma {will leave|if1} without him!
+La prochaine fois, si Sam perd ses clés, Emma partira sans lui !
+? How long had Emma been waiting? | Forty minutes | Ten minutes | An hour | Two hours
+? Why was Sam late? | He had been looking for his keys | He had missed the bus | He had overslept | He had been shopping
+? Where did they have to sit in the cinema? | In the front row | At the back | Next to the door | In different places
+? What did Sam complain about after ten minutes? | A headache | The noise | The film | The cold
+? What will Emma do next time if Sam loses his keys? | Leave without him | Help him look | Buy him new keys | Stay at home
 
 ## Le gâteau raté | The Failed Cake
 Last Sunday, Jake decided to bake a cake {by himself|refl}.
@@ -77,6 +165,28 @@ Quand ses parents sont rentrés, la cuisine était remplie de fumée.
 « Tu aurais pu te blesser ! » a dit sa mère.
 Jake laughed: "Next time, {if I follow|if1} the recipe, it {will be|if1} perfect."
 Jake a ri : « La prochaine fois, si je suis la recette, il sera parfait. »
+¶
+The next day, Jake {was given|pass} a cookery book by his grandmother.
+Le lendemain, sa grand-mère lui a offert un livre de cuisine.
+"This book {was written|pass} for beginners," she said with a smile.
+« Ce livre a été écrit pour les débutants », dit-elle en souriant.
+Jake {has been practising|ppc} every weekend since then.
+Jake s'entraîne tous les week-ends depuis.
+He has learnt that the oven {must be heated|pass} before you put the cake in.
+Il a appris qu'il faut faire chauffer le four avant d'y mettre le gâteau.
+Last Saturday, he made a lemon cake {which was eaten|pass} in less than ten minutes.
+Samedi dernier, il a fait un gâteau au citron qui a été mangé en moins de dix minutes.
+His sister {told him that it was|rep} the best cake she had ever tasted.
+Sa sœur lui a dit que c'était le meilleur gâteau qu'elle ait jamais goûté.
+{If he continues|if1} like this, he {will enter|if1} the school baking competition.
+S'il continue comme ça, il participera au concours de pâtisserie du collège.
+He {might even win|might} it, but he will never forget the smoke in the kitchen!
+Il pourrait même le gagner, mais il n'oubliera jamais la fumée dans la cuisine !
+? Why did Jake's cake go wrong? | He hadn't read the recipe carefully | The oven was broken | His sister ate the flour | He used salt instead of sugar
+? How long was the cake left in the oven? | Two hours | Twenty minutes | One hour | All night
+? What did Jake's grandmother give him? | A cookery book | A new oven | A cake | Some flour
+? What kind of cake did Jake make last Saturday? | A lemon cake | A chocolate cake | A carrot cake | A strawberry tart
+? What might Jake enter? | The school baking competition | A TV show | A cooking school | A restaurant
 
 ## Le stage | Work Experience
 For my work experience, {I've been working|ppc} in a vet's clinic for a week.
@@ -93,6 +203,28 @@ La vétérinaire m'a dit qu'il survivrait probablement.
 Si j'ai de bonnes notes, je deviendrai vétérinaire un jour.
 It's a hard job, {isn't it|tag}? But it {might be|might} the best one in the world.
 C'est un métier difficile, n'est-ce pas ? Mais c'est peut-être le plus beau du monde.
+¶
+Every morning, the clinic {is opened|pass} at eight by the vet's assistant, Mr Jones.
+Tous les matins, la clinique est ouverte à huit heures par l'assistant du vétérinaire, M. Jones.
+He {has been working|ppc} there for twenty years and knows every animal by name.
+Il travaille là depuis vingt ans et connaît chaque animal par son nom.
+On Wednesday, a dog {was operated|pass} on, and I {was allowed|pass} to watch.
+Mercredi, un chien a été opéré, et j'ai eu le droit de regarder.
+I {thought I would|rep} feel sick, but it was fascinating.
+Je pensais que je me sentirais mal, mais c'était fascinant.
+The vet {explained that she had|rep} studied for seven years at university.
+La vétérinaire m'a expliqué qu'elle avait fait sept ans d'études à l'université.
+That's a long time, {isn't it|tag}? But she says it's worth it.
+C'est long, non ? Mais elle dit que ça en vaut la peine.
+{If I worked|if2} harder in biology, I {would have|if2} a better chance of being accepted.
+Si je travaillais plus en biologie, j'aurais plus de chances d'être admis.
+From now on, I'm going to take my science homework more seriously.
+À partir de maintenant, je vais prendre mes devoirs de sciences plus au sérieux.
+? Where is the narrator doing work experience? | In a vet's clinic | In a hospital | On a farm | In a zoo
+? What is the narrator allowed to do? | Feed the dogs and clean the cages | Operate on animals | Give injections | Answer the phone
+? How long has Mr Jones been working at the clinic? | Twenty years | Ten years | Two years | Five years
+? How long did the vet study at university? | Seven years | Three years | Five years | Ten years
+? What will the narrator take more seriously from now on? | Science homework | English lessons | Sport | Music
 
 ## Le message mystérieux | The Mysterious Message
 One morning, Lucy found a strange letter {which had been slipped|pass} under her door.
@@ -109,6 +241,28 @@ In the mill, they found a box {which was covered|pass} with dust.
 Dans le moulin, ils ont trouvé une boîte couverte de poussière.
 Inside, there was a note: "{If you can read this|if1}, you {will|if1} be my new detectives!"
 À l'intérieur, il y avait un mot : « Si vous pouvez lire ceci, vous serez mes nouveaux détectives ! »
+¶
+The next morning, a second letter {was found|pass} in the letterbox.
+Le lendemain matin, une deuxième lettre a été trouvée dans la boîte aux lettres.
+This time, it {said that the first clue was|rep} hidden at the library.
+Cette fois, elle disait que le premier indice était caché à la bibliothèque.
+Lucy and her brother {have been looking|ppc} for clues all over town for three days.
+Lucy et son frère cherchent des indices dans toute la ville depuis trois jours.
+They have discovered that every clue {was written|pass} in the same green ink.
+Ils ont découvert que chaque indice avait été écrit avec la même encre verte.
+"It {might be|might} our grandfather," Lucy said. "He loves puzzles, {doesn't he|tag}?"
+« C'est peut-être notre grand-père », a dit Lucy. « Il adore les énigmes, non ? »
+{If it's him|if1}, he {will want|if1} us to find the treasure before his birthday.
+Si c'est lui, il voudra que nous trouvions le trésor avant son anniversaire.
+On Saturday, the last clue led them to his garden shed.
+Samedi, le dernier indice les a conduits jusqu'à la cabane de son jardin.
+Inside, there was a cake and a note: "Happy birthday, detectives, you did it {yourselves|refl}!"
+À l'intérieur, il y avait un gâteau et un mot : « Joyeux anniversaire, détectives, vous avez réussi tout seuls ! »
+? What colour was the ink of the letter? | Green | Blue | Red | Black
+? Where was the treasure supposed to be hidden, according to the first letter? | In the old mill | In the library | In the garden | Under the bridge
+? What did Lucy and her brother find in the mill? | A box covered with dust | A treasure chest | Gold coins | Their grandfather
+? Who wrote the letters in the end? | Their grandfather | Their brother | A teacher | A neighbour
+? What was in the garden shed? | A cake and a note | A treasure | A dog | Old books
 
 ## Les réseaux sociaux | Social Media
 Every day, millions of photos {are posted|pass} on social media.
@@ -125,6 +279,28 @@ D'autres pensent que les réseaux sociaux pourraient aider les personnes timides
 Si j'étais parent, je fixerais des règles claires.
 You can't believe everything you read online, {can you|tag}?
 On ne peut pas croire tout ce qu'on lit en ligne, si ?
+¶
+In some countries, laws {have been passed|pass} to protect teenagers online.
+Dans certains pays, des lois ont été votées pour protéger les adolescents en ligne.
+In Australia, for example, children under sixteen {are not allowed|pass} to open an account.
+En Australie, par exemple, les enfants de moins de seize ans n'ont pas le droit d'ouvrir un compte.
+Some teenagers {said that the law was|rep} unfair and impossible to control.
+Certains adolescents ont dit que la loi était injuste et impossible à contrôler.
+Others {admitted that they spent|rep} {too much time|tooenough} scrolling at night.
+D'autres ont reconnu qu'ils passaient trop de temps à faire défiler leur écran le soir.
+Scientists {have been studying|ppc} the effects of screens on sleep for years.
+Les scientifiques étudient les effets des écrans sur le sommeil depuis des années.
+{If you turn off|if1} your phone an hour before bed, you {will sleep|if1} better.
+Si tu éteins ton téléphone une heure avant de te coucher, tu dormiras mieux.
+But social media also help people to stay in touch with friends who live far away.
+Mais les réseaux sociaux aident aussi à rester en contact avec des amis qui habitent loin.
+The real question is how we use them, {isn't it|tag}?
+La vraie question, c'est comment on les utilise, non ?
+? How long have teenagers been using social media apps? | More than fifteen years | Five years | Two years | Fifty years
+? What happens if you spend hours on your phone at night? | You won't sleep well | You will get better marks | You will make friends | Nothing
+? Which country doesn't allow children under sixteen to open an account? | Australia | France | Britain | The United States
+? According to some people, who might social media help? | Shy people | Teachers | Parents | Old people
+? What is "the real question" at the end of the text? | How we use social media | Whether we should ban phones | Who invented social media | How much it costs
 
 ## La visite du musée | The Museum Visit
 The Natural History Museum {was opened|pass} in 1881.
@@ -141,6 +317,28 @@ Elle a dit que ce n'était pas autorisé, mais que nous pouvions toucher une vra
 Si nous avions plus de temps, nous resterions toute la journée.
 The museum is free, {isn't it|tag}? Then let's come back soon!
 Le musée est gratuit, n'est-ce pas ? Alors revenons bientôt !
+¶
+In the afternoon, we {were taken|pass} to the Earth gallery by a different guide.
+L'après-midi, un autre guide nous a emmenés dans la galerie de la Terre.
+He showed us a room {which was built|pass} to simulate an earthquake.
+Il nous a montré une salle construite pour simuler un tremblement de terre.
+The floor started shaking and some of my friends screamed, {which|rel} made everyone laugh.
+Le sol s'est mis à trembler et certains de mes amis ont crié, ce qui a fait rire tout le monde.
+The guide {explained that earthquakes were|rep} caused by the movement of the plates.
+Le guide a expliqué que les tremblements de terre étaient causés par le mouvement des plaques.
+{If you live|if1} in Japan, you {will probably feel|if1} several small earthquakes every year.
+Si tu vis au Japon, tu ressentiras probablement plusieurs petits séismes chaque année.
+At the gift shop, I {wasn't|was} rich {enough|tooenough} to buy the dinosaur I wanted.
+À la boutique, je n'étais pas assez riche pour acheter le dinosaure que je voulais.
+So I bought a postcard and sent it to {myself|refl}!
+Alors j'ai acheté une carte postale et je me la suis envoyée à moi-même !
+It {might arrive|might} after the end of the school year, but it will be a nice memory.
+Elle arrivera peut-être après la fin de l'année scolaire, mais ce sera un joli souvenir.
+? When did the Natural History Museum open? | In 1881 | In 1981 | In 1066 | In 1918
+? What is displayed in the main hall? | A whale skeleton | A dinosaur | A meteorite | A rocket
+? What were the pupils allowed to touch? | A real meteorite | The fossils | The whale | A dinosaur bone
+? What did the special room in the Earth gallery simulate? | An earthquake | A storm | A volcano | A flood
+? What did the narrator buy at the gift shop? | A postcard | A dinosaur | A book | A T-shirt
 
 ## Un voyage à New York | A Trip to New York
 My cousin {has been living|ppc} in New York for six months.
@@ -157,3 +355,25 @@ I {might stay|might} for two weeks, {if my parents agree|if1}.
 Je resterai peut-être deux semaines, si mes parents sont d'accord.
 I would love to watch a basketball game at Madison Square Garden!
 J'adorerais voir un match de basket au Madison Square Garden !
+¶
+Manhattan {was bought|pass} from local Native Americans by Dutch settlers in 1626, according to tradition.
+Selon la tradition, Manhattan a été achetée aux Amérindiens par des colons hollandais en 1626.
+The city {was called|pass} New Amsterdam before the English took it in 1664.
+La ville s'appelait La Nouvelle-Amsterdam avant que les Anglais ne la prennent en 1664.
+Today, more than eight million people live there, and about two hundred languages {are spoken|pass}.
+Aujourd'hui, plus de huit millions de personnes y vivent, et on y parle environ deux cents langues.
+My cousin {says that he has made|rep} friends from Brazil, Korea and Nigeria.
+Mon cousin dit qu'il s'est fait des amis du Brésil, de Corée et du Nigeria.
+He {has been taking|ppc} photos of the city every day since he arrived.
+Il prend des photos de la ville tous les jours depuis son arrivée.
+{If I went|if2} there, I {would walk|if2} across Brooklyn Bridge at sunrise.
+Si j'y allais, je traverserais le pont de Brooklyn au lever du soleil.
+New York is called "the city that never sleeps", {isn't it|tag}?
+On appelle New York « la ville qui ne dort jamais », n'est-ce pas ?
+I hope I will be {old enough|tooenough} to travel there alone soon.
+J'espère que je serai bientôt assez grand pour y aller seul.
+? How long has the cousin been living in New York? | Six months | Six years | Two weeks | A year
+? What does the cousin say about the subway? | It is noisy and crowded | It is clean and empty | It is very cheap | It is beautiful
+? Which country gave the Statue of Liberty to the USA? | France | Britain | Spain | The Netherlands
+? What was New York called before 1664? | New Amsterdam | New London | Manhattan | Brooklyn
+? What would the narrator do at sunrise in New York? | Walk across Brooklyn Bridge | Visit the Statue of Liberty | Watch a basketball game | Take the subway

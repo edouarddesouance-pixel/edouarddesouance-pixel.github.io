@@ -13,6 +13,22 @@ Il n'a jamais mangé de fish and chips, mais il a goûté un rôti du dimanche.
 « Je n'ai pas encore visité Buckingham Palace », dit-il.
 His classmates {have promised|pp} to take him there next weekend.
 Ses camarades de classe ont promis de l'y emmener le week-end prochain.
+¶
+In Japan, pupils clean their classrooms themselves at the end of the day.
+Au Japon, les élèves nettoient eux-mêmes leur salle de classe à la fin de la journée.
+Kenji {was surprised|was} when he saw the cleaners in his new school.
+Kenji a été surpris quand il a vu les agents d'entretien dans sa nouvelle école.
+He also {misses|ps} his grandmother, {who|rel} still lives in Osaka.
+Sa grand-mère, qui vit toujours à Osaka, lui manque aussi.
+They talk on the phone every Sunday, {which|rel} makes him feel better.
+Ils se parlent au téléphone tous les dimanches, ce qui lui fait du bien.
+Next year, she {will come|will} to London for Christmas.
+L'année prochaine, elle viendra à Londres pour Noël.
+? How long has Kenji lived in London? | For three months | For three years | Since 2020 | For two weeks
+? Why did his family move from Osaka? | His father found a new job | His mother was ill | They wanted to learn English | Kenji wanted to study in London
+? What hasn't Kenji visited yet? | Buckingham Palace | The Tower of London | His school | A museum
+? What surprised Kenji in his new school? | There were cleaners | There was no uniform | The lessons were short | Pupils ate in class
+? Who will come to London for Christmas? | His grandmother | His father | His best friend | His teacher
 
 ## Le règlement du collège | School Rules
 In our school, you {must arrive|must} before half past eight.
@@ -29,6 +45,22 @@ I think pupils {should have|should} a longer lunch break.
 Je pense que les élèves devraient avoir une pause déjeuner plus longue.
 What rule would you change?
 Quelle règle changerais-tu ?
+¶
+Some pupils think these rules are too strict, but most of them {have accepted|pp} them.
+Certains élèves trouvent ces règles trop strictes, mais la plupart les ont acceptées.
+Last year, a boy {was wearing|pcont} trainers when the headteacher saw him.
+L'année dernière, un garçon portait des baskets quand le principal l'a vu.
+He {had to stay|haveto} after school for an hour.
+Il a dû rester une heure après les cours.
+Since then, nobody {has broken|pp} the uniform rule.
+Depuis, personne n'a enfreint la règle de l'uniforme.
+In my opinion, the school {should ask|should} the pupils what they think.
+À mon avis, le collège devrait demander leur avis aux élèves.
+? What must pupils arrive before? | Half past eight | Eight o'clock | Nine o'clock | Nine thirty
+? What are pupils not allowed to use in class? | Their phones | Pencils | Dictionaries | Calculators
+? On which day don't pupils have to wear the uniform? | Friday | Monday | Wednesday | Saturday
+? What happened to the boy who wore trainers? | He had to stay after school for an hour | He was sent home | His parents were called | Nothing happened
+? What does the narrator think the school should do? | Ask the pupils what they think | Change the uniform | Stop the lunch break | Allow phones
 
 ## La météo de demain | Tomorrow's Weather
 Tomorrow, it {will be|will} cold and windy in the north.
@@ -45,6 +77,22 @@ Do you think it {will be|will} sunny at the weekend?
 Tu penses qu'il fera beau ce week-end ?
 The forecast says it {will|will}, but I'm not sure!
 La météo dit que oui, mais je n'en suis pas sûr !
+¶
+Last winter, we {didn't have|did} any snow at all in our town.
+L'hiver dernier, nous n'avons pas eu de neige du tout dans notre ville.
+My little sister {has never built|pp} a snowman, and she is seven!
+Ma petite sœur n'a jamais fait de bonhomme de neige, et elle a sept ans !
+If it snows tomorrow, we {will go|will} to the park with our sledges.
+S'il neige demain, nous irons au parc avec nos luges.
+Grandma, {who|rel} grew up in the mountains, says winters {used to be|usedto} much colder.
+Grand-mère, qui a grandi à la montagne, dit que les hivers étaient bien plus froids autrefois.
+"{I've seen|pp} a lot of changes in my life," she says.
+« J'ai vu beaucoup de changements dans ma vie », dit-elle.
+? Where will it snow tomorrow? | In the mountains in Scotland | In the south | In London | Everywhere
+? What will Grandma lend the narrator? | Her umbrella | Her coat | Her gloves | Her sledge
+? What has the narrator's little sister never done? | Built a snowman | Seen the sea | Used an umbrella | Played in the park
+? How old is the little sister? | Seven | Five | Ten | Three
+? What does Grandma say about winters in the past? | They used to be much colder | They used to be shorter | They were the same | They used to be warmer
 
 ## L'appel interrompu | The Interrupted Call
 Last night, I {was doing|pcont} my homework in my room.
@@ -61,6 +109,22 @@ I {was looking|pcont} for the charger when he {sent|preti} me a message.
 Je cherchais le chargeur quand il m'a envoyé un message.
 "{I'll call|will} you back tomorrow," he wrote.
 « Je te rappellerai demain », a-t-il écrit.
+¶
+Leo {has lived|pp} in Toronto {since|forsince} his family left France two years ago.
+Leo habite à Toronto depuis que sa famille a quitté la France il y a deux ans.
+There is a six-hour time difference, so it {isn't|be} always easy to talk.
+Il y a six heures de décalage horaire, donc ce n'est pas toujours facile de se parler.
+When I {was having|pcont} breakfast, he {was still sleeping|pcont}.
+Quand je prenais mon petit déjeuner, il dormait encore.
+We {have decided|pp} to call each other every Saturday at five.
+Nous avons décidé de nous appeler tous les samedis à cinq heures.
+Next summer, {I'm going to visit|going} him in Canada.
+L'été prochain, je vais aller le voir au Canada.
+? What was the narrator doing when the phone rang? | Homework | The piano | Breakfast | Sleeping
+? Where does Leo live? | In Canada | In France | In Ireland | In Japan
+? What happened while they were talking? | The battery died | The piano stopped | The sister shouted | Leo fell asleep
+? What is the time difference between the narrator and Leo? | Six hours | Two hours | Ten hours | One hour
+? When have they decided to call each other? | Every Saturday at five | Every Sunday morning | Every evening | Once a month
 
 ## Autrefois | In the Old Days
 When my grandmother was young, she {used to walk|usedto} five kilometres to school.
@@ -77,6 +141,22 @@ Today, she {has had|pp} a smartphone {since|forsince} 2020.
 Aujourd'hui, elle a un smartphone depuis 2020.
 She sends me photos {that|rel} make me laugh.
 Elle m'envoie des photos qui me font rire.
+¶
+My grandmother's school only {had|preti} one classroom for children of all ages.
+L'école de ma grand-mère n'avait qu'une seule salle pour les enfants de tous les âges.
+The teacher, {who|rel} was very strict, {used to hit|usedto} the desks with a ruler.
+L'institutrice, qui était très sévère, frappait les pupitres avec une règle.
+Pupils {had to write|haveto} with ink, and mistakes were not allowed.
+Les élèves devaient écrire à l'encre, et les fautes n'étaient pas permises.
+She says children today {should be|should} grateful for their computers.
+Elle dit que les enfants d'aujourd'hui devraient être reconnaissants d'avoir des ordinateurs.
+I think she {has kept|pp} all her old school notebooks in a box.
+Je crois qu'elle a gardé tous ses vieux cahiers d'école dans une boîte.
+? How far did the grandmother walk to school? | Five kilometres | One kilometre | Ten kilometres | Two kilometres
+? What did her family listen to in the evenings? | The radio | Records | Their neighbours | The television
+? What has happened to the bakery she loved? | It has closed | It has become a café | It has moved | It has grown
+? How many classrooms did her school have? | One | Two | Five | Ten
+? What has she kept in a box? | Her old school notebooks | Her photos | Her toys | Her letters
 
 ## La boulangère du quartier | The Local Baker
 Mrs Patel is the woman {who|rel} runs the bakery on our street.
@@ -93,6 +173,22 @@ Elle vient d'ouvrir un petit café à côté de la boutique.
 « Tu dois goûter mon gâteau aux carottes », m'a-t-elle dit.
 {I've already tasted|yet} it three times!
 Je l'ai déjà goûté trois fois !
+¶
+Her shop {has become|pp} the meeting place of the whole street.
+Sa boutique est devenue le lieu de rendez-vous de toute la rue.
+Old people come for a chat, and children come for her famous cookies.
+Les personnes âgées viennent bavarder, et les enfants viennent pour ses célèbres biscuits.
+When I {was walking|pcont} past the window yesterday, she {waved|pret} at me.
+Hier, quand je passais devant la vitrine, elle m'a fait un signe de la main.
+She {used to work|usedto} in a bank, but she {didn't like|did} it.
+Avant, elle travaillait dans une banque, mais elle n'aimait pas ça.
+"You {should always do|should} what you love," she often says.
+« Il faut toujours faire ce qu'on aime », dit-elle souvent.
+? Since when has Mrs Patel worked at the bakery? | Since 1998 | Since 2008 | Since 1988 | Since last year
+? What time does she get up? | At four o'clock | At six o'clock | At five o'clock | At midnight
+? What has she just opened? | A small café | A second bakery | A restaurant | A shop for children
+? What did she do before? | She worked in a bank | She was a teacher | She was a cook | She worked in a hospital
+? What does she often say? | You should always do what you love | You must get up early | Work is everything | Bread is life
 
 ## Le spectacle de fin d'année | The End-of-Year Show
 Our class {is going to perform|going} a play in June.
@@ -109,6 +205,22 @@ I'm sure the show {will be|will} a success.
 Je suis sûr que le spectacle sera un succès.
 You {mustn't miss|must} it!
 Il ne faut pas le manquer !
+¶
+The play is a comedy {which|rel} tells the story of a lost cat in Paris.
+La pièce est une comédie qui raconte l'histoire d'un chat perdu à Paris.
+I play the cat's owner, an old lady {who|rel} talks too much.
+Je joue la propriétaire du chat, une vieille dame qui parle trop.
+Yesterday, while we {were rehearsing|pcont}, the stage lights suddenly went out.
+Hier, pendant que nous répétions, les projecteurs se sont soudain éteints.
+Everybody laughed, but our teacher {wasn't|was} very happy.
+Tout le monde a ri, mais notre professeur n'était pas très content.
+Our parents {have already bought|yet} their tickets, so we {mustn't be|must} nervous!
+Nos parents ont déjà acheté leurs billets, alors il ne faut pas que nous soyons nerveux !
+? When will the class perform the play? | In June | In December | In March | Next year
+? Who hasn't learnt his lines yet? | Max | Zoe | The narrator | The teacher
+? What is the play about? | A lost cat in Paris | A dog in London | A king and a queen | A school trip
+? What happened during the rehearsal yesterday? | The stage lights went out | Max forgot his lines | The teacher was ill | It rained on the stage
+? Who has already bought tickets? | The parents | The teachers | The pupils | Nobody
 
 ## La randonnée | The Hike
 Last Sunday, we {were walking|pcont} in the forest when it {started|pret} to rain.
@@ -125,6 +237,22 @@ Il nous a montré le chemin du village.
 « Vous devriez acheter un GPS », a-t-il dit en souriant.
 {We've never been|pp} so happy to see our car!
 Nous n'avons jamais été aussi heureux de voir notre voiture !
+¶
+The farmer's wife {gave|preti} us hot tea and biscuits in her kitchen.
+La femme du fermier nous a donné du thé chaud et des biscuits dans sa cuisine.
+She told us that many tourists had got lost on that path before.
+Elle nous a dit que beaucoup de touristes s'étaient perdus sur ce chemin avant nous.
+When we finally {reached|pret} the car, it {was getting|pcont} dark.
+Quand nous avons enfin atteint la voiture, la nuit tombait.
+{I've been|pp} on many walks since then, but I will never forget that one.
+J'ai fait beaucoup de randonnées depuis, mais je n'oublierai jamais celle-là.
+Now my father {always checks|ps} that he has the map before he leaves.
+Maintenant, mon père vérifie toujours qu'il a la carte avant de partir.
+? What happened when they were walking in the forest? | It started to rain | They saw a bear | The father fell | They found a treasure
+? What had the father forgotten? | The map | The sandwiches | His phone | The car keys
+? Who showed them the way to the village? | A farmer | A police officer | Another walker | A child
+? What did the farmer's wife give them? | Hot tea and biscuits | Soup | A map | A lift home
+? What does the father always check now? | That he has the map | That his phone is charged | The weather | That the car has petrol
 
 ## Mon correspondant | My Pen Friend
 {I've had|pp} a pen friend in Ireland {for|forsince} two years.
@@ -141,6 +269,22 @@ My parents say I {have to save|haveto} some money for the trip.
 Mes parents disent que je dois économiser de l'argent pour le voyage.
 {Have you ever had|pp} a pen friend?
 As-tu déjà eu un correspondant ?
+¶
+Sean writes about his life on the farm, {which|rel} sounds really different from mine.
+Sean raconte sa vie à la ferme, qui a l'air vraiment différente de la mienne.
+Every morning, he {has to feed|haveto} the cows before he goes to school.
+Tous les matins, il doit nourrir les vaches avant d'aller à l'école.
+Last month, he {was riding|pcont} his bike when a sheep {ran|preti} into the road!
+Le mois dernier, il roulait à vélo quand un mouton a surgi sur la route !
+I {have learnt|pp} a lot of Irish words thanks to him.
+J'ai appris beaucoup de mots irlandais grâce à lui.
+I think everybody {should have|should} a pen friend in another country.
+Je pense que tout le monde devrait avoir un correspondant dans un autre pays.
+? Where does Sean live? | In Galway, in Ireland | In Dublin | In London | In Scotland
+? How many letters have they written? | More than fifty | About ten | Two hundred | Twenty
+? What has Sean just sent? | A photo of his new dog | A present | A postcard | A book
+? What does Sean have to do every morning? | Feed the cows | Walk the dog | Clean his room | Milk the goats
+? What ran into the road when Sean was riding his bike? | A sheep | A cow | A dog | A horse
 
 ## Sauver la planète | Saving the Planet
 We {must protect|must} the oceans, {which|rel} are full of plastic.
@@ -157,3 +301,19 @@ Our town {has recycled|pp} its glass {since|forsince} 2010.
 Notre ville recycle son verre depuis 2010.
 What {will you do|will} to help?
 Que feras-tu pour aider ?
+¶
+In our school, we {have started|pp} a club {which|rel} collects old batteries.
+Dans notre collège, nous avons lancé un club qui récupère les vieilles piles.
+Last week, we {were cleaning|pcont} the river bank when we found a shopping trolley!
+La semaine dernière, nous nettoyions la berge de la rivière quand nous avons trouvé un caddie !
+My grandparents {used to keep|usedto} everything and repair their things.
+Mes grands-parents gardaient tout et réparaient leurs affaires.
+Maybe we {should learn|should} from them.
+Peut-être que nous devrions apprendre d'eux.
+Small actions {will make|will} a big difference if everyone takes part.
+Les petits gestes feront une grande différence si tout le monde participe.
+? What are the oceans full of? | Plastic | Oil | Fish | Glass
+? What has the town recycled since 2010? | Glass | Paper | Plastic | Batteries
+? What does the school club collect? | Old batteries | Old clothes | Plastic bottles | Books
+? What did the pupils find by the river? | A shopping trolley | A bike | A boat | A sofa
+? What did the narrator's grandparents use to do? | Keep everything and repair their things | Buy new clothes every month | Drive everywhere | Throw away plastic

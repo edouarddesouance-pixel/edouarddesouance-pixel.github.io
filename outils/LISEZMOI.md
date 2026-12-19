@@ -54,6 +54,9 @@ Les 70 textes (10 par classe, de la 6e à la terminale) sont dans `outils/anglai
 une ligne `## Titre français | English title`, puis pour chaque phrase une ligne en anglais et sa traduction.
 Dans la phrase anglaise, un point de grammaire se balise `{mots|code}`, par exemple `{Tom's|pos} dog`.
 Les codes, leur famille de couleur, leur classe et leur explication sont dans `outils/anglais/grammaire.txt`.
+En terminale, le titre peut porter un chapeau : `## Titre français | English title | Standfirst`.
+Une ligne `¶` ouvre un nouveau paragraphe ; `{mot|=traduction}` souligne un mot de vocabulaire en pointillés, avec sa traduction.
+Chaque texte se termine par 5 questions de compréhension, une par ligne : `? Question | bonne réponse | fausse | fausse | fausse` (les réponses sont mélangées dans l'appli).
 
-1. Construire : `python3 outils/anglais/construire.py` (écrit `apps/anglais-textes.js` ; signale un code inconnu, une traduction manquante ou un point utilisé avant sa classe).
+1. Construire : `python3 outils/anglais/construire.py` (écrit `apps/anglais-textes.js` ; signale un code inconnu, une traduction manquante, un point utilisé avant sa classe ou un texte sans ses 5 questions, et affiche la longueur moyenne des textes par classe).
 2. Reprendre « Modifier le site » à l'étape 2.

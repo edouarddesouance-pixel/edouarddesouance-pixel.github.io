@@ -284,9 +284,14 @@ def t_anglais(br):
     check('Anglais : un point de grammaire touché est lu et expliqué', bool(fiche) and len(dit) == 1, (fiche, dit))
     click(pg, '[data-act=close]'); click(pg, '[data-act=tr]')
     check('Anglais : la traduction s\'affiche sous chaque phrase', pg.locator('.fr:not([hidden])').count() == pg.locator('.s').count(), pg.locator('.fr:not([hidden])').count())
-    click(pg, '[data-act=all]', wait=4500)
+    click(pg, '[data-act=all]', wait=8000)
     check('Anglais : « Écouter le texte » lit toutes les phrases', len(pg.evaluate('window.__dit')) >= 1 + pg.locator('.s').count(), pg.evaluate('window.__dit'))
     click(pg, '[data-act=lu]')
+    nq = 0
+    for _ in range(5):
+        if not pg.locator('.opt').count(): break
+        click(pg, '.opt'); nq += 1; click(pg, '[data-act=qnext]')
+    check('Anglais : QCM de 5 questions, puis score', nq == 5 and '/ 5' in pg.inner_text('.fin h2'), (nq, pg.inner_text('#app')[:120]))
     check('Anglais : écran de fin et texte compté comme lu', pg.locator('.fin [data-act=liste]').count() == 1, pg.inner_text('#app')[:120])
     r = back(pg, 1)
     check('Anglais : Retour ramène à la liste des textes', pg.locator('.tcard.lu').count() == 1, r)

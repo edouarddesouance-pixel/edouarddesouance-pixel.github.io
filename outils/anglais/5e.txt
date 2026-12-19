@@ -13,6 +13,11 @@ My parents {didn't want|did} to leave at the end of the holiday.
 Mes parents ne voulaient pas partir à la fin des vacances.
 It {was|was} {the best holiday|sup} of my life.
 Ce furent les meilleures vacances de ma vie.
+? Where did the family go last summer? | To Cornwall | To Scotland | To London | To Wales
+? How long did they stay? | Two weeks | One week | Three days | A month
+? What was the sea like? | Very cold | Warm | Dirty | Calm
+? What did they see near the rocks? | Dolphins | Whales | Seals | Sharks
+? How did the parents feel at the end of the holiday? | They didn't want to leave | They were happy to go home | They were tired | They were bored
 
 ## Le chiot perdu | The Lost Puppy
 Two days {ago|ago}, Mia {found|preti} a little puppy in the park.
@@ -29,6 +34,11 @@ The next morning, an old man {called|pret} {them|obj}.
 Le lendemain matin, un vieil homme les a appelées.
 "{Did you find|did} my dog? His name is Biscuit!"
 « Vous avez trouvé mon chien ? Il s'appelle Biscuit ! »
+? Where did Mia find the puppy? | In the park | In the street | At school | In the garden
+? What did her mother give the puppy? | Some milk and a blanket | A bone | Some water | A ball
+? What did Mia and her mother put on the trees? | Posters | Ribbons | Photos of Mia | Lights
+? Who called them the next morning? | An old man | A police officer | A vet | A neighbour's child
+? What is the puppy's real name? | Biscuit | Pip | Max | Noah
 
 ## Deux villes | Two Cities
 London is {bigger than|comp} Paris, but Paris is {more romantic|comp}.
@@ -45,6 +55,11 @@ But for me, {the most beautiful|sup} monument is the Eiffel Tower.
 Mais pour moi, le plus beau monument est la tour Eiffel.
 Which city do you prefer?
 Quelle ville préfères-tu ?
+? Which city is bigger, according to the text? | London | Paris | They are the same size | The text doesn't say
+? What is older in London than in Paris? | The underground | The parks | The museums | The Eiffel Tower
+? What is as expensive in Paris as in London? | Food | Houses | Museums | Transport
+? What is the tallest building in London? | The Shard | Big Ben | The Eiffel Tower | Buckingham Palace
+? Which monument does the narrator find the most beautiful? | The Eiffel Tower | The Shard | Big Ben | Notre-Dame
 
 ## Ma semaine | My Week
 I {always|freq} get up at half past six.
@@ -61,6 +76,11 @@ I {don't have|do} {much|quant} free time, but I have {many|quant} friends.
 Je n'ai pas beaucoup de temps libre, mais j'ai beaucoup d'amis.
 How often do you play sport?
 À quelle fréquence fais-tu du sport ?
+? What time does the narrator get up? | At half past six | At seven | At six | At eight
+? How does the narrator usually go to school? | By bus | On foot | By bike | By car
+? Who does the narrator play tennis with? | A cousin | A sister | The teacher | A neighbour
+? Why is the sister never late? | She is very organised | She lives near school | She gets up at five | She has a car
+? What does the narrator rarely do in the evening? | Watch TV | Read | Play tennis | Do homework
 
 ## Les projets de l'été | Summer Plans
 This summer, {I'm going to visit|going} my aunt in Scotland.
@@ -77,6 +97,11 @@ Regarde ces nuages noirs ! Il va pleuvoir !
 Est-ce qu'il y a des moustiques en Écosse ?
 My aunt says there are {a lot of|quant} midges in summer!
 Ma tante dit qu'il y a beaucoup de moustiques en été !
+? Who will the narrator visit this summer? | An aunt in Scotland | A cousin in London | Grandparents in Cornwall | A friend in Ireland
+? What is Ben Nevis? | The highest mountain in Britain | A Scottish town | A famous castle | A lake
+? What will the cousin teach the narrator? | To play the bagpipes | To climb | To swim | To speak Gaelic
+? What did the narrator buy last week? | Walking boots | A raincoat | A guitar | A map
+? What are there a lot of in Scotland in summer, according to the aunt? | Midges | Tourists | Storms | Sheep
 
 ## Au marché | At the Market
 Yesterday, Dad and I {went|preti} to the farmers' market.
@@ -93,6 +118,11 @@ We {didn't buy|did} the honey, it was too expensive!
 Nous n'avons pas acheté le miel, il était trop cher !
 We {came|preti} home with three heavy bags.
 Nous sommes rentrés à la maison avec trois sacs lourds.
+? Who went to the market? | The narrator and Dad | The narrator and Mum | The whole family | The narrator alone
+? What did they need? | Eggs and cheese | Bread and milk | Fruit and vegetables | Meat and fish
+? Why didn't Dad buy strawberries? | There weren't any | They were too expensive | He doesn't like them | They were bad
+? Why didn't they buy the honey? | It was too expensive | There wasn't any | It was bad | They had some at home
+? How many bags did they bring home? | Three | Two | Four | One
 
 ## La panne de courant | The Power Cut
 Last night, there {was|was} a big storm.
@@ -109,6 +139,11 @@ Nous avons joué aux cartes et papa nous a raconté des histoires de fantômes.
 Nous n'avons pas regardé la télévision et personne n'a utilisé de téléphone.
 It {was|was} {the funniest evening|sup} of the year!
 Ce fut la soirée la plus drôle de l'année !
+? Why did the lights go out? | There was a big storm | There was no money | Dad turned them off | The house was old
+? At what time did the lights go out? | At nine o'clock | At eight o'clock | At midnight | At ten o'clock
+? What did Mum find in the kitchen? | Some candles | A torch | Some batteries | A radio
+? What did Dad do? | He told ghost stories | He repaired the lights | He cooked dinner | He went to bed
+? How was the evening, according to the narrator? | The funniest of the year | Very boring | Very scary | Too long
 
 ## Le premier vélo | My First Bike
 Three years {ago|ago}, my grandfather {gave|preti} me a red bike for my birthday.
@@ -125,6 +160,11 @@ I {rode|preti} alone to the end of the street.
 J'ai roulé seul jusqu'au bout de la rue.
 I {was|was} {prouder than|comp} a king!
 J'étais plus fier qu'un roi !
+? Who gave the narrator the bike? | The grandfather | The father | The aunt | The mother
+? What colour was the bike? | Red | Blue | Green | Black
+? What did the grandfather do to help? | He ran behind and held the seat | He gave lessons in a park | He bought small wheels | He rode next to the narrator
+? What happened one afternoon? | The grandfather let go and the narrator didn't notice | The narrator fell and broke the bike | The grandfather fell | The narrator rode to school
+? How did the narrator feel? | Prouder than a king | Scared | Angry | Tired
 
 ## Le concours de gâteaux | The Cake Competition
 Last Saturday, our school {organised|pret} a cake competition.
@@ -141,6 +181,11 @@ In the end, Ben {won|preti} the first prize.
 Finalement, c'est Ben qui a gagné le premier prix.
 Ella {wasn't|was} sad: she {ate|preti} her cake with her friends!
 Ella n'était pas triste : elle a mangé son gâteau avec ses amis !
+? Who organised the cake competition? | The school | A bakery | Ella's parents | The town
+? What did Ella make? | A chocolate cake | A lemon tart | Cookies | A carrot cake
+? What was special about Ben's tart? | It was more original | It was bigger | It was more expensive | It was burnt
+? Who won the first prize? | Ben | Ella | The headteacher | Nobody
+? What did Ella do with her cake? | She ate it with her friends | She threw it away | She gave it to Ben | She sold it
 
 ## Une journée au château | A Day at the Castle
 Last month, our class {visited|pret} Warwick Castle.
@@ -157,3 +202,8 @@ The view {was|was} amazing, but my legs {were|was} very tired!
 La vue était magnifique, mais j'avais les jambes très fatiguées !
 {Did you visit|did} a castle last year?
 As-tu visité un château l'année dernière ?
+? Which castle did the class visit? | Warwick Castle | Edinburgh Castle | Windsor Castle | Cardiff Castle
+? Who showed them the towers? | A guide in medieval clothes | Their teacher | A knight | The owner of the castle
+? What was in the great hall? | Swords and helmets | Paintings | Horses | A big table
+? How many steps did they climb? | 530 | 350 | 100 | 1,000
+? How did the narrator's legs feel? | Very tired | Strong | Cold | Painful because of a fall

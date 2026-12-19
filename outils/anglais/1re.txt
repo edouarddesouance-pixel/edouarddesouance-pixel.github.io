@@ -13,6 +13,45 @@ Après le match, l'entraîneur a dit qu'il préférait en parler lundi.
 « Vous feriez mieux de vous reposer, nous a-t-il dit, parce que la saison n'est pas finie. »
 {If our goalkeeper hadn't been|if3} injured, the result {might have been|if3} different.
 Si notre gardien n'avait pas été blessé, le résultat aurait pu être différent.
+¶
+Amateur football matters more to local communities than the {glamour|=prestige} of the Premier League might suggest.
+Le football amateur compte davantage pour les communautés locales que ne le laisse penser le prestige de la Premier League.
+Every weekend, hundreds of thousands of people play in parks, many of them {coached|=entraînés} by unpaid volunteers.
+Chaque week-end, des centaines de milliers de personnes jouent dans les parcs, beaucoup sous la direction de bénévoles non rémunérés.
+Yet pitches {are being sold|passmod} to developers in many towns, and clubs struggle to find places to train.
+Pourtant, dans beaucoup de villes, des terrains sont vendus à des promoteurs, et les clubs ont du mal à trouver où s'entraîner.
+{If our council hadn't protected|if3} our ground in the 1990s, the club {would have disappeared|if3} long ago.
+Si notre mairie n'avait pas protégé notre terrain dans les années 1990, le club aurait disparu depuis longtemps.
+¶
+Football at our level is played by volunteers, {most of whom|=dont la plupart} have full-time jobs or exams to prepare.
+À notre niveau, le football est pratiqué par des bénévoles, dont la plupart ont un emploi à plein temps ou des examens à préparer.
+Our coach, a retired postman, {has been running|ppc} the team for twelve years without ever being paid.
+Notre entraîneur, un facteur à la retraite, s'occupe de l'équipe depuis douze ans sans jamais avoir été payé.
+{Even though|conc} we lost, the local newspaper {did praise|emph} our "{fighting spirit|=esprit combatif}" in its Monday edition.
+Bien que nous ayons perdu, le journal local a bel et bien salué notre « esprit combatif » dans son édition du lundi.
+The defeat {was felt|pass} hardest by our captain, {who|rel} is moving to Manchester next month for university.
+C'est notre capitaine, qui part à Manchester le mois prochain pour l'université, qui a le plus ressenti la défaite.
+It was his last chance to {lift a trophy|=soulever un trophée} with the friends he grew up with.
+C'était sa dernière chance de soulever un trophée avec les amis avec qui il a grandi.
+{If he had stayed|if3} on the pitch until the end, {he would have taken|if3} the decisive penalty himself.
+S'il était resté sur le terrain jusqu'à la fin, il aurait tiré lui-même le penalty décisif.
+Instead, he {had to be carried|passmod} off with a twisted ankle in the seventy-fifth minute.
+Au lieu de cela, il a dû être évacué avec une cheville tordue à la soixante-quinzième minute.
+Since then, the club {has been offered|passmod} new kits by a local garage, {which|rel} has lifted everyone's spirits.
+Depuis, un garage du coin a offert de nouveaux maillots au club, ce qui a remonté le moral de tout le monde.
+Next season, matches {will be filmed|passmod} so that we can {analyse|=analyser} our mistakes.
+La saison prochaine, les matchs seront filmés pour que nous puissions analyser nos erreurs.
+Some players {would rather|rather} not watch themselves on screen, but the coach insists it will help.
+Certains joueurs préféreraient ne pas se voir à l'écran, mais l'entraîneur insiste sur le fait que ça aidera.
+Personally, I {am used to being|beused} criticised: my older brother has been doing it for fifteen years!
+Personnellement, j'ai l'habitude d'être critiqué : mon grand frère le fait depuis quinze ans !
+After all, losing a final is better than never {reaching|=atteindre} one.
+Après tout, perdre une finale vaut mieux que de ne jamais en atteindre une.
+? According to the narrator, why did the team lose the final? | They hadn't trained hard enough | The referee was unfair | They played with ten men | It was raining
+? What happened to the goalkeeper? | He was injured | He scored a goal | He was sent off | He missed the match
+? What does the coach do for a living? | He is a retired postman | He is a teacher | He is a professional footballer | He owns a garage
+? Why was the final the captain's last chance? | He is moving to Manchester for university | He is too old to play | He is joining another club | He has a new job
+? What will happen to the matches next season? | They will be filmed | They will be played on Sundays | They will be shown on TV | They will be cancelled
 
 ## La maison de famille | The Family House
 My grandparents' house {has been sold|passmod} after fifty years in the family.
@@ -29,6 +68,43 @@ But I {would rather|rather} keep my memories of Christmas in that big kitchen.
 Mais je préfère garder mes souvenirs de Noël dans cette grande cuisine.
 The new owners say the old barn {will be turned|passmod} into a holiday cottage.
 Les nouveaux propriétaires disent que la vieille grange sera transformée en gîte.
+¶
+House prices in the village {have been pushed up|passmod} by buyers from the city looking for second homes.
+Les prix de l'immobilier dans le village ont été tirés vers le haut par des citadins à la recherche de résidences secondaires.
+{Although|conc} this has benefited sellers like my grandparents, it has made life harder for young local families.
+Bien que cela ait profité aux vendeurs comme mes grands-parents, cela a compliqué la vie des jeunes familles du coin.
+My cousin, who works at the village school, {can't afford|=n'a pas les moyens} to live there any more.
+Mon cousin, qui travaille à l'école du village, n'a plus les moyens d'y habiter.
+He {is used to driving|beused} forty minutes each way, but he {does regret|emph} not being part of the community.
+Il a l'habitude de faire quarante minutes de route dans chaque sens, mais il regrette vraiment de ne pas faire partie de la communauté.
+¶
+Selling a family home is never just a {financial transaction|=transaction financière}; it is the end of a chapter.
+Vendre une maison de famille n'est jamais une simple transaction financière ; c'est la fin d'un chapitre.
+Before the sale, we spent a whole weekend {sorting through|=triant} fifty years of objects, letters and photographs.
+Avant la vente, nous avons passé tout un week-end à trier cinquante ans d'objets, de lettres et de photographies.
+In the attic, we found my grandfather's diaries, {which|rel} {had never been read|passmod} by anyone.
+Dans le grenier, nous avons trouvé les journaux intimes de mon grand-père, que personne n'avait jamais lus.
+They {have since been scanned|passmod} so that every member of the family can read them.
+Ils ont depuis été numérisés pour que chaque membre de la famille puisse les lire.
+{Although|conc} his handwriting is hard to read, the diaries describe village life in the 1960s in remarkable detail.
+Bien que son écriture soit difficile à lire, les carnets décrivent la vie du village dans les années 1960 avec une précision remarquable.
+I {do wish|emph} I had asked him more questions about his youth while he was still alive.
+Je regrette vraiment de ne pas lui avoir posé plus de questions sur sa jeunesse quand il était encore en vie.
+{If we hadn't emptied|if3} the attic, those notebooks {would have been thrown away|if3} by the new owners.
+Si nous n'avions pas vidé le grenier, ces carnets auraient été jetés par les nouveaux propriétaires.
+My grandmother {had the old kitchen table sent|caus} to her new flat, even though it barely fits.
+Ma grand-mère a fait envoyer la vieille table de cuisine dans son nouvel appartement, même si elle y rentre à peine.
+"I {would rather|rather} have less space than lose that table," she said firmly.
+« Je préfère avoir moins de place que perdre cette table », a-t-elle dit fermement.
+She {isn't used to living|beused} in a town yet, but she {does appreciate|emph} having the shops nearby.
+Elle n'a pas encore l'habitude de vivre en ville, mais elle apprécie vraiment d'avoir les commerces à proximité.
+For my part, I {had better|rather} get used to the idea that we will never spend Christmas there again.
+Quant à moi, je ferais mieux de m'habituer à l'idée que nous n'y passerons plus jamais Noël.
+? How long had the house been in the family? | Fifty years | Twenty years | A hundred years | Ten years
+? What did the family find in the attic? | The grandfather's diaries | Old toys | A painting | Money
+? What did the grandmother take to her new flat? | The old kitchen table | The piano | The garden furniture | The diaries
+? What will the old barn become? | A holiday cottage | A garage | A shop | A museum
+? Why can't the narrator's cousin live in the village any more? | He can't afford it | He doesn't like it | He works abroad | The school has closed
 
 ## Une nouvelle vie à Montréal | A New Life in Montreal
 When Inès moved to Montreal, she {wasn't used to living|beused} in such a cold climate.
@@ -45,6 +121,43 @@ Now she {is used to hearing|beused} expressions like "c'est plate" or "magasiner
 Maintenant, elle a l'habitude d'entendre des expressions comme « c'est plate » ou « magasiner ».
 {If she had stayed|if3} in Lyon, she {would never have discovered|if3} ice hockey!
 Si elle était restée à Lyon, elle n'aurait jamais découvert le hockey sur glace !
+¶
+Quebec actively recruits French-speaking professionals, especially in health care and engineering.
+Le Québec recrute activement des professionnels francophones, en particulier dans la santé et l'ingénierie.
+{Even though|conc} the process is long, thousands of French citizens move there every year.
+Bien que la procédure soit longue, des milliers de Français s'y installent chaque année.
+Many {have their qualifications assessed|caus} before leaving, to avoid unpleasant surprises on arrival.
+Beaucoup font évaluer leurs diplômes avant de partir, pour éviter les mauvaises surprises à l'arrivée.
+Some, however, {go back|=rentrent} after a few years, {defeated|=vaincus} by the winters or by homesickness.
+Certains, cependant, rentrent au bout de quelques années, vaincus par les hivers ou par le mal du pays.
+¶
+Montreal is the second-largest French-speaking city in the world, after Paris, according to most estimates.
+Montréal est la deuxième ville francophone du monde après Paris, selon la plupart des estimations.
+Yet English {is widely spoken|pass} downtown, and many people {switch|=passent} from one language to the other in mid-sentence.
+Pourtant, l'anglais est très parlé dans le centre-ville, et beaucoup de gens passent d'une langue à l'autre au milieu d'une phrase.
+Inès works for a video game studio, a sector which {has been encouraged|passmod} by generous tax credits.
+Inès travaille pour un studio de jeux vidéo, un secteur qui a été encouragé par de généreux crédits d'impôt.
+{Despite|conc} the long winters, she says the quality of life is better than in many European capitals.
+Malgré les longs hivers, elle dit que la qualité de vie est meilleure que dans beaucoup de capitales européennes.
+Rents are lower, and the city {is crossed by|=est traversée par} an underground network of corridors, shops and stations.
+Les loyers sont moins élevés, et la ville est traversée par un réseau souterrain de couloirs, de boutiques et de stations.
+In January, she can go from her flat to her office {without ever stepping outside|=sans jamais mettre le pied dehors}.
+En janvier, elle peut aller de son appartement à son bureau sans jamais mettre le pied dehors.
+She {had her French diploma recognised|caus} by the provincial authorities after six months of paperwork.
+Elle a fait reconnaître son diplôme français par les autorités de la province après six mois de démarches.
+Her parents {would rather|rather} she came home, but they {do admit|emph} that she seems happy.
+Ses parents préféreraient qu'elle rentre, mais ils reconnaissent bel et bien qu'elle a l'air heureuse.
+{If she had known|if3} how cold it would be, she {might have hesitated|if3}, she admits.
+Si elle avait su à quel point il ferait froid, elle aurait peut-être hésité, reconnaît-elle.
+Next year, she {is going to move|going} into a flat in a new {eco-district|=écoquartier} by the river.
+L'année prochaine, elle va emménager dans un appartement d'un nouvel écoquartier au bord du fleuve.
+Moving abroad, she says, teaches you as much about yourself as about the country.
+Partir à l'étranger, dit-elle, en apprend autant sur soi-même que sur le pays.
+? What wasn't Inès used to when she arrived? | Living in such a cold climate | Speaking French | Working in an office | Taking the metro
+? What is special about Montreal's city centre? | It has an underground network of corridors and shops | It has no cars | It is on an island in the sea | It has no winter
+? In which sector does Inès work? | Video games | Health care | Banking | Tourism
+? What would she never have discovered if she had stayed in Lyon? | Ice hockey | Skiing | Video games | The French language
+? What does Quebec actively recruit? | French-speaking professionals | Hockey players | Tourists | Students only
 
 ## Le coiffeur | At the Hairdresser's
 Last Friday, I finally {had my hair cut|caus} short, as I had been planning for months.
@@ -61,6 +174,43 @@ Quand j'ai vu le résultat, j'ai bel et bien été un peu choquée.
 Malgré mes craintes, tous mes amis ont dit que ça m'allait bien.
 Next month, I'm going to {get my ears pierced|caus}, but don't tell my father!
 Le mois prochain, je vais me faire percer les oreilles, mais ne le dis pas à mon père !
+¶
+Haircuts have always said something about the {era|=époque} we live in, from the bob of the 1920s to the punk styles of the 1970s.
+Les coupes de cheveux ont toujours dit quelque chose de l'époque, du carré des années 1920 aux coiffures punk des années 1970.
+When women first cut their hair short a century ago, many families {did consider|emph} it a scandal.
+Quand les femmes se sont coupé les cheveux court pour la première fois il y a un siècle, beaucoup de familles ont vraiment considéré cela comme un scandale.
+Today, short hair is rarely {seen as|=perçu comme} a statement, but parents still sometimes react strongly.
+Aujourd'hui, les cheveux courts sont rarement perçus comme une prise de position, mais les parents réagissent encore parfois vivement.
+{If my grandmother had done|if3} the same at my age, her father {would have been|if3} furious, she told me.
+Si ma grand-mère avait fait la même chose à mon âge, son père aurait été furieux, m'a-t-elle dit.
+¶
+Hairdressing is one of the few {trades|=métiers} that cannot easily be replaced by machines or done online.
+La coiffure est l'un des rares métiers qui ne peuvent pas facilement être remplacés par des machines ou exercés en ligne.
+My hairdresser told me that most of his customers {have been coming|ppc} to him for more than twenty years.
+Mon coiffeur m'a dit que la plupart de ses clients viennent chez lui depuis plus de vingt ans.
+For many of them, especially older people {who|rel} live alone, the appointment is also a social event.
+Pour beaucoup d'entre eux, surtout les personnes âgées qui vivent seules, le rendez-vous est aussi un moment de vie sociale.
+"People tell me things they {would never tell|if2} their families," he said with a wink.
+« Les gens me racontent des choses qu'ils ne diraient jamais à leur famille », m'a-t-il dit avec un clin d'œil.
+{Although|conc} the salon looks old-fashioned, it {was completely redecorated|pass} last year.
+Bien que le salon ait un air démodé, il a été entièrement refait l'année dernière.
+Prices {have been increased|passmod} slightly because of the rising cost of energy.
+Les prix ont été légèrement augmentés à cause de la hausse du coût de l'énergie.
+He {does worry|emph} about the future, as fewer young people {are being trained|passmod} in the profession.
+Il s'inquiète vraiment pour l'avenir, car de moins en moins de jeunes sont formés au métier.
+{If he hadn't found|if3} an apprentice last year, he {would have had to close|if3} on Saturdays.
+S'il n'avait pas trouvé d'apprenti l'an dernier, il aurait dû fermer le samedi.
+As for me, I {have got used to washing|beused} my short hair in two minutes in the morning.
+Quant à moi, je me suis habituée à laver mes cheveux courts en deux minutes le matin.
+My father, who {had sworn|plup} he wouldn't say anything, finally admitted that it suited me.
+Mon père, qui avait juré qu'il ne dirait rien, a fini par admettre que ça m'allait bien.
+Next time, I {would rather|rather} {go for|=opter pour} something a little less dramatic.
+La prochaine fois, je préférerais opter pour quelque chose d'un peu moins spectaculaire.
+? What did the narrator have done last Friday? | Her hair cut short | Her ears pierced | Her hair dyed | Her nails painted
+? How long had the hairdresser been cutting hair? | Thirty years | Ten years | Five years | Fifty years
+? What will the narrator have done next month? | Her ears pierced | Her hair cut again | A tattoo | Her teeth whitened
+? Why is the hairdresser's appointment important for some older customers? | It is also a social event | It is cheaper for them | They have nothing else to do | Their families insist
+? Why does the hairdresser worry about the future? | Fewer young people are being trained | Prices are too low | Machines will replace him | Customers are moving away
 
 ## Le musée en travaux | The Museum Under Repair
 The city museum {is being renovated|passmod} and {will be reopened|passmod} next spring.
@@ -77,6 +227,43 @@ Le maire a bel et bien promis que l'entrée resterait gratuite pour les étudian
 Si les travaux avaient commencé plus tôt, le musée aurait rouvert pour l'été.
 Meanwhile, some paintings {can be seen|passmod} in a temporary exhibition at the town hall.
 En attendant, certains tableaux sont visibles dans une exposition temporaire à la mairie.
+¶
+Regional museums across Britain {have been hit|passmod} hard by cuts to local government budgets.
+Partout en Grande-Bretagne, les musées régionaux ont été durement touchés par les coupes dans les budgets des collectivités.
+Some have reduced their opening hours, while others {have been forced|passmod} to sell works to survive.
+Certains ont réduit leurs horaires d'ouverture, tandis que d'autres ont été contraints de vendre des œuvres pour survivre.
+{Although|conc} such sales are controversial, they {do provide|emph} money for repairs.
+Bien que ces ventes soient controversées, elles rapportent bel et bien de l'argent pour les réparations.
+Our museum {would rather|rather} rely on donations and on a new café, which will open with the galleries.
+Notre musée préfère compter sur les dons et sur un nouveau café, qui ouvrira en même temps que les galeries.
+¶
+The museum's building, a former {textile|=textile} exchange, {was designed|pass} in 1874 by a local architect.
+Le bâtiment du musée, une ancienne bourse du textile, a été conçu en 1874 par un architecte de la ville.
+For decades, the roof {had been leaking|plup} onto the upper galleries, damaging several paintings.
+Pendant des décennies, le toit avait laissé passer l'eau dans les galeries supérieures, abîmant plusieurs tableaux.
+The renovation, {which|rel} {is being paid|passmod} for partly by a national lottery fund, will cost twelve million pounds.
+La rénovation, financée en partie par un fonds de la loterie nationale, coûtera douze millions de livres.
+Critics argue that the money {would be better spent|if2} on schools or hospitals.
+Les détracteurs estiment que cet argent serait mieux dépensé pour les écoles ou les hôpitaux.
+Supporters reply that a city without culture {loses its soul|=perd son âme}, and its tourists.
+Les partisans répondent qu'une ville sans culture perd son âme, et ses touristes.
+The project {does include|emph} a new education centre, where workshops {will be offered|passmod} free of charge to schools.
+Le projet comprend bel et bien un nouveau centre pédagogique, où des ateliers seront proposés gratuitement aux écoles.
+{Despite|conc} the delays, the workers have discovered something unexpected: a forgotten mural behind a wall.
+Malgré les retards, les ouvriers ont découvert quelque chose d'inattendu : une peinture murale oubliée derrière une cloison.
+Experts {had it photographed|caus} and examined before deciding whether it could be saved.
+Les experts l'ont fait photographier et examiner avant de décider si elle pouvait être sauvée.
+{If the wall hadn't been removed|if3}, the mural {would have stayed|if3} hidden for another century.
+Si la cloison n'avait pas été retirée, la peinture serait restée cachée un siècle de plus.
+It {is now being restored|passmod} and will become the centrepiece of the new entrance hall.
+Elle est en cours de restauration et deviendra la pièce maîtresse du nouveau hall d'entrée.
+Visitors {had better|rather} book early: the reopening weekend is expected to be very busy.
+Les visiteurs feraient bien de réserver tôt : le week-end de réouverture s'annonce très chargé.
+? When will the museum reopen? | Next spring | Next summer | In two years | Next month
+? How many paintings have been moved to a safe place? | More than two thousand | About two hundred | Twelve | Twenty thousand
+? How much will the renovation cost? | Twelve million pounds | Two million pounds | A hundred million pounds | One million pounds
+? What did the workers discover behind a wall? | A forgotten mural | A hidden treasure | An old painting by a famous artist | A secret room
+? How do many regional museums try to survive budget cuts? | Some sell works of art | They close in winter | They charge very high prices | They become hotels
 
 ## L'examen du permis | The Driving Test
 Tom failed his driving test for the second time last week, {even though|conc} he had practised a lot.
@@ -93,6 +280,43 @@ His car {is being checked|passmod} at the garage before the next test.
 Sa voiture est en cours de révision au garage avant le prochain examen.
 He {would rather|rather} take the bus than ask his sister for a lift again!
 Il préfère prendre le bus plutôt que de redemander à sa sœur de le conduire !
+¶
+Young drivers are statistically far more likely to have an accident in their first year on the road.
+Statistiquement, les jeunes conducteurs ont beaucoup plus de risques d'avoir un accident pendant leur première année au volant.
+That is why some countries {make new drivers display|make} a special sign on their cars.
+C'est pourquoi certains pays obligent les nouveaux conducteurs à afficher un signe spécial sur leur voiture.
+In France it is a red "A"; in Britain, learners {have to show|haveto} a red "L" until they pass.
+En France, c'est un « A » rouge ; en Grande-Bretagne, les apprentis doivent afficher un « L » rouge jusqu'à leur réussite.
+Insurance for young drivers is so expensive that many {would rather|rather} wait a few years before buying a car.
+L'assurance des jeunes conducteurs est si chère que beaucoup préfèrent attendre quelques années avant d'acheter une voiture.
+¶
+In Britain, fewer than half of candidates pass the practical driving test {at the first attempt|=du premier coup}.
+En Grande-Bretagne, moins de la moitié des candidats réussissent l'épreuve pratique du permis du premier coup.
+{Waiting lists|=listes d'attente} are so long in some areas that learners {have to book|haveto} months in advance.
+Les listes d'attente sont si longues dans certaines régions que les élèves doivent réserver des mois à l'avance.
+Some {have their tests booked|caus} by agencies {which|rel} resell the slots at a much higher price.
+Certains font réserver leur examen par des agences qui revendent les créneaux beaucoup plus cher.
+The government {has been criticised|passmod} for failing to recruit enough examiners.
+Le gouvernement a été critiqué parce qu'il n'a pas recruté assez d'examinateurs.
+For young people in the countryside, a licence is not a luxury but a {necessity|=nécessité}.
+Pour les jeunes à la campagne, le permis n'est pas un luxe mais une nécessité.
+Without it, Tom {can't get|can} to the college {where|whose} he wants to study engineering.
+Sans lui, Tom ne peut pas se rendre au lycée où il veut étudier l'ingénierie.
+{Although|conc} buses exist, there are only two a day, and none on Sundays.
+Bien qu'il existe des bus, il n'y en a que deux par jour, et aucun le dimanche.
+His instructor {does believe|emph} he will pass next time, as long as he stays calm.
+Son moniteur croit vraiment qu'il réussira la prochaine fois, à condition qu'il reste calme.
+{If Tom had practised|if3} more on busy roads, he {wouldn't have panicked|if3} at the roundabout.
+Si Tom s'était davantage entraîné sur des routes chargées, il n'aurait pas paniqué au rond-point.
+He {would rather|rather} not talk about the roundabout, to be honest.
+Il préfère ne pas parler du rond-point, à vrai dire.
+His third test {will be taken|passmod} in March, and his whole family has promised not to mention it.
+Il passera son troisième examen en mars, et toute sa famille a promis de ne pas en parler.
+? How many times has Tom failed his driving test? | Twice | Once | Three times | Five times
+? What mistake did Tom make? | He didn't check his mirror before turning left | He drove too fast | He forgot his licence | He hit another car
+? Why isn't Tom used to heavy traffic? | He lives in the countryside | He has never driven before | He only drives at night | He lives abroad
+? Why is a driving licence important for young people in the countryside? | There are very few buses | It is required for school | It is cheap | Their parents insist
+? What do learner drivers have to show in Britain? | A red "L" | A red "A" | A green "L" | A yellow sign
 
 ## La découverte du pharaon | The Pharaoh's Discovery
 In 1922, the tomb of Tutankhamun {was discovered|pass} by Howard Carter.
@@ -109,6 +333,41 @@ The famous golden mask {cannot be taken|passmod} out of Egypt.
 Le célèbre masque d'or ne peut pas sortir d'Égypte.
 Carter {did see|emph} "wonderful things", as he famously said.
 Carter a bel et bien vu des « choses merveilleuses », comme il l'a dit dans une phrase célèbre.
+¶
+Carter's methods were remarkably careful for his time: every object {was photographed|pass} and numbered before being moved.
+Les méthodes de Carter étaient remarquablement rigoureuses pour l'époque : chaque objet était photographié et numéroté avant d'être déplacé.
+It took him almost ten years to {empty|=vider} the tomb completely.
+Il lui a fallu près de dix ans pour vider entièrement le tombeau.
+{Although|conc} he became famous, he never received an official honour from the British government.
+Bien qu'il soit devenu célèbre, il n'a jamais reçu de distinction officielle du gouvernement britannique.
+{If he had been|if3} a wealthy aristocrat rather than the son of an artist, historians say, he {might have been treated|if3} differently.
+S'il avait été un riche aristocrate plutôt que le fils d'un artiste, disent les historiens, il aurait peut-être été traité autrement.
+¶
+The discovery {caused a sensation|=a fait sensation} around the world and launched a craze for all things Egyptian.
+La découverte a fait sensation dans le monde entier et a lancé une mode pour tout ce qui était égyptien.
+When Lord Carnarvon died a few months later, newspapers spoke of a "{curse|=malédiction}" on those who had opened the tomb.
+Quand Lord Carnarvon est mort quelques mois plus tard, les journaux ont parlé d'une « malédiction » frappant ceux qui avaient ouvert le tombeau.
+In reality, he {had been bitten|plup} by a mosquito and the bite became infected.
+En réalité, il avait été piqué par un moustique et la piqûre s'était infectée.
+Carter himself lived for another sixteen years, {which|rel} rather undermines the theory.
+Carter lui-même a vécu encore seize ans, ce qui affaiblit plutôt la théorie.
+{Even though|conc} Tutankhamun was a minor king who died young, he is now the most famous pharaoh of all.
+Bien que Toutânkhamon ait été un roi mineur mort jeune, il est aujourd'hui le plus célèbre de tous les pharaons.
+His tomb {had been spared|plup} by robbers because it {was hidden|pass} under the rubble of a later tomb.
+Son tombeau avait été épargné par les pilleurs parce qu'il était caché sous les gravats d'un tombeau plus récent.
+{If it had been discovered|if3} earlier, its treasures {would probably have been scattered|if3} across Europe.
+S'il avait été découvert plus tôt, ses trésors auraient probablement été dispersés dans toute l'Europe.
+Today, Egypt {does insist|emph} that major finds remain in the country.
+Aujourd'hui, l'Égypte tient vraiment à ce que les grandes découvertes restent dans le pays.
+Most of the objects {have been moved|passmod} to the new Grand Egyptian Museum, near the pyramids of Giza.
+La plupart des objets ont été transférés au nouveau Grand Musée égyptien, près des pyramides de Gizeh.
+Visitors {had better|rather} plan a whole day: the collection is enormous.
+Les visiteurs feraient mieux de prévoir une journée entière : la collection est immense.
+? Who discovered Tutankhamun's tomb? | Howard Carter | Lord Carnarvon | A group of robbers | The Egyptian government
+? In which year was the tomb discovered? | 1922 | 1876 | 1923 | 1914
+? What really killed Lord Carnarvon? | An infected mosquito bite | The curse | A car accident | Old age
+? Why had the tomb been spared by robbers? | It was hidden under the rubble of a later tomb | It was guarded | It was too deep | It was empty
+? Where are most of the objects now? | In the Grand Egyptian Museum | In the British Museum | In Lord Carnarvon's house | Still in the tomb
 
 ## Le petit boulot | The Summer Job
 Last summer, I worked in a café on the seafront, {although|conc} I had never served customers before.
@@ -125,6 +384,41 @@ My savings {will be used|passmod} to pay for my driving lessons.
 Mes économies serviront à payer mes leçons de conduite.
 Next year, I{'d rather|rather} find a job in a bookshop.
 L'année prochaine, je préférerais trouver un travail dans une librairie.
+¶
+Summer jobs teach things that no classroom can, from punctuality to {teamwork|=travail d'équipe}.
+Les petits boulots d'été enseignent des choses qu'aucune salle de classe ne peut apprendre, de la ponctualité au travail d'équipe.
+Employers often say they {would rather|rather} hire a graduate with work experience than one with perfect marks.
+Les employeurs disent souvent qu'ils préfèrent embaucher un diplômé ayant de l'expérience plutôt qu'un diplômé aux notes parfaites.
+{Although|conc} fewer teenagers work today than in the 1990s, the habit {is being revived|passmod} by rising living costs.
+Bien que moins d'adolescents travaillent aujourd'hui que dans les années 1990, cette habitude est relancée par la hausse du coût de la vie.
+My parents {did warn|emph} me that I would be tired, but nobody warned me about the seagulls stealing chips from the plates!
+Mes parents m'avaient bien prévenue que je serais fatiguée, mais personne ne m'avait parlé des mouettes qui volent les frites dans les assiettes !
+¶
+Seasonal work is how many British teenagers {earn their first wages|=gagnent leur premier salaire}.
+Le travail saisonnier est la façon dont beaucoup d'adolescents britanniques gagnent leur premier salaire.
+In seaside towns, cafés and hotels {rely on|=comptent sur} students to cope with the summer rush.
+Dans les villes balnéaires, les cafés et les hôtels comptent sur les étudiants pour faire face à l'afflux de l'été.
+I was paid the minimum wage for my age, {which|rel} {has been raised|passmod} several times in recent years.
+J'étais payée au salaire minimum pour mon âge, qui a été relevé plusieurs fois ces dernières années.
+{Although|conc} the hours were long, the tips {did make|emph} a real difference by the end of August.
+Bien que les journées soient longues, les pourboires ont vraiment fait la différence à la fin du mois d'août.
+I learnt how to {deal with|=gérer} difficult customers without losing my temper.
+J'ai appris à gérer les clients difficiles sans m'énerver.
+One man complained that his tea {had been served|plup} too hot, then too cold.
+Un homme s'est plaint que son thé avait été servi trop chaud, puis trop froid.
+My manager {had me apologise|caus} twice, although it clearly wasn't my fault.
+Mon gérant m'a fait m'excuser deux fois, alors que ce n'était clairement pas ma faute.
+{If I hadn't needed|if3} the money, I {would have walked out|if3} that day!
+Si je n'avais pas eu besoin de l'argent, je serais partie ce jour-là !
+Now I {am used to smiling|beused} even when I don't feel like it, a useful skill for job interviews.
+Maintenant, j'ai l'habitude de sourire même quand je n'en ai pas envie, une compétence utile pour les entretiens d'embauche.
+I {would rather|rather} work in a bookshop next year, but at least I know I can survive a summer rush.
+Je préférerais travailler dans une librairie l'an prochain, mais au moins je sais que je peux survivre au rush de l'été.
+? Where did the narrator work last summer? | In a café on the seafront | In a bookshop | In a hotel | In a supermarket
+? What did the manager make her do every evening? | Clean the terrace | Count the money | Cook | Close the shop
+? What will her savings pay for? | Driving lessons | A holiday | University | A new phone
+? What were stealing chips from the plates? | Seagulls | Children | Dogs | Tourists
+? Where would she rather work next year? | In a bookshop | In the same café | In an office | In a hotel
 
 ## L'appartement à partager | The Shared Flat
 When I started university, I {got used to sharing|beused} a kitchen with four people.
@@ -141,6 +435,41 @@ I {did clean|emph} it, but only on Thursday night!
 Je l'ai bel et bien nettoyé, mais seulement le jeudi soir !
 {If I had lived|if3} alone, I {would have missed|if3} all those late-night conversations.
 Si j'avais vécu seul, j'aurais manqué toutes ces conversations tard le soir.
+¶
+Sharing a flat is no longer just a student experience: many young professionals {are used to living|beused} with strangers well into their thirties.
+La colocation n'est plus seulement une expérience étudiante : beaucoup de jeunes actifs ont l'habitude de vivre avec des inconnus bien après trente ans.
+Online platforms {have been created|passmod} to match flatmates according to their habits and personalities.
+Des plateformes en ligne ont été créées pour associer les colocataires selon leurs habitudes et leur personnalité.
+{Despite|conc} the algorithms, conflicts over noise and cleaning remain {inevitable|=inévitables}.
+Malgré les algorithmes, les conflits à propos du bruit et du ménage restent inévitables.
+Our rota {did help|emph}, but the real solution was a weekly dinner where problems were discussed calmly.
+Notre planning a vraiment aidé, mais la vraie solution a été un dîner hebdomadaire où les problèmes étaient discutés calmement.
+¶
+For many students, sharing a flat is the only way to {cope with|=faire face à} soaring rents.
+Pour beaucoup d'étudiants, la colocation est le seul moyen de faire face à l'envolée des loyers.
+In some university cities, a single room now costs more than half of a student loan.
+Dans certaines villes universitaires, une simple chambre coûte maintenant plus de la moitié d'un prêt étudiant.
+Our landlord, {who|rel} owns several houses in the street, rarely answers his phone.
+Notre propriétaire, qui possède plusieurs maisons dans la rue, répond rarement au téléphone.
+When the heating broke down in January, it {wasn't repaired|pass} for two weeks.
+Quand le chauffage est tombé en panne en janvier, il n'a pas été réparé pendant deux semaines.
+We {had a formal complaint written|caus} by the student union's housing adviser.
+Nous avons fait rédiger une plainte officielle par la conseillère logement du syndicat étudiant.
+{Since then|=Depuis}, repairs {have been carried out|passmod} much more quickly.
+Depuis, les réparations sont effectuées beaucoup plus rapidement.
+{Despite|conc} these problems, living together taught us to {compromise|=faire des compromis}.
+Malgré ces problèmes, vivre ensemble nous a appris à faire des compromis.
+We {did argue|emph} about music, noise and dirty pans, but we always talked things through.
+Nous nous sommes bel et bien disputés à propos de la musique, du bruit et des casseroles sales, mais nous avons toujours fini par en parler.
+{If I had chosen|if3} a room in a hall of residence, I {wouldn't have met|if3} my best friends.
+Si j'avais choisi une chambre en résidence universitaire, je n'aurais pas rencontré mes meilleurs amis.
+Next year, I {would rather|rather} rent a smaller flat with just one of them.
+L'année prochaine, je préférerais louer un plus petit appartement avec un seul d'entre eux.
+? How many people shared the kitchen? | Four other people | Two | Ten | Nobody
+? What was a constant problem? | The washing-up | The noise | The rent | The heating
+? What did the landlord install? | A dishwasher | A new oven | Central heating | A washing machine
+? What happened when the heating broke down? | It wasn't repaired for two weeks | It was repaired the same day | The students moved out | The landlord paid a hotel
+? What helped the flatmates solve their problems? | A weekly dinner | A new rota every day | An app | Leaving notes
 
 ## La vieille voiture | The Old Car
 My father has had the same car for twenty years and he {would rather|rather} not change it.
@@ -157,3 +486,38 @@ But my father {is used to driving|beused} with a gearbox and refuses to give it 
 Mais mon père a l'habitude de conduire avec une boîte de vitesses et refuse d'y renoncer.
 {If he had sold|if3} it ten years ago, he {would have got|if3} a good price.
 S'il l'avait vendue il y a dix ans, il en aurait obtenu un bon prix.
+¶
+Car ownership among young people has fallen in many cities, where public transport and car-sharing are easy to use.
+La possession d'une voiture chez les jeunes a baissé dans beaucoup de villes, où les transports publics et l'autopartage sont faciles à utiliser.
+For my father's generation, a car {was seen as|pass} a symbol of freedom and success.
+Pour la génération de mon père, la voiture était vue comme un symbole de liberté et de réussite.
+{Although|conc} he {does understand|emph} why I don't want one, he finds it hard to accept.
+Bien qu'il comprenne vraiment pourquoi je n'en veux pas, il a du mal à l'accepter.
+{If I had grown up|if3} in the countryside like him, I {would probably have felt|if3} the same.
+Si j'avais grandi à la campagne comme lui, j'aurais probablement ressenti la même chose.
+¶
+In Britain, cars over three years old {must be tested|passmod} every year to check that they are safe.
+En Grande-Bretagne, les voitures de plus de trois ans doivent passer un contrôle chaque année pour vérifier qu'elles sont sûres.
+My father's car has passed this test nineteen times, {which|rel} he considers a personal achievement.
+La voiture de mon père a réussi ce contrôle dix-neuf fois, ce qu'il considère comme une réussite personnelle.
+{Although|conc} it uses more petrol than modern models, he argues that building a new car also pollutes.
+Bien qu'elle consomme plus d'essence que les modèles récents, il fait valoir que fabriquer une voiture neuve pollue aussi.
+He {does have|emph} a point: manufacturing a car produces several tonnes of carbon dioxide.
+Il n'a pas tort : la fabrication d'une voiture produit plusieurs tonnes de dioxyde de carbone.
+But in many city centres, older cars {are now being charged|passmod} a daily fee to enter.
+Mais dans beaucoup de centres-villes, les voitures anciennes doivent désormais payer une taxe quotidienne pour entrer.
+This means my father {has to leave|haveto} his car outside town when he goes shopping.
+Cela signifie que mon père doit laisser sa voiture à l'extérieur de la ville quand il va faire des courses.
+My mother {would rather|rather} he took the train, which is faster anyway.
+Ma mère préférerait qu'il prenne le train, qui est de toute façon plus rapide.
+{If the car had broken down|if3} last winter, he {would have had to|if3} replace it.
+Si la voiture était tombée en panne l'hiver dernier, il aurait dû la remplacer.
+Instead, it {was given|pass} a new set of tyres and another year of life.
+Au lieu de cela, elle a eu droit à de nouveaux pneus et à une année de vie supplémentaire.
+I suspect that, one day, it {will be sold|passmod} to a collector rather than a scrapyard.
+Je soupçonne qu'un jour elle sera vendue à un collectionneur plutôt qu'à une casse.
+? How long has the father had the same car? | Twenty years | Ten years | Nineteen months | Five years
+? What did he have fitted last month? | A new radio | New seats | An electric engine | Air conditioning
+? What does the mother think? | It's time to buy an electric car | The car is perfect | They should sell it to a collector | They should buy a bigger car
+? What does the father argue? | Building a new car also pollutes | Electric cars are dangerous | Old cars are faster | Petrol is cheap
+? What do older cars have to pay to enter many city centres? | A daily fee | Nothing | A yearly tax | A fine every time
