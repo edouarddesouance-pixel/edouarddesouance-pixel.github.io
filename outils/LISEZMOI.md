@@ -8,7 +8,7 @@ L'artefact Claude qui a servi à le créer n'est plus utilisé : ne plus y copie
 1. Modifier directement les fichiers : `index.html` (page d'accueil du Club), `apps/*.html` (les applis), `club.js` (script commun), `parents.html` (suivi).
 2. Régénérer le cache hors ligne : `python3 outils/construire.py .`
    Sans cette étape, la tablette ne voit pas qu'une nouvelle version existe.
-3. Tester : `python3 outils/tests/test_site.py` (90 contrôles, 3 minutes environ). Ne publier que si tout passe.
+3. Tester : `python3 outils/tests/test_site.py` (92 contrôles, 3 minutes environ). Ne publier que si tout passe.
 4. Pousser sur `main`. GitHub relance les tests ; la tablette reçoit la nouvelle version à l'ouverture suivante.
 
 ## Ajouter une appli
@@ -56,7 +56,11 @@ Dans la phrase anglaise, un point de grammaire se balise `{mots|code}`, par exem
 Les codes, leur famille de couleur, leur classe et leur explication sont dans `outils/anglais/grammaire.txt`.
 En terminale, le titre peut porter un chapeau : `## Titre français | English title | Standfirst`.
 Une ligne `¶` ouvre un nouveau paragraphe ; `{mot|=traduction}` souligne un mot de vocabulaire en pointillés, avec sa traduction.
-Chaque texte se termine par 5 questions de compréhension, une par ligne : `? Question | bonne réponse | fausse | fausse | fausse` (les réponses sont mélangées dans l'appli).
 
-1. Construire : `python3 outils/anglais/construire.py` (écrit `apps/anglais-textes.js` ; signale un code inconnu, une traduction manquante, un point utilisé avant sa classe ou un texte sans ses 5 questions, et affiche la longueur moyenne des textes par classe).
+Les tests sont dans `outils/anglais/questions/6e.txt` … `tle.txt` : une ligne `## English title`, puis 15 questions, une par ligne, qui commencent par leur catégorie :
+4 `c` (compréhension), 2 `t` (temps), 2 `e` (verbe à écrire), 4 `g` (voix et grammaire), 3 `v` (vocabulaire).
+- `c`, `t`, `g`, `v` : `c Question | bonne réponse | fausse | fausse | fausse | explication en français` (les réponses sont mélangées dans l'appli) ;
+- `e` : `e Phrase avec ____ (verbe) | réponse / autre réponse acceptée | explication`. Majuscules, ponctuation et contractions en n't, 've, 'll, 're sont ignorées ; écrire les autres variantes ('s, 'm, 'd).
+
+1. Construire : `python3 outils/anglais/construire.py` (écrit `apps/anglais-textes.js` ; signale un code inconnu, une traduction manquante, un point utilisé avant sa classe ou un texte sans ses 15 questions, et affiche la longueur moyenne des textes par classe).
 2. Reprendre « Modifier le site » à l'étape 2.

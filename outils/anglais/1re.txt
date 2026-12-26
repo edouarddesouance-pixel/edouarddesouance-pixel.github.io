@@ -47,11 +47,6 @@ Personally, I {am used to being|beused} criticised: my older brother has been do
 Personnellement, j'ai l'habitude d'être critiqué : mon grand frère le fait depuis quinze ans !
 After all, losing a final is better than never {reaching|=atteindre} one.
 Après tout, perdre une finale vaut mieux que de ne jamais en atteindre une.
-? According to the narrator, why did the team lose the final? | They hadn't trained hard enough | The referee was unfair | They played with ten men | It was raining
-? What happened to the goalkeeper? | He was injured | He scored a goal | He was sent off | He missed the match
-? What does the coach do for a living? | He is a retired postman | He is a teacher | He is a professional footballer | He owns a garage
-? Why was the final the captain's last chance? | He is moving to Manchester for university | He is too old to play | He is joining another club | He has a new job
-? What will happen to the matches next season? | They will be filmed | They will be played on Sundays | They will be shown on TV | They will be cancelled
 
 ## La maison de famille | The Family House
 My grandparents' house {has been sold|passmod} after fifty years in the family.
@@ -100,11 +95,6 @@ She {isn't used to living|beused} in a town yet, but she {does appreciate|emph} 
 Elle n'a pas encore l'habitude de vivre en ville, mais elle apprécie vraiment d'avoir les commerces à proximité.
 For my part, I {had better|rather} get used to the idea that we will never spend Christmas there again.
 Quant à moi, je ferais mieux de m'habituer à l'idée que nous n'y passerons plus jamais Noël.
-? How long had the house been in the family? | Fifty years | Twenty years | A hundred years | Ten years
-? What did the family find in the attic? | The grandfather's diaries | Old toys | A painting | Money
-? What did the grandmother take to her new flat? | The old kitchen table | The piano | The garden furniture | The diaries
-? What will the old barn become? | A holiday cottage | A garage | A shop | A museum
-? Why can't the narrator's cousin live in the village any more? | He can't afford it | He doesn't like it | He works abroad | The school has closed
 
 ## Une nouvelle vie à Montréal | A New Life in Montreal
 When Inès moved to Montreal, she {wasn't used to living|beused} in such a cold climate.
@@ -153,11 +143,6 @@ Next year, she {is going to move|going} into a flat in a new {eco-district|=éco
 L'année prochaine, elle va emménager dans un appartement d'un nouvel écoquartier au bord du fleuve.
 Moving abroad, she says, teaches you as much about yourself as about the country.
 Partir à l'étranger, dit-elle, en apprend autant sur soi-même que sur le pays.
-? What wasn't Inès used to when she arrived? | Living in such a cold climate | Speaking French | Working in an office | Taking the metro
-? What is special about Montreal's city centre? | It has an underground network of corridors and shops | It has no cars | It is on an island in the sea | It has no winter
-? In which sector does Inès work? | Video games | Health care | Banking | Tourism
-? What would she never have discovered if she had stayed in Lyon? | Ice hockey | Skiing | Video games | The French language
-? What does Quebec actively recruit? | French-speaking professionals | Hockey players | Tourists | Students only
 
 ## Le coiffeur | At the Hairdresser's
 Last Friday, I finally {had my hair cut|caus} short, as I had been planning for months.
@@ -206,11 +191,6 @@ My father, who {had sworn|plup} he wouldn't say anything, finally admitted that 
 Mon père, qui avait juré qu'il ne dirait rien, a fini par admettre que ça m'allait bien.
 Next time, I {would rather|rather} {go for|=opter pour} something a little less dramatic.
 La prochaine fois, je préférerais opter pour quelque chose d'un peu moins spectaculaire.
-? What did the narrator have done last Friday? | Her hair cut short | Her ears pierced | Her hair dyed | Her nails painted
-? How long had the hairdresser been cutting hair? | Thirty years | Ten years | Five years | Fifty years
-? What will the narrator have done next month? | Her ears pierced | Her hair cut again | A tattoo | Her teeth whitened
-? Why is the hairdresser's appointment important for some older customers? | It is also a social event | It is cheaper for them | They have nothing else to do | Their families insist
-? Why does the hairdresser worry about the future? | Fewer young people are being trained | Prices are too low | Machines will replace him | Customers are moving away
 
 ## Le musée en travaux | The Museum Under Repair
 The city museum {is being renovated|passmod} and {will be reopened|passmod} next spring.
@@ -259,11 +239,6 @@ It {is now being restored|passmod} and will become the centrepiece of the new en
 Elle est en cours de restauration et deviendra la pièce maîtresse du nouveau hall d'entrée.
 Visitors {had better|rather} book early: the reopening weekend is expected to be very busy.
 Les visiteurs feraient bien de réserver tôt : le week-end de réouverture s'annonce très chargé.
-? When will the museum reopen? | Next spring | Next summer | In two years | Next month
-? How many paintings have been moved to a safe place? | More than two thousand | About two hundred | Twelve | Twenty thousand
-? How much will the renovation cost? | Twelve million pounds | Two million pounds | A hundred million pounds | One million pounds
-? What did the workers discover behind a wall? | A forgotten mural | A hidden treasure | An old painting by a famous artist | A secret room
-? How do many regional museums try to survive budget cuts? | Some sell works of art | They close in winter | They charge very high prices | They become hotels
 
 ## L'examen du permis | The Driving Test
 Tom failed his driving test for the second time last week, {even though|conc} he had practised a lot.
@@ -312,11 +287,6 @@ He {would rather|rather} not talk about the roundabout, to be honest.
 Il préfère ne pas parler du rond-point, à vrai dire.
 His third test {will be taken|passmod} in March, and his whole family has promised not to mention it.
 Il passera son troisième examen en mars, et toute sa famille a promis de ne pas en parler.
-? How many times has Tom failed his driving test? | Twice | Once | Three times | Five times
-? What mistake did Tom make? | He didn't check his mirror before turning left | He drove too fast | He forgot his licence | He hit another car
-? Why isn't Tom used to heavy traffic? | He lives in the countryside | He has never driven before | He only drives at night | He lives abroad
-? Why is a driving licence important for young people in the countryside? | There are very few buses | It is required for school | It is cheap | Their parents insist
-? What do learner drivers have to show in Britain? | A red "L" | A red "A" | A green "L" | A yellow sign
 
 ## La découverte du pharaon | The Pharaoh's Discovery
 In 1922, the tomb of Tutankhamun {was discovered|pass} by Howard Carter.
@@ -363,11 +333,6 @@ Most of the objects {have been moved|passmod} to the new Grand Egyptian Museum, 
 La plupart des objets ont été transférés au nouveau Grand Musée égyptien, près des pyramides de Gizeh.
 Visitors {had better|rather} plan a whole day: the collection is enormous.
 Les visiteurs feraient mieux de prévoir une journée entière : la collection est immense.
-? Who discovered Tutankhamun's tomb? | Howard Carter | Lord Carnarvon | A group of robbers | The Egyptian government
-? In which year was the tomb discovered? | 1922 | 1876 | 1923 | 1914
-? What really killed Lord Carnarvon? | An infected mosquito bite | The curse | A car accident | Old age
-? Why had the tomb been spared by robbers? | It was hidden under the rubble of a later tomb | It was guarded | It was too deep | It was empty
-? Where are most of the objects now? | In the Grand Egyptian Museum | In the British Museum | In Lord Carnarvon's house | Still in the tomb
 
 ## Le petit boulot | The Summer Job
 Last summer, I worked in a café on the seafront, {although|conc} I had never served customers before.
@@ -414,11 +379,6 @@ Now I {am used to smiling|beused} even when I don't feel like it, a useful skill
 Maintenant, j'ai l'habitude de sourire même quand je n'en ai pas envie, une compétence utile pour les entretiens d'embauche.
 I {would rather|rather} work in a bookshop next year, but at least I know I can survive a summer rush.
 Je préférerais travailler dans une librairie l'an prochain, mais au moins je sais que je peux survivre au rush de l'été.
-? Where did the narrator work last summer? | In a café on the seafront | In a bookshop | In a hotel | In a supermarket
-? What did the manager make her do every evening? | Clean the terrace | Count the money | Cook | Close the shop
-? What will her savings pay for? | Driving lessons | A holiday | University | A new phone
-? What were stealing chips from the plates? | Seagulls | Children | Dogs | Tourists
-? Where would she rather work next year? | In a bookshop | In the same café | In an office | In a hotel
 
 ## L'appartement à partager | The Shared Flat
 When I started university, I {got used to sharing|beused} a kitchen with four people.
@@ -465,11 +425,6 @@ Nous nous sommes bel et bien disputés à propos de la musique, du bruit et des 
 Si j'avais choisi une chambre en résidence universitaire, je n'aurais pas rencontré mes meilleurs amis.
 Next year, I {would rather|rather} rent a smaller flat with just one of them.
 L'année prochaine, je préférerais louer un plus petit appartement avec un seul d'entre eux.
-? How many people shared the kitchen? | Four other people | Two | Ten | Nobody
-? What was a constant problem? | The washing-up | The noise | The rent | The heating
-? What did the landlord install? | A dishwasher | A new oven | Central heating | A washing machine
-? What happened when the heating broke down? | It wasn't repaired for two weeks | It was repaired the same day | The students moved out | The landlord paid a hotel
-? What helped the flatmates solve their problems? | A weekly dinner | A new rota every day | An app | Leaving notes
 
 ## La vieille voiture | The Old Car
 My father has had the same car for twenty years and he {would rather|rather} not change it.
@@ -516,8 +471,3 @@ Instead, it {was given|pass} a new set of tyres and another year of life.
 Au lieu de cela, elle a eu droit à de nouveaux pneus et à une année de vie supplémentaire.
 I suspect that, one day, it {will be sold|passmod} to a collector rather than a scrapyard.
 Je soupçonne qu'un jour elle sera vendue à un collectionneur plutôt qu'à une casse.
-? How long has the father had the same car? | Twenty years | Ten years | Nineteen months | Five years
-? What did he have fitted last month? | A new radio | New seats | An electric engine | Air conditioning
-? What does the mother think? | It's time to buy an electric car | The car is perfect | They should sell it to a collector | They should buy a bigger car
-? What does the father argue? | Building a new car also pollutes | Electric cars are dangerous | Old cars are faster | Petrol is cheap
-? What do older cars have to pay to enter many city centres? | A daily fee | Nothing | A yearly tax | A fine every time

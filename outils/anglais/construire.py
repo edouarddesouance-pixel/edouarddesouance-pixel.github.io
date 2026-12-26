@@ -2,6 +2,7 @@
 """Construit apps/anglais-textes.js à partir de grammaire.txt et des textes 6e.txt … tle.txt.
 Format d'un texte : « ## Titre français | English title », puis, pour chaque phrase,
 une ligne en anglais où les points de grammaire sont balisés {mots|code}, et sa traduction.
+Les 15 questions de chaque texte sont dans questions/<classe>.txt (voir outils/LISEZMOI.md).
 Usage : python3 outils/anglais/construire.py [apps/anglais-textes.js]"""
 import json, os, re, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -45,10 +46,6 @@ def textes(G):
                 T.append(cur); i += 1; para = False; continue
             if l.strip() == '¶':
                 para = True; i += 1; continue
-            if l.startswith('? '):
-                q = [x.strip() for x in l[2:].split('|')]
-                assert len(q) == 5 and all(q), f'{niv}, « {cur["t"]} » : question mal formée : {l}'
-                cur.setdefault('q', []).append([q[0], q[1:]]); i += 1; continue
             ou = f'{niv}, « {cur["t"]} », phrase {len(cur["s"]) + 1}'
             en, tr = l, lignes[i + 1] if i + 1 < len(lignes) else ''
             assert not tr.startswith('## ') and '{' not in tr, f'{ou} : traduction manquante'
@@ -58,10 +55,36 @@ def textes(G):
             cur['s'].append([segs, tr.strip()] + ([1] if para and cur['s'] else [])); para = False; i += 2
     return T, err
 
+PLAN = {'c': 4, 't': 2, 'e': 2, 'g': 4, 'v': 3}   # compréhension, temps (QCM), temps (verbe à écrire), voix et grammaire, vocabulaire
+
+def questions(T):
+    err = []
+    for lv, niv in enumerate(NIV):
+        tt = {t['e']: t for t in T if t['lv'] == lv}; cur = None
+        for l in open(os.path.join(ICI, 'questions', niv + '.txt'), encoding='utf-8'):
+            l = l.strip()
+            if not l: continue
+            if l.startswith('## '):
+                assert l[3:] in tt, f'questions {niv} : texte inconnu « {l[3:]} »'
+                cur = tt[l[3:]]; cur['q'] = []; continue
+            ou = f'questions {niv}, « {cur["e"]} » : {l}'
+            k, p = l[0], [x.strip() for x in l[2:].split('|')]
+            assert k in PLAN and l[1] == ' ' and all(p), ou
+            if k == 'e':
+                assert len(p) == 3 and p[0].count('____') == 1, ou
+                cur['q'].append([k, p[0], [x.strip() for x in p[1].split(' / ')], p[2]])
+            else:
+                assert len(p) == 6 and len(set(p[1:5])) == 4, ou
+                cur['q'].append([k, p[0], p[1:5], p[5]])
+        for t in tt.values():
+            n = {k: sum(q[0] == k for q in t.get('q', [])) for k in PLAN}
+            if n != PLAN: err.append(f'{niv}, « {t["t"]} » : questions {n} au lieu de {PLAN}')
+            if len({q[1] for q in t.get('q', [])}) != len(t.get('q', [])): err.append(f'{niv}, « {t["t"]} » : question en double')
+    return err
+
 if __name__ == '__main__':
     G = grammaire(); T, err = textes(G)
-    for t in T:
-        if len(t.get('q', [])) != 5: err.append(f'{NIV[t["lv"]]}, « {t["t"]} » : {len(t.get("q", []))} questions au lieu de 5')
+    err += questions(T)
     for e in err: print('ATTENTION', e)
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, '..', '..', 'apps', 'anglais-textes.js')
     used = {}

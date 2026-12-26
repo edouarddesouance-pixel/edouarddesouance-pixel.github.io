@@ -39,11 +39,6 @@ She now {makes a point of|=met un point d'honneur à} helping lost travellers wh
 Elle met désormais un point d'honneur à aider les voyageurs perdus chaque fois qu'elle en voit un dans une gare.
 "Kindness is {contagious|=contagieuse}," she likes to say, "but only if someone starts."
 « La gentillesse est contagieuse, aime-t-elle dire, mais seulement si quelqu'un commence. »
-? Why did Sophie miss the train? | She had spent too long saying goodbye | She had overslept | The taxi was late | She went to the wrong station
-? Who helped Sophie? | A taxi driver | A ticket inspector | Her grandparents | A police officer
-? How did she catch the train in the end? | The driver took her to the next station | The train waited for her | She ran after it | She took a later train
-? Why had the driver probably helped her? | Her grandfather had once helped him find a job | She paid him a lot | He knew her teacher | He was her uncle
-? What does Sophie do now? | She helps lost travellers at stations | She works as a taxi driver | She never takes the train | She writes books about kindness
 
 ## Le portefeuille disparu | The Missing Wallet
 Mr Grant came home and realised that his wallet {had disappeared|plup}.
@@ -86,11 +81,6 @@ The videos show him {waiting patiently|=attendant patiemment} by the door for ho
 Les vidéos le montrent attendant patiemment près de la porte pendant des heures, le nez collé contre la vitre.
 It is hard to stay angry with an animal {whose|whose} only crime is missing you.
 Il est difficile de rester en colère contre un animal dont le seul crime est que vous lui manquiez.
-? Where did Mr Grant first think he had left his wallet? | At the restaurant | At the office | In the car | At the bank
-? Who had taken the wallet? | The dog | The waiter | His wife | A thief
-? Where was the wallet hidden? | In the dog's basket | Under the sofa | In the garden | In a drawer
-? According to the vet, what does this behaviour show? | Attachment | Hunger | Mischief | Illness
-? What have the children installed in the hall? | A camera | A dog flap | A new door | A lock
 
 ## Les devoirs de mon frère | My Brother's Homework
 My parents {make my brother do|make} his homework before dinner.
@@ -133,11 +123,6 @@ My brother {had never heard|plup} of it, but he {has been using|ppc} it every ev
 Mon frère n'en avait jamais entendu parler, mais il l'utilise tous les soirs sans le savoir.
 Last term, he even {ended up|phr} with the best mark in his class, {which|rel} nobody, least of all him, expected.
 Le trimestre dernier, il a même fini avec la meilleure note de sa classe, ce que personne, et surtout pas lui, n'attendait.
-? What do the parents make the brother do before dinner? | His homework | The washing-up | Sports | Music practice
-? Who helps the brother with maths? | A retired teacher who lives next door | His sister | A private tutor | His father
-? What is Mr Evans's method? | Making the pupil explain each step out loud | Giving lots of tests | Using videos | Doing the exercises for him
-? What is the "protégé effect"? | You understand better when you explain to someone else | You learn better when you are protected | Older children help younger ones | Teachers learn from pupils
-? What happened last term? | The brother got the best mark in his class | The brother failed his exams | Mr Evans moved away | The parents bought a computer
 
 ## L'île où tout a commencé | The Island Where It All Began
 Iona is a small Scottish island {where|whose} monks settled in 563.
@@ -180,11 +165,6 @@ L'école locale, qui comptait autrefois quarante élèves, en a maintenant moins
 Le logement est rare, car beaucoup de cottages ont été transformés en résidences de vacances.
 Some families {have managed to stay|ger} by working online, {which|rel} would have been impossible twenty years ago.
 Certaines familles ont réussi à rester en travaillant en ligne, ce qui aurait été impossible il y a vingt ans.
-? When did the monks settle on Iona? | In 563 | In 795 | In 1066 | In 1922
-? Who attacked the island in 795? | The Vikings | The English | The Romans | The French
-? Which famous book may have been started on Iona? | The Book of Kells | The Bible | Macbeth | The Domesday Book
-? About how many people live on the island all year round? | About a hundred and twenty | About a thousand | About twenty | About ten thousand
-? Why is housing scarce on the island? | Many cottages have become holiday homes | The island is too small to build on | The monks own all the houses | Houses were destroyed by storms
 
 ## Le retour du héros | The Hero's Return
 After the war, the soldier went back to the village {where|whose} he {had grown up|plup}.
@@ -227,11 +207,6 @@ A few villages, {known as|=appelés} "thankful villages", lost no soldiers at al
 Quelques villages, appelés « villages reconnaissants », n'ont perdu aucun soldat, et ils sont très rares.
 Every November, people still {gather|=se rassemblent} in silence in front of these memorials to remember the dead.
 Chaque mois de novembre, les gens se rassemblent encore en silence devant ces monuments pour se souvenir des morts.
-? What had replaced the village school? | A supermarket | A church | A car park | A hospital
-? Who recognised Tom? | His old teacher | His mother | A soldier | The mayor
-? What were carved on the memorial? | The names of the young men who died | The history of the village | The names of the generals | A poem
-? What are "thankful villages"? | Villages that lost no soldiers | Villages that won a battle | Villages with a church | Villages that welcomed refugees
-? What job did Tom do a year later? | He became the village schoolteacher | He became a farmer | He joined the army again | He opened a shop
 
 ## Le chantier du jardin | The Garden Project
 My mother {wanted to turn|ger} our garden into a vegetable plot.
@@ -274,11 +249,6 @@ Gardeners say that growing food {makes them appreciate|make} the work of farmers
 Les jardiniers disent que cultiver des légumes leur fait beaucoup plus apprécier le travail des agriculteurs.
 My mother {has signed up|phr} for a gardening course, and she is already planning next year's crops.
 Ma mère s'est inscrite à un cours de jardinage, et elle prévoit déjà les cultures de l'an prochain.
-? What did the mother want to turn the garden into? | A vegetable plot | A swimming pool | A flower garden | A playground
-? What did the sister plant? | Tomatoes | Potatoes | Roses | Salads
-? What ate half of the salads? | Slugs | Rabbits | Birds | The dog
-? What did the father invent? | A system to collect rainwater | A robot gardener | A new fence | A greenhouse
-? What does the sister want to study now? | Agriculture | Biology | Cooking | Architecture
 
 ## La lettre de Londres | A Letter from London
 Dear Clara, I {wish|wish} you {were|wish} here with me in London!
@@ -321,11 +291,6 @@ My colleagues {make me laugh|make} with their expressions: "Fancy a cuppa?" mean
 Mes collègues me font rire avec leurs expressions : « Fancy a cuppa? » veut dire « Tu veux du thé ? ».
 I {wish|wish} you {could meet|wish} them; I'm sure you'd {get on|phr} very well.
 J'aimerais que tu puisses les rencontrer ; je suis sûre que vous vous entendriez très bien.
-? Who is the letter written to? | Clara | Sophie | The narrator's mother | A boss
-? Where does the narrator's flatmate's brother work? | At the BBC | At Parliament | In a market | In a bank
-? What is "gentrification" in the text? | Old areas becoming expensive and families having to move out | New factories opening | Rents going down | Markets closing
-? How long is the narrator's journey to work? | An hour on the Underground | Ten minutes on foot | Two hours by bus | Half an hour by bike
-? What does "Fancy a cuppa?" mean? | Would you like some tea? | Do you like my cup? | Are you hungry? | Shall we go out?
 
 ## Le concert | The Concert
 By the time we reached the stadium, the band {had started|plup} playing.
@@ -368,11 +333,6 @@ Many fans {must have felt|ded} cheated when tickets suddenly cost three times mo
 Beaucoup de fans ont dû se sentir floués quand les billets ont soudain coûté trois fois plus cher que prévu.
 Still, for most of us, the memory of that night was {worth every penny|=valait chaque centime}.
 Pourtant, pour la plupart d'entre nous, le souvenir de cette soirée valait chaque centime.
-? What had happened when they reached the stadium? | The band had started playing | The concert was cancelled | It was raining | The gates were closed
-? About how many people were in the crowd? | Fifty thousand | Five thousand | Five hundred thousand | Fifteen thousand
-? How did the concert end? | With fireworks | With a speech | With a storm | With a fight
-? What is "touting"? | Reselling tickets at a higher price | Buying tickets online | Queuing for hours | Recording a concert
-? What does "dynamic pricing" mean? | Prices go up when demand is high | Tickets are free for children | Prices are the same for everybody | Fans can choose their price
 
 ## L'inventeur | The Inventor
 Alexander Graham Bell is the man {whose|whose} name is linked to the telephone.
@@ -415,11 +375,6 @@ When he died in 1922, telephones across North America {were silenced|pass} for o
 Quand il est mort en 1922, les téléphones de toute l'Amérique du Nord se sont tus pendant une minute en son honneur.
 It {must have been|ded} the only minute of silence in the history of the telephone!
 Ce fut sans doute la seule minute de silence de l'histoire du téléphone !
-? What had happened to Bell's mother? | She had lost her hearing | She had become blind | She had moved to Canada | She was a famous singer
-? When did Bell make the first phone call? | In 1876 | In 1915 | In 1922 | In 1798
-? Who may have developed a similar device before Bell? | Antonio Meucci | Thomas Edison | His assistant | His father
-? Why didn't Bell want a telephone in his study? | It disturbed his work | He was deaf | He didn't like his invention | It was too expensive
-? What happened when Bell died? | Telephones in North America were silent for one minute | A new phone was named after him | All phone calls became free | His house became a museum
 
 ## La panne en montagne | Stranded in the Mountains
 We {had been driving|plup} for three hours when the car broke down.
@@ -462,8 +417,3 @@ Rescuers {keep telling|ger} people to carry a map, a compass and warm clothes, e
 Les secouristes ne cessent de répéter qu'il faut emporter une carte, une boussole et des vêtements chauds, même pour une courte sortie.
 After our adventure, my father {signed up for|phr} a map-reading course, and he is very proud of his certificate.
 Après notre aventure, mon père s'est inscrit à un cours de lecture de carte, et il est très fier de son diplôme.
-? What happened to the car? | It broke down | It ran out of petrol | It fell into a river | It got a flat tyre
-? Why couldn't they call for help? | There was no phone signal | The phone was broken | They had no phone | Nobody answered
-? Who helped them? | A farmer with a tractor | A mountain rescue team | A police officer | Other tourists
-? What had cracked in the engine? | A pipe | The battery | A window | A wheel
-? What did the father do after the adventure? | He took a map-reading course | He bought a new car | He stopped driving | He bought a GPS

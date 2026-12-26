@@ -69,11 +69,6 @@ Other destinations, from Barcelona to Amsterdam, {are watching|ing} closely.
 D'autres destinations, de Barcelone à Amsterdam, observent attentivement.
 The lesson may be {uncomfortable|=dérangeante}: a city that sells itself to everyone may end up belonging to no one.
 La leçon est peut-être dérangeante : une ville qui se vend à tout le monde risque de n'appartenir à personne.
-? How has the population of Venice's historic centre changed since the 1950s? | It has fallen to less than a third | It has doubled | It has stayed the same | It has fallen by ten per cent
-? What did Venice introduce in 2024? | An entry fee for day-trippers | A ban on cruise ships | A tax on hotels | A limit on gondolas
-? According to the article, why have the early results been modest? | A few euros is unlikely to deter long-distance visitors | Nobody pays the fee | The fee is too high | Tourists avoid Venice in winter
-? What is an "externality", as explained in the article? | A cost that the person causing it does not pay | A tax paid by foreigners | A profit made abroad | A visitor who stays overnight
-? What may be the only lasting cure, according to the conclusion? | Repopulating the city | Raising the fee to a hundred euros | Building more hotels | Closing the city to tourists
 
 ## La semaine de quatre jours | Thank God it's Thursday | Shorter weeks are spreading. The evidence is encouraging, but incomplete
 ¶
@@ -144,11 +139,6 @@ Governments are unlikely to impose the change by law; employers competing for ta
 Il est peu probable que les gouvernements imposent ce changement par la loi ; les employeurs en concurrence pour attirer les talents pourraient le faire à leur place.
 The weekend, after all, was once a radical idea too.
 Le week-end, après tout, a lui aussi été une idée radicale.
-? What did most companies decide after the 2022 British trial? | To keep the four-day week | To return to five days | To reduce pay | To hire more staff
-? What surprised the bosses? | Output barely fell | Employees were more stressed | Sick days increased | Profits doubled
-? What did Keynes predict in 1930? | His grandchildren would work about fifteen hours a week | Machines would replace all workers | The weekend would disappear | Wages would fall
-? What may explain the gains, according to the article? | The reorganisation of work | The extra day off itself | Higher salaries | New technology
-? Why might the four-day week be unfair? | Some jobs, like nursing, cannot be done remotely | It only benefits bosses | It reduces pay | It is imposed by law
 
 ## Le Japon vieillit | Grey matters | Japan offers a preview of the world's demographic future
 ¶
@@ -219,11 +209,6 @@ The real question is not whether societies will age, but how {gracefully|=avec �
 La vraie question n'est pas de savoir si les sociétés vont vieillir, mais avec quelle élégance elles le feront.
 On that score, the rest of the world {had better|rather} take notes.
 Sur ce point, le reste du monde ferait bien de prendre des notes.
-? When did Japan's population peak? | Around 2008 | Around 1990 | Around 2020 | Around 1950
-? What share of Japanese people are over 65? | Nearly three in ten | One in ten | Half | One in a hundred
-? Why have young couples not had more children, according to the article? | Housing, childcare and long working hours | Lack of interest in family | Government bans | Too much immigration
-? Where do Japanese care robots help? | Lifting and moving frail patients | Teaching in schools | Driving buses | Cooking meals
-? What have some Japanese towns opened inside care homes? | Nurseries | Schools | Shops | Gyms
 
 ## L'IA et les emplois de bureau | White-collar blues | Artificial intelligence is coming for the office. How worried should workers be?
 ¶
@@ -292,11 +277,6 @@ Students choosing a career face an awkward bet. The safest skills may be the mos
 Les étudiants qui choisissent un métier font face à un pari délicat. Les compétences les plus sûres sont peut-être les plus humaines : le jugement, la persuasion, le soin.
 Those who learn to work alongside the machines, rather than against them, {will probably fare|will} best.
 Ceux qui apprendront à travailler avec les machines, plutôt que contre elles, s'en sortiront probablement le mieux.
-? What did people predict when cash machines spread in the 1970s? | The end of bank tellers | The end of banks | More jobs in banks | The end of cash
-? What actually happened to bank tellers? | They were redeployed to sell services | They all lost their jobs | They became managers | They built cash machines
-? According to early studies, who benefits most from AI? | The least experienced employees | Managers | Shareholders only | Lawyers
-? What is "deskilling"? | People forgetting how to do tasks that machines do | Learning new skills | Losing a job | Training workers
-? Which skills may be the safest, according to the article? | Judgement, persuasion and care | Writing code | Translating texts | Summarising reports
 
 ## La génération des locataires | Generation rent | Why owning a home has become a distant dream for the young
 ¶
@@ -365,11 +345,6 @@ Le remède le plus sûr, s'accordent à dire la plupart des économistes, reste 
 Rarement un sujet a-t-il aussi nettement divisé les générations.
 The young {are not asking for|=ne demandent pas} charity, merely for the chance their parents had.
 Les jeunes ne demandent pas la charité, simplement la chance qu'ont eue leurs parents.
-? What do economists blame most for high house prices? | Planning rules | Greedy landlords | Foreign buyers | High interest rates
-? What do young people increasingly rely on to buy a home? | Help from their parents | Government gifts | Lottery wins | Their employers
-? What happened after Auckland loosened its planning rules in 2016? | Construction increased and rents rose more slowly | Prices doubled | Nobody built anything | Residents left the city
-? Why is renting less of a problem in Germany and Switzerland? | Tenants have long contracts and limits on rent increases | Rents are free | Everyone owns a home | Landlords are paid by the state
-? What is the surest remedy, according to most economists? | Building many more homes | Rent controls | Higher taxes on homeowners | Giving money to young people
 
 ## Le mythe du recyclage | Wasted effort | Most plastic is never recycled. Why do we pretend otherwise?
 ¶
@@ -436,11 +411,6 @@ The most effective solution is the least glamorous: using less plastic in the fi
 La solution la plus efficace est la moins séduisante : utiliser moins de plastique dès le départ.
 Recycling still has a role, but it should be the last line of defence, not an {alibi|=alibi}.
 Le recyclage garde un rôle, mais il devrait être le dernier rempart, pas un alibi.
-? What share of all plastic ever made has been recycled? | Less than a tenth | About half | Almost all | About a third
-? Why is new plastic often cheaper than recycled plastic? | It is made from cheap oil | It is subsidised | It is made in Asia | It contains less material
-? What happened in 2018? | China banned most plastic waste imports | Europe banned plastic bags | Recycling became compulsory | A global treaty was signed
-? Which material can be recycled almost indefinitely? | Aluminium | Plastic | Paper | Wood
-? What is the most effective solution, according to the article? | Using less plastic in the first place | Recycling more | Burning plastic | Exporting waste
 
 ## La taxe sur le sucre | Sweet nothing | Taxing sugary drinks seems to work. Why stop there?
 ¶
@@ -509,11 +479,6 @@ Taxes are blunt instruments, and nobody likes paying them.
 Les taxes sont des instruments grossiers, et personne n'aime les payer.
 But when the alternative is a generation of diabetic adults, a few pence on a fizzy drink looks like a bargain.
 Mais quand l'alternative est une génération d'adultes diabétiques, quelques centimes sur une boisson gazeuse ressemblent à une bonne affaire.
-? Who was the British sugar levy aimed at? | Manufacturers | Shoppers | Shops | Schools
-? How did many companies react? | They reformulated their drinks | They raised their prices a lot | They stopped selling drinks | They moved abroad
-? By how much did sugar in soft drinks fall, according to estimates? | Around a third | Ten per cent | Half | Ninety per cent
-? Which country introduced a sugary drinks tax in 2014? | Mexico | Chile | Britain | France
-? What does Chile put on unhealthy food packets? | A black octagon | A red circle | A skull | A green star
 
 ## La conquête spatiale privée | Rocket economics | Private companies have made space cheaper. Who will profit?
 ¶
@@ -580,11 +545,6 @@ Space has become a business like any other, only with higher stakes.
 L'espace est devenu un secteur comme un autre, mais avec des enjeux plus élevés.
 The question is no longer whether we can get there cheaply, but who will {set the rules|=fixer les règles} once we do.
 La question n'est plus de savoir si l'on peut y aller à moindre coût, mais qui fixera les règles une fois que ce sera le cas.
-? Which company first made reusable boosters routine? | SpaceX | NASA | Ariane | IBM
-? When did SpaceX first land a booster? | In 2015 | In 1997 | In 2022 | In 2008
-? What have cheaper launches made possible? | Constellations of thousands of small satellites | Holidays on the Moon | Mining asteroids | Bases on Mars
-? Why do astronomers complain? | Satellites streak across their images | Rockets are too noisy | They lost their funding | Telescopes are too expensive
-? What did Russia do in 2021? | It destroyed one of its own satellites with a missile | It landed on the Moon | It launched a space station | It signed a treaty
 
 ## Le boom des échecs | Check, mate | An ancient game is enjoying an unlikely revival online
 ¶
@@ -651,11 +611,6 @@ Kasparov, for his part, {needn't have feared|regret} the machines quite so much.
 Kasparov, pour sa part, n'avait pas besoin de craindre autant les machines.
 Defeat at their hands turned out to be the best thing that ever happened to his game.
 La défaite face à elles s'est révélée être la meilleure chose qui soit jamais arrivée à son jeu.
-? What happened in 1997? | Deep Blue defeated Garry Kasparov | Chess was banned in schools | Kasparov became world champion | A chess series came out
-? What triggered the chess boom in 2020? | Lockdowns and a television series | A new world champion | A video game | Free chess sets
-? What role do computers play today, according to the article? | They have become the best teachers | They have killed the game | They play all tournaments | They are banned
-? What is a constant worry at every level? | Cheating with hidden software | Lack of players | Lack of money | Slow games
-? Why have variants with random starting positions become popular? | Players cannot rely on memorised openings | They are faster | They are easier for children | Computers cannot play them
 
 ## Le télétravail et les villes | Empty desks | Remote work has emptied offices. City centres must reinvent themselves
 ¶
@@ -722,8 +677,3 @@ The downtown of the future may look more like a neighbourhood than a business di
 Le centre-ville de demain ressemblera peut-être davantage à un quartier qu'à un quartier d'affaires.
 That would not be a {defeat|=défaite} for cities, but a return to what they once were.
 Ce ne serait pas une défaite pour les villes, mais un retour à ce qu'elles étaient autrefois.
-? On which days are offices especially empty? | Mondays and Fridays | Tuesdays and Thursdays | Wednesdays | Weekends only
-? What has suffered most from remote work? | The ecosystem around offices | Large companies | Internet providers | Suburbs
-? Why are many office towers hard to convert into flats? | Their deep floors have no windows | They are too old | They are too small | They are protected monuments
-? Which cities have recovered faster? | Those with many residents in their centres | American cities | Cities with big office towers | Cities without public transport
-? What does the article suggest the downtown of the future might look like? | A neighbourhood | A business district | A shopping centre | A park

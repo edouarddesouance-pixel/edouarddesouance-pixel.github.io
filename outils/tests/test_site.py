@@ -288,10 +288,19 @@ def t_anglais(br):
     check('Anglais : « Écouter le texte » lit toutes les phrases', len(pg.evaluate('window.__dit')) >= 1 + pg.locator('.s').count(), pg.evaluate('window.__dit'))
     click(pg, '[data-act=lu]')
     nq = 0
-    for _ in range(5):
+    ecrites, justes = 0, 0
+    for _ in range(15):
         if not pg.locator('.opt').count(): break
-        click(pg, '.opt'); nq += 1; click(pg, '[data-act=qnext]')
-    check('Anglais : QCM de 5 questions, puis score', nq == 5 and '/ 5' in pg.inner_text('.fin h2'), (nq, pg.inner_text('#app')[:120]))
+        if pg.locator('#rep').count():
+            q = pg.inner_text('.qq p'); ecrites += 1
+            rep = pg.evaluate("q=>{for(const t of ANG.t)for(const x of t.q)if(x[1]===q)return x[2][0]}", q)
+            pg.fill('#rep', '  ' + rep.upper() + ' '); pg.press('#rep', 'Enter'); pg.wait_for_timeout(200)
+            justes += pg.locator('.verdict.ok').count()
+        else: click(pg, '.opt', wait=150)
+        if pg.locator('.expl').count(): nq += 1
+        click(pg, '[data-act=qnext]', wait=150)
+    check('Anglais : test de 15 questions expliquées, puis score par catégorie', nq == 15 and '/ 15' in pg.inner_text('.fin h2') and pg.locator('.cats li').count() == 4, (nq, pg.inner_text('#app')[:120]))
+    check('Anglais : les 2 verbes à écrire sont corrigés (majuscules et espaces ignorés)', ecrites == 2 and justes == 2, (ecrites, justes))
     check('Anglais : écran de fin et texte compté comme lu', pg.locator('.fin [data-act=liste]').count() == 1, pg.inner_text('#app')[:120])
     r = back(pg, 1)
     check('Anglais : Retour ramène à la liste des textes', pg.locator('.tcard.lu').count() == 1, r)
