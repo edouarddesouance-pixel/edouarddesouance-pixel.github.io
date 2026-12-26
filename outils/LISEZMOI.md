@@ -8,7 +8,7 @@ L'artefact Claude qui a servi à le créer n'est plus utilisé : ne plus y copie
 1. Modifier directement les fichiers : `index.html` (page d'accueil du Club), `apps/*.html` (les applis), `club.js` (script commun), `parents.html` (suivi).
 2. Régénérer le cache hors ligne : `python3 outils/construire.py .`
    Sans cette étape, la tablette ne voit pas qu'une nouvelle version existe.
-3. Tester : `python3 outils/tests/test_site.py` (92 contrôles, 3 minutes environ). Ne publier que si tout passe.
+3. Tester : `python3 outils/tests/test_site.py` (99 contrôles, 3 minutes environ). Ne publier que si tout passe.
 4. Pousser sur `main`. GitHub relance les tests ; la tablette reçoit la nouvelle version à l'ouverture suivante.
 
 ## Ajouter une appli
@@ -35,6 +35,11 @@ Elles ne suivent pas les modifications du site : les mettre à jour à part si l
 ## Gros fichiers
 
 `apps/strokes.js` (tracés de Hanzi) et `pyodide/` (moteur Python) ne sont pas téléchargés à l'installation : ils sont mis en cache à leur première utilisation.
+
+## Copies de « Trouve l'erreur » (maths et première)
+
+Dans `apps/maths.html` et `apps/premiere.html`, chaque copie donne ses lignes `L`, la ligne `k` où l'erreur est commise (numérotée à partir de 0, −1 si tout est juste)
+et, dans `f`, les lignes suivantes qui sont fausses parce qu'elles reprennent l'erreur. « Tout est faux » est accepté quand `k` et `f` couvrent toutes les lignes.
 
 ## Textes de lecture de Hanzi Éclair
 

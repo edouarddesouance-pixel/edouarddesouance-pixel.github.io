@@ -81,7 +81,7 @@ sup,sub{line-height:0}
 .lines{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .line{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:none;border:1.5px dashed transparent;border-radius:10px;padding:8px;min-height:48px;font-size:17px}
 .line:not(:disabled):hover{border-color:var(--bd)}.ln{font:700 20px Caveat,cursive;color:var(--mut);flex:none;width:1.2em}
-.line.err{border:2px solid var(--red);text-decoration:underline wavy var(--red);text-underline-offset:5px}.line.pick{border-color:var(--mut)}
+.line.err{border:2px solid var(--red);text-decoration:underline wavy var(--red);text-underline-offset:5px}.line.pick,.line.near{border-color:var(--mut)}.line.err.suite{border-style:dashed}
 .line .code{margin:0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .chip{flex:none;border:1.5px solid var(--bd);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -176,6 +176,7 @@ const sup=e=>`<sup>${e}</sup>`,sb=(v,i)=>`${v}<sub>${i}</sub>`;
 function terms(list){let o='';for(const[c,v]of list){if(!c)continue;const a=Math.abs(c),b=(v&&a===1)?v:num(a)+v;if(!o)o=(c<0?M:'')+b;else o+=(c<0?' − ':' + ')+b}return o||'0'}
 function poly(cs,v='x'){const n=cs.length-1;return terms(cs.map((c,i)=>[c,n-i===0?'':n-i===1?v:v+sup(n-i)]))}
 const INF='+∞',NINF=M+'∞';
+const par=x=>x<0?`(${num(x)})`:num(x),plus=x=>x<0?'− '+num(-x):'+ '+num(x),mono=(k,v='x')=>terms([[k,v]]);
 const iv=(a,b,l=']',h='[')=>`${l}${a} ; ${b}${h}`;
 const ex=e=>'e'+sup(e);
 function ang(n,d){if(n===0)return '0';const g=gcd(n,d);n/=g;d/=g;const s=n<0?M:'';n=Math.abs(n);const t=n===1?'π':num(n)+'π';return d===1?s+t:s+F(t,d)}
@@ -194,14 +195,14 @@ disc:{ch:'sd',t:'Discriminant',f(R){const a=R.nz(-3,3),b=R.w(-7,7),c=R.wz(-6,6),
 racines:{ch:'sd',t:'Racines',f(R){const a=R.pick([1,-1,2,-2]);let r1=R.int(-6,6),r2;do{r2=R.int(-6,6)}while(r2===r1);if(r1>r2)[r1,r2]=[r2,r1];const b=-a*(r1+r2),c=a*r1*r2;const st=(x,y)=>{if(x>y)[x,y]=[y,x];return x===y?`S = {${num(x)}}`:`S = {${num(x)} ; ${num(y)}}`};
  return{q:`Solutions dans ℝ de ${poly([a,b,c])} = 0`,a:st(r1,r2),
  d:[[st(-r1,-r2),'signe',`Si P(x) = a(x − x₁)(x − x₂), les racines sont x₁ et x₂, pas −x₁ et −x₂.`],[st(r1,-r2),'signe',`Une des deux racines a le mauvais signe : vérifie en remplaçant dans P.`],[`S = {${num(r2)}}`,'cas',`Δ > 0 : il y a deux racines, n'en oublie pas une.`],[st(r1+r2,r1*r2),'confusion',`La somme et le produit des racines ne sont pas les racines.`],[st(r1-1,r2+1),'calcul',`Vérifie en remplaçant x dans P(x) : le résultat doit être 0.`]],
- ex:`Δ = ${num(b*b-4*a*c)} = ${Math.abs(a*(r2-r1))}², donc x = (−b ± √Δ)/(2a) donne ${num(r1)} et ${num(r2)}.<br>Forme factorisée : P(x) = ${a===1?'':a===-1?M:num(a)}(x ${r1<0?'+ '+(-r1):'− '+r1})(x ${r2<0?'+ '+(-r2):'− '+r2}).`}}},
+ ex:`Δ = ${num(b*b-4*a*c)} = ${Math.abs(a*(r2-r1))}², donc x = (−b ± √Δ)/(2a) donne ${num(r1)} et ${num(r2)}.<br>Forme factorisée : P(x) = ${a===1?'':a===-1?M:num(a)}${r1===0?'x':`(x ${plus(-r1)})`}${r2===0?'x':`(x ${plus(-r2)})`}.`}}},
 sommet:{ch:'sd',t:'Forme canonique',f(R){const a=R.pick([1,-1,2,-2,3]),al=R.nz(-5,5),be=R.int(-9,9);const P=(x,y)=>`S(${num(x)} ; ${num(y)})`;
  return{q:`Coordonnées du sommet de la parabole d'équation y = ${poly([a,-2*a*al,a*al*al+be])}`,a:P(al,be),
  d:[[P(-al,be),'signe',`α = −b/(2a) : le signe « − » est souvent oublié.`],[P(al,a*al*al+be),'confusion',`β = P(α), pas P(0) (qui est le coefficient c).`],[P(be,al),'confusion',`On écrit (abscisse ; ordonnée) : (α ; β).`],[P(al,-be),'signe',`β = P(α) : recalcule-le.`],[P(-al,-be),'signe',`α = −b/(2a), puis β = P(α).`]],
- ex:`α = −b/(2a) = ${fr(2*a*al,2*a)} = ${num(al)}, β = P(α) = ${num(be)}.<br>Forme canonique : y = ${a===1?'':a===-1?M:num(a)}(x ${al<0?'+ '+(-al):'− '+al})² ${be<0?'− '+(-be):'+ '+be}.`}}},
+ ex:`α = −b/(2a) = ${F(num(2*a*al),num(2*a))} = ${num(al)}, β = P(α) = ${num(be)}.<br>Forme canonique : y = ${a===1?'':a===-1?M:num(a)}(x ${plus(-al)})²${be===0?'':' '+plus(be)}.`}}},
 signe:{ch:'sd',t:'Inéquation',f(R){const a=R.pick([1,-1,2,-2,-3]);let r1=R.int(-6,5),r2=R.int(r1+1,7);const o=`${iv(NINF,num(r1))} ∪ ${iv(num(r2),INF)}`,i=iv(num(r1),num(r2));const oc=`${iv(NINF,num(r1),']',']')} ∪ ${iv(num(r2),INF,'[','[')}`,ic=iv(num(r1),num(r2),'[',']');
  return{q:`Ensemble des solutions de ${poly([a,-a*(r1+r2),a*r1*r2])} > 0`,a:a>0?o:i,
- d:[[a>0?i:o,'cas',`Un trinôme est du signe de a à l'extérieur des racines, du signe contraire entre elles. Ici a = ${num(a)}.`],[a>0?oc:ic,'ineg',`Inégalité stricte : les racines sont exclues, crochets ouverts.`],[a>0?iv(num(-r2),num(-r1)):`${iv(NINF,num(-r2))} ∪ ${iv(num(-r1),INF)}`,'signe',`Les racines ont le mauvais signe.`],[iv(num(r2),INF),'cas',`Il manque une partie de l'ensemble.`]],
+ d:[[a>0?i:o,'cas',`Un trinôme est du signe de a à l'extérieur des racines, du signe contraire entre elles. Ici a = ${num(a)}.`],[a>0?oc:ic,'ineg',`Inégalité stricte : les racines sont exclues, crochets ouverts.`],[a>0?`${iv(NINF,num(-r2))} ∪ ${iv(num(-r1),INF)}`:iv(num(-r2),num(-r1)),'signe',`Les racines ont le mauvais signe.`],[iv(num(r2),INF),'cas',a>0?`Il manque une partie de l'ensemble.`:`Au-delà de ${num(r2)}, on est à l'extérieur des racines : P est du signe de a, donc négatif.`]],
  ex:`Racines : ${num(r1)} et ${num(r2)}. a = ${num(a)} ${a>0?'> 0 : P est positif à l\'extérieur des racines.':'< 0 : P est positif entre les racines.'}`}}},
 arith:{ch:'su',t:'Suite arithmétique',f(R){const u0=R.w(-10,10),r=R.wz(-5,5),k=R.w(8,30);
  return{q:`(${sb('u','n')}) est arithmétique, ${sb('u',0)} = ${num(u0)} et de raison r = ${num(r)}. Que vaut ${sb('u',k)} ?`,a:num(u0+k*r),n:u0+k*r,
@@ -221,7 +222,7 @@ sarith:{ch:'su',t:'Somme arithmétique',f(R){const a=R.int(1,9),b=R.w(2,5),n=R.w
  ex:`${n+1} termes, premier ${a}, dernier ${sb('u',n)} = ${un}. S = ${n+1} × (${a} + ${un}) / 2 = ${num(S)}.`}}},
 dpoly:{ch:'de',t:'Nombre dérivé',f(R){const a=R.nz(-3,3),b=R.int(-4,4),c=R.w(-6,6),d=R.int(-5,5),x=R.w(-2,2);const v=3*a*x*x+2*b*x+c;
  return{q:`f(x) = ${poly([a,b,c,d])}. Calcule f′(${num(x)}).`,a:num(v),n:v,
- d:[[num(a*x**3+b*x*x+c*x+d),'confusion',`Tu as calculé f(${num(x)}), pas f′(${num(x)}).`],[num(3*a*x*x+b*x+c),'formule',`(x²)′ = 2x : le terme ${num(b)}x² se dérive en ${num(2*b)}x.`],[num(a*x*x+2*b*x+c),'formule',`(x³)′ = 3x².`],[num(v+d),'formule',`Une constante a une dérivée nulle.`],[num(-v),'signe',`Attention aux signes en remplaçant x par ${num(x)}.`]],
+ d:[[num(a*x**3+b*x*x+c*x+d),'confusion',`Tu as calculé f(${num(x)}), pas f′(${num(x)}).`],[num(3*a*x*x+b*x+c),'formule',`(x²)′ = 2x : le terme ${mono(b,'x²')} se dérive en ${mono(2*b)}.`],[num(a*x*x+2*b*x+c),'formule',`(x³)′ = 3x².`],[num(v+d),'formule',`Une constante a une dérivée nulle.`],[num(-v),'signe',`Attention aux signes en remplaçant x par ${num(x)}.`]],
  ex:`f′(x) = ${poly([3*a,2*b,c])}, donc f′(${num(x)}) = ${num(v)}.`}}},
 dprod:{ch:'de',t:'Dérivée d\'un produit',f(R){const a=R.nz(-3,3),b=R.nz(-5,5);const E=p=>`(${p})e${sup('x')}`;
  return{q:`f(x) = (${poly([a,b])})e${sup('x')}. Alors f′(x) =`,a:E(poly([a,a+b])),
@@ -274,11 +275,11 @@ psnorm:{ch:'ps',t:'Norme d\'une somme',f(R){const a=R.w(2,6),b=R.w(2,6),c=R.wz(-
 dnorm:{ch:'ge',t:'Vecteur normal',f(R){const a=R.nz(-5,5),b=R.nz(-5,5),x=R.w(-5,5),y=R.w(-5,5),c=-(a*x+b*y);const Eq=(p,q,r)=>terms([[p,'x'],[q,'y'],[r,'']])+' = 0';
  return{alt:k=>Eq(a,b,c+k),q:`Droite passant par A(${num(x)} ; ${num(y)}) de vecteur normal n⃗(${num(a)} ; ${num(b)})`,a:Eq(a,b,c),
  d:[[Eq(a,b,-c),'signe',`A doit vérifier l'équation : ${num(a)}×(${num(x)}) + ${num(b)}×(${num(y)}) + c = 0.`],[Eq(-b,a,b*x-a*y),'confusion',`n⃗(a ; b) normal donne directement ax + by + c = 0 (pas de vecteur directeur ici).`],[Eq(a,b,-(a*y+b*x)),'calcul',`Remplace x par ${num(x)} et y par ${num(y)}, sans les inverser.`],[Eq(b,a,-(b*x+a*y)),'confusion',`Le coefficient de x est la première coordonnée de n⃗.`]],
- ex:`Équation ${num(a)}x + ${num(b)}y + c = 0. A appartient à la droite : ${num(a*x)} + ${num(b*y)} + c = 0 donc c = ${num(c)}.`}}},
+ ex:`Équation ${terms([[a,'x'],[b,'y']])} + c = 0. A appartient à la droite : ${num(a*x)} ${plus(b*y)} + c = 0 donc c = ${num(c)}.`}}},
 cercle:{ch:'ge',t:'Cercle',f(R){const al=R.w(-5,5),be=R.wz(-5,5),r=R.w(1,6),k=al*al+be*be-r*r;const C=(x,y,z)=>`Ω(${num(x)} ; ${num(y)}), R = ${z}`;
  return{q:`Centre et rayon du cercle d'équation ${terms([[1,'x²'],[1,'y²'],[-2*al,'x'],[-2*be,'y'],[k,'']])} = 0`,a:C(al,be,r),
  d:[[C(-al,-be,r),'signe',`(x − α)² = x² − 2αx + α² : le centre a le signe opposé au coefficient divisé par 2.`],[C(al,be,r*r),'formule',`(x − α)² + (y − β)² = R² : le rayon est la racine carrée.`],[C(2*al,2*be,r),'calcul',`x² − 2αx : il faut diviser le coefficient de x par −2.`],[C(-2*al,-2*be,r),'calcul',`Coefficient de x = −2α.`]],
- ex:`On complète les carrés : (x ${al<=0?'+ '+(-al):'− '+al})² + (y ${be<0?'+ '+(-be):'− '+be})² = ${r*r}. Centre Ω(${num(al)} ; ${num(be)}), rayon √${r*r} = ${r}.`}}},
+ ex:`On complète les carrés : ${al===0?'x²':`(x ${plus(-al)})²`} + (y ${be<0?'+ '+(-be):'− '+be})² = ${r*r}. Centre Ω(${num(al)} ; ${num(be)}), rayon √${r*r} = ${r}.`}}},
 pinter:{ch:'pr',t:'Intersection',f(R){const p=R.pick([.2,.3,.4,.5,.6,.7]),q=R.pick(p10());
  return{q:`P(A) = ${num(p)} et ${sb('P','A')}(B) = ${num(q)}. Calcule P(A ∩ B).`,a:num(p*q),n:p*q,
  d:[[num(q),'confusion',`${sb('P','A')}(B) est conditionnelle : P(A ∩ B) = P(A) × ${sb('P','A')}(B).`],[num(p+q),'formule',`On multiplie le long d'une branche, on n'additionne pas.`,p+q<=1],[num(p*(1-q)),'confusion',`C'est P(A ∩ B̄).`],[num(q/p),'formule',`Ne divise pas : P(A ∩ B) = P(A) × ${sb('P','A')}(B).`,q/p<=1]],
@@ -299,15 +300,15 @@ vesp:{ch:'va',t:'Espérance',f(R){const k=R.int(3,4),xs=R.sh([-5,-4,-3,-2,-1,0,1
  const tb=`<table class="law"><tr><th>xᵢ</th>${xs.map(x=>`<td>${num(x)}</td>`).join('')}</tr><tr><th>P(X = xᵢ)</th>${ps.map(p=>`<td>${num(p/10)}</td>`).join('')}</tr></table>`;
  return{q:`Loi de X :${tb}Calcule E(X).`,a:num(E),n:E,
  d:[[num(Math.round(mo*100)/100),'confusion',`E(X) est une moyenne pondérée par les probabilités, pas la moyenne des valeurs.`],[num(E2),'formule',`Tu as calculé E(X²) : E(X) = Σ xᵢ pᵢ.`],[num(E*10),'calcul',`Les probabilités sont des dixièmes.`],[num(-E),'signe',`Attention aux valeurs négatives.`]],
- ex:`E(X) = ${xs.map((x,i)=>`${num(x)}×${num(ps[i]/10)}`).join(' + ')} = ${num(E)}.`}}},
+ ex:`E(X) = ${xs.map((x,i)=>`${par(x)}×${num(ps[i]/10)}`).join(' + ')} = ${num(E)}.`}}},
 vlin:{ch:'va',t:'Linéarité',f(R){const m=R.int(-4,6),v=R.int(1,9),a=R.pick([-3,-2,2,3,4]),b=R.nz(-5,5),askV=R.int(0,1)===1,Y=`Y = ${poly([a,b],'X')}`;
  if(askV)return{q:`E(X) = ${num(m)}, V(X) = ${v} et ${Y}. Calcule V(Y).`,a:num(a*a*v),n:a*a*v,
  d:[[num(a*v),'formule',`V(aX + b) = a²V(X) : le coefficient est élevé au carré.`],[num(a*a*v+b),'formule',`Ajouter b ne change pas la dispersion.`],[num(a*v+b),'formule',`V(aX + b) = a²V(X).`]],ex:`V(Y) = (${num(a)})² × ${v} = ${num(a*a*v)}.`};
  return{q:`E(X) = ${num(m)}, V(X) = ${v} et ${Y}. Calcule E(Y).`,a:num(a*m+b),n:a*m+b,
- d:[[num(a*m),'formule',`E(aX + b) = aE(X) + b : n'oublie pas b.`],[num(m+b),'formule',`Le facteur a multiplie E(X).`],[num(a*(m+b)),'calcul',`aE(X) + b, pas a(E(X) + b).`]],ex:`E(Y) = ${num(a)} × ${num(m)} + ${num(b)} = ${num(a*m+b)}.`}}},
+ d:[[num(a*m),'formule',`E(aX + b) = aE(X) + b : n'oublie pas b.`],[num(m+b),'formule',`Le facteur a multiplie E(X).`],[num(a*(m+b)),'calcul',`aE(X) + b, pas a(E(X) + b).`]],ex:`E(Y) = ${num(a)} × ${par(m)} ${plus(b)} = ${num(a*m+b)}.`}}},
 pyloop:{ch:'py',t:'Boucle for',f(R){const u0=R.int(1,5),a=R.pick([2,3]),b=R.int(-3,3),n=R.w(3,5);const it=k=>{let u=u0;for(let i=0;i<k;i++)u=a*u+b;return u};
  return{q:`Qu'affiche ce programme ?${code(`u = ${u0}\nfor i in range(${n}):\n    u = ${a}*u${pb(b)}\nprint(u)`)}`,a:num(it(n)),n:it(n),
- d:[[num(it(n-1)),'indice',`range(${n}) fait exactement ${n} tours (i = 0 à ${n-1}).`],[num(it(n+1)),'indice',`range(${n}) s'arrête à i = ${n-1} : ${n} tours, pas ${n+1}.`],[num(u0*a**n),'calcul',`À chaque tour on ajoute aussi ${b}.`]],
+ d:[[num(it(n-1)),'indice',`range(${n}) fait exactement ${n} tours (i = 0 à ${n-1}).`],[num(it(n+1)),'indice',`range(${n}) s'arrête à i = ${n-1} : ${n} tours, pas ${n+1}.`],[num(u0*a**n),'calcul',`À chaque tour, il y a aussi « ${plus(b)} ».`]],
  ex:`Valeurs successives de u : ${Array.from({length:n+1},(_,k)=>num(it(k))).join(' → ')}. Affichage : ${num(it(n))}.`}}},
 pylist:{ch:'py',t:'Listes',f(R){const a=R.int(1,4),n=R.int(a+4,12),c=R.pick([2,3,5]),d=R.int(-3,3),L=`L = [${c}*k${pb(d)} for k in range(${a}, ${n})]`;
  if(R.int(0,1))return{q:`${code(L)}Que vaut len(L) ?`,a:num(n-a),n:n-a,d:[[num(n-a+1),'indice',`range(${a}, ${n}) va de ${a} à ${n-1} : ${n-a} valeurs.`],[num(n),'indice',`range(${a}, ${n}) commence à ${a}, pas à 0.`],[num(n-a-1),'indice',`Compte : ${n-1} − ${a} + 1.`]],ex:`k prend les valeurs ${a}, ${a+1}, …, ${n-1} : ${n-a} éléments.`};
@@ -336,28 +337,29 @@ function build(gid,seed,L=1){const R=mkR(seed,L),g=GALL[gid],o=g.f(R),seen=new S
  return{gid,seed,L,num:o.n,tol:o.tol,ch:g.ch,t:g.t,q:o.q,choices:R.sh([{h:o.a,ok:true},...ds]),ex:o.ex}}
 
 // ===== Trouve l'erreur =====
+// k : ligne où l'erreur est commise (−1 si tout est juste) ; f : lignes suivantes, fausses elles aussi parce qu'elles reprennent l'erreur
 const TRAPS_MA=[
-{id:'t1',ch:'sd',t:`Résoudre x² = 3x`,L:[`x² = 3x`,`On divise les deux membres par x : x = 3`,`S = {3}`],k:1,w:`On ne peut diviser par x que si x ≠ 0 : la solution 0 est perdue. Correct : x² − 3x = 0 ⇔ x(x − 3) = 0 ⇔ x = 0 ou x = 3.`},
+{id:'t1',ch:'sd',t:`Résoudre x² = 3x`,L:[`x² = 3x`,`On divise les deux membres par x : x = 3`,`S = {3}`],k:1,f:[2],w:`On ne peut diviser par x que si x ≠ 0 : la solution 0 est perdue. Correct : x² − 3x = 0 ⇔ x(x − 3) = 0 ⇔ x = 0 ou x = 3.`},
 {id:'t2',ch:'su',t:`Montrer que uₙ = 2n² − n est croissante`,L:[`u₀ = 0, u₁ = 1, u₂ = 6`,`On a u₀ < u₁ < u₂`,`Donc la suite (uₙ) est croissante`],k:2,w:`Quelques termes ne prouvent rien. Il faut, pour tout n ∈ ℕ : uₙ₊₁ − uₙ = 4n + 1 > 0.`},
 {id:'t3',ch:'de',t:`f(x) = x³ admet-elle un extremum en 0 ?`,L:[`f′(x) = 3x²`,`f′(0) = 0`,`Donc f admet un extremum en 0`],k:2,w:`f′(a) = 0 ne suffit pas : f′ doit changer de signe. Ici 3x² ≥ 0, f est croissante sur ℝ, pas d'extremum.`},
-{id:'t4',ch:'ex',t:`Comparer e${sup('−2')} et e${sup('−3')}`,L:[`−2 > −3`,`La fonction exponentielle est décroissante sur ]−∞ ; 0]`,`Donc e${sup('−2')} < e${sup('−3')}`],k:1,w:`exp est strictement croissante sur ℝ tout entier. Donc −2 > −3 ⇒ e${sup('−2')} > e${sup('−3')}.`},
-{id:'t5',ch:'tr',t:`Résoudre cos x = 1/2 dans ℝ`,L:[`cos(π/3) = 1/2`,`Donc x = π/3 + 2kπ, k ∈ ℤ`,`S = {π/3 + 2kπ, k ∈ ℤ}`],k:1,w:`cos x = cos a ⇔ x = a + 2kπ ou x = −a + 2kπ. Il manque la famille −π/3 + 2kπ.`},
+{id:'t4',ch:'ex',t:`Comparer e${sup('−2')} et e${sup('−3')}`,L:[`−2 > −3`,`La fonction exponentielle est décroissante sur ]−∞ ; 0]`,`Donc e${sup('−2')} < e${sup('−3')}`],k:1,f:[2],w:`exp est strictement croissante sur ℝ tout entier. Donc −2 > −3 ⇒ e${sup('−2')} > e${sup('−3')}.`},
+{id:'t5',ch:'tr',t:`Résoudre cos x = 1/2 dans ℝ`,L:[`cos(π/3) = 1/2`,`Donc x = π/3 + 2kπ, k ∈ ℤ`,`S = {π/3 + 2kπ, k ∈ ℤ}`],k:1,f:[2],w:`cos x = cos a ⇔ x = a + 2kπ ou x = −a + 2kπ. Il manque la famille −π/3 + 2kπ.`},
 {id:'t6',ch:'ps',t:`Si u⃗·v⃗ = u⃗·w⃗ avec u⃗ ≠ 0⃗, alors v⃗ = w⃗`,L:[`u⃗·v⃗ = u⃗·w⃗`,`Donc u⃗·(v⃗ − w⃗) = 0`,`Comme u⃗ ≠ 0⃗, on a v⃗ − w⃗ = 0⃗`],k:2,w:`u⃗·(v⃗ − w⃗) = 0 signifie seulement que u⃗ et v⃗ − w⃗ sont orthogonaux. On ne « simplifie » pas par un vecteur.`},
-{id:'t7',ch:'pr',t:`P(A) = 0,5 et P(B) = 0,4. Calcul de P(A ∪ B)`,L:[`P(A ∪ B) = P(A) + P(B)`,`P(A ∪ B) = 0,9`],k:0,w:`P(A ∪ B) = P(A) + P(B) − P(A ∩ B). La formule sans P(A ∩ B) ne vaut que si A et B sont incompatibles.`},
-{id:'t8',ch:'pr',t:`A et B incompatibles, de probabilités non nulles`,L:[`A et B sont incompatibles donc P(A ∩ B) = 0`,`Donc P(A ∩ B) = P(A) × P(B)`,`A et B sont indépendants`],k:1,w:`P(A) × P(B) > 0 car les deux probabilités sont non nulles : P(A ∩ B) ≠ P(A) × P(B). Incompatibles ≠ indépendants.`},
-{id:'t9',ch:'sd',t:`Résoudre (x − 1)/(x + 2) ≥ 0`,L:[`On multiplie les deux membres par (x + 2) : x − 1 ≥ 0`,`Donc x ≥ 1`,`S = [1 ; +∞[`],k:0,w:`x + 2 peut être négatif : multiplier change alors le sens. Tableau de signes : S = ]−∞ ; −2[ ∪ [1 ; +∞[.`},
+{id:'t7',ch:'pr',t:`P(A) = 0,5 et P(B) = 0,4. Calcul de P(A ∪ B)`,L:[`P(A ∪ B) = P(A) + P(B)`,`P(A ∪ B) = 0,9`],k:0,f:[1],w:`P(A ∪ B) = P(A) + P(B) − P(A ∩ B). La formule sans P(A ∩ B) ne vaut que si A et B sont incompatibles.`},
+{id:'t8',ch:'pr',t:`A et B incompatibles, de probabilités non nulles`,L:[`A et B sont incompatibles donc P(A ∩ B) = 0`,`Donc P(A ∩ B) = P(A) × P(B)`,`A et B sont indépendants`],k:1,f:[2],w:`P(A) × P(B) > 0 car les deux probabilités sont non nulles : P(A ∩ B) ≠ P(A) × P(B). Incompatibles ≠ indépendants.`},
+{id:'t9',ch:'sd',t:`Résoudre (x − 1)/(x + 2) ≥ 0`,L:[`On multiplie les deux membres par (x + 2) : x − 1 ≥ 0`,`Donc x ≥ 1`,`S = [1 ; +∞[`],k:0,f:[1,2],w:`x + 2 peut être négatif : multiplier change alors le sens. Tableau de signes : S = ]−∞ ; −2[ ∪ [1 ; +∞[.`},
 {id:'t10',ch:'de',t:`Variations de f(x) = 1/x`,L:[`f′(x) = −1/x²`,`f′(x) < 0 pour tout x ≠ 0`,`Donc f est décroissante sur ℝ*`],k:2,w:`ℝ* n'est pas un intervalle : f(−1) = −1 < f(1) = 1. f est décroissante sur ]−∞ ; 0[ et sur ]0 ; +∞[, séparément.`},
-{id:'t11',ch:'su',t:`Calculer S = u₀ + … + uₙ avec uₙ = 3 × 2ⁿ`,L:[`(uₙ) est géométrique de raison 2 et de premier terme 3`,`S = 3 × (1 − 2ⁿ)/(1 − 2)`,`S = 3(2ⁿ − 1)`],k:1,w:`De u₀ à uₙ il y a n + 1 termes : S = 3 × (1 − 2${sup('n+1')})/(1 − 2) = 3(2${sup('n+1')} − 1).`},
+{id:'t11',ch:'su',t:`Calculer S = u₀ + … + uₙ avec uₙ = 3 × 2ⁿ`,L:[`(uₙ) est géométrique de raison 2 et de premier terme 3`,`S = 3 × (1 − 2ⁿ)/(1 − 2)`,`S = 3(2ⁿ − 1)`],k:1,f:[2],w:`De u₀ à uₙ il y a n + 1 termes : S = 3 × (1 − 2${sup('n+1')})/(1 − 2) = 3(2${sup('n+1')} − 1).`},
 {id:'t12',ch:'lo',t:`Pour tout n ∈ ℕ, n² + n + 41 est premier`,L:[`n = 0 : 41 est premier`,`n = 1 à 10 : 43, 47, 53, 61, 71, 83, 97, 113, 131, 151, tous premiers`,`Donc pour tout n, n² + n + 41 est premier`],k:2,w:`Des exemples ne prouvent pas un « pour tout ». Contre-exemple : n = 40 donne 1681 = 41².`},
 {id:'t13',ch:'lo',t:`Montrer : si n² est pair, alors n est pair`,L:[`Supposons n pair : n = 2k`,`Alors n² = 4k² = 2(2k²) est pair`,`Donc si n² est pair, n est pair`],k:2,w:`On a démontré la réciproque (n pair ⇒ n² pair). Il faut la contraposée : n impair ⇒ n² impair.`},
-{id:'t14',ch:'sd',t:`Résoudre x² ≥ 4`,L:[`x² ≥ 4`,`On prend la racine carrée : x ≥ 2`,`S = [2 ; +∞[`],k:1,w:`√(x²) = |x| : x² ≥ 4 ⇔ |x| ≥ 2 ⇔ x ≤ −2 ou x ≥ 2.`},
+{id:'t14',ch:'sd',t:`Résoudre x² ≥ 4`,L:[`x² ≥ 4`,`On prend la racine carrée : x ≥ 2`,`S = [2 ; +∞[`],k:1,f:[2],w:`√(x²) = |x| : x² ≥ 4 ⇔ |x| ≥ 2 ⇔ x ≤ −2 ou x ≥ 2.`},
 {id:'t15',ch:'ge',t:`Coefficient directeur de la droite 2x − 3y + 1 = 0`,L:[`L'équation est 2x − 3y + 1 = 0`,`Le coefficient directeur est le coefficient de x : 2`],k:1,w:`Il faut isoler y : y = (2/3)x + 1/3. Le coefficient directeur est 2/3.`},
-{id:'t16',ch:'va',t:`E(X) = 4. Calcul de E(2X + 3)`,L:[`E(2X + 3) = 2E(X)`,`E(2X + 3) = 8`],k:0,w:`E(aX + b) = aE(X) + b : E(2X + 3) = 11.`},
-{id:'t17',ch:'py',t:`Somme des entiers de 1 à 10`,L:[code(`s = 0\nfor i in range(10):\n    s = s + i`),`La boucle additionne 1 + 2 + … + 10`,`Donc s = 55`],k:1,w:`range(10) donne i = 0, 1, …, 9 : s = 45. Il faut range(1, 11).`},
+{id:'t16',ch:'va',t:`E(X) = 4. Calcul de E(2X + 3)`,L:[`E(2X + 3) = 2E(X)`,`E(2X + 3) = 8`],k:0,f:[1],w:`E(aX + b) = aE(X) + b : E(2X + 3) = 11.`},
+{id:'t17',ch:'py',t:`Somme des entiers de 1 à 10`,L:[code(`s = 0\nfor i in range(10):\n    s = s + i`),`La boucle additionne 1 + 2 + … + 10`,`Donc s = 55`],k:1,f:[2],w:`range(10) donne i = 0, 1, …, 9 : s = 45. Il faut range(1, 11).`},
 {id:'c1',ch:'sd',t:`Résoudre x² = 3x`,L:[`x² = 3x ⇔ x² − 3x = 0`,`⇔ x(x − 3) = 0`,`⇔ x = 0 ou x = 3 (produit nul)`,`S = {0 ; 3}`],k:-1,w:`Tout est juste : on se ramène à un produit nul au lieu de diviser.`},
 {id:'c2',ch:'de',t:`Variations de f(x) = x² − 4x sur ℝ`,L:[`f est dérivable sur ℝ et f′(x) = 2x − 4`,`f′(x) ≥ 0 ⇔ x ≥ 2`,`f est décroissante sur ]−∞ ; 2] et croissante sur [2 ; +∞[`],k:-1,w:`Tout est juste : dérivabilité, dérivée, signe et conclusion par intervalle.`},
 {id:'c3',ch:'su',t:`uₙ₊₁ = 0,5uₙ + 3 et vₙ = uₙ − 6`,L:[`vₙ₊₁ = uₙ₊₁ − 6 = 0,5uₙ − 3`,`= 0,5(uₙ − 6) = 0,5vₙ`,`(vₙ) est géométrique de raison 0,5`],k:-1,w:`Tout est juste : on part de vₙ₊₁ et on fait apparaître vₙ.`},
-{id:'t18',ch:'ex',t:`Résoudre eˣ × e${sup('2x')} = e${sup('6')}`,L:[`eˣ × e${sup('2x')} = e${sup('2x²')}`,`Donc 2x² = 6`,`x = √3 ou x = −√3`],k:0,w:`eᵃ × eᵇ = e${sup('a+b')} : eˣ × e${sup('2x')} = e${sup('3x')}, donc 3x = 6 et x = 2.`},
+{id:'t18',ch:'ex',t:`Résoudre eˣ × e${sup('2x')} = e${sup('6')}`,L:[`eˣ × e${sup('2x')} = e${sup('2x²')}`,`Donc 2x² = 6`,`x = √3 ou x = −√3`],k:0,f:[1,2],w:`eᵃ × eᵇ = e${sup('a+b')} : eˣ × e${sup('2x')} = e${sup('3x')}, donc 3x = 6 et x = 2.`},
 {id:'t19',ch:'ps',t:`Triangle ABC : AB = 3, AC = 4, Â = 60°. Calcul de BC`,L:[`Al-Kashi : BC² = AB² + AC² − 2·AB·AC·cos Â`,`BC² = 9 + 16 − 24 × 0,5 = 13`,`BC = 13`],k:2,w:`BC² = 13, donc BC = √13 (une longueur est positive).`}
 ];
 
@@ -541,7 +543,7 @@ pc_ret:{ch:'pon',t:'Écho et retard',f(R){const dt=R.pick([20,40,60,80,120,200])
 pc_conj:{ch:'pop',t:'Relation de conjugaison',f(R){const f=R.pick([5,10,20]);let OA;do{OA=-R.pick([15,20,25,30,40,60])}while(-OA<=f*1.2);const OAp=1/(1/f+1/OA),g=OAp/OA;
  return{q:`Lentille convergente f′ = ${f} cm. Objet placé ${-OA} cm avant la lentille. Position <span class="ovl">OA′</span> de l'image ?`,a:U(OAp,'cm',3),n:OAp,tol:.01,
  d:[[U(1/(1/f-1/OA),'cm',3),'signe',`<span class="ovl">OA</span> est algébrique : objet avant la lentille ⇒ <span class="ovl">OA</span> = ${OA} cm.`],[U(f-OA,'cm',3),'formule',`Relation de conjugaison : 1/<span class="ovl">OA′</span> − 1/<span class="ovl">OA</span> = 1/f′.`],[U(1/(1/OA-1/f),'cm',3),'signe',`1/<span class="ovl">OA′</span> = 1/f′ + 1/<span class="ovl">OA</span>.`]],
- ex:`1/<span class="ovl">OA′</span> = 1/f′ + 1/<span class="ovl">OA</span> = 1/${f} + 1/(${OA}), donc <span class="ovl">OA′</span> = ${U(OAp,'cm',3)}. Grandissement γ = <span class="ovl">OA′</span>/<span class="ovl">OA</span> = ${sci(g)} : image ${g<0?'renversée':'droite'}, ${Math.abs(g)<1?'plus petite':'plus grande'} que l'objet.`}}},
+ ex:`1/<span class="ovl">OA′</span> = 1/f′ + 1/<span class="ovl">OA</span> = 1/${f} + 1/(${OA}), donc <span class="ovl">OA′</span> = ${U(OAp,'cm',3)}. Grandissement γ = <span class="ovl">OA′</span>/<span class="ovl">OA</span> = ${sci(g)} : image ${g<0?'renversée':'droite'}, ${Math.abs(Math.abs(g)-1)<1e-6?'de même taille':Math.abs(g)<1?'plus petite':'plus grande'} que l'objet.`}}},
 pc_phot:{ch:'pop',t:'Énergie d\'un photon',f(R){const l=R.pick([400,450,500,550,600,650,700]),E=6.63e-34*3e8/(l*1e-9);
  return{q:`Énergie d'un photon de longueur d'onde λ = ${l} nm (h = 6,63 × 10⁻³⁴ J·s, c = 3,00 × 10⁸ m·s⁻¹)`,a:U(E,'J'),n:E,tol:.01,
  d:[[U(6.63e-34*3e8/l,'J'),'unite',`Convertis : ${l} nm = ${l} × 10⁻⁹ m.`],[U(6.63e-34/(l*1e-9),'J'),'formule',`E = hc/λ : c manque.`],[U(6.63e-34*3e8*l*1e-9,'J'),'formule',`E = hc/λ : on divise par λ.`]],
@@ -580,16 +582,16 @@ pc_conv:bankGen('pme','Conversions',[
 };
 
 const TRAPS_PC=[
-{id:'pt1',ch:'pmat',t:`Quantité de matière dans 5,0 g de NaCl (M = 58,5 g·mol⁻¹)`,L:[`n = m × M`,`n = 5,0 × 58,5 = 292,5 mol`],k:0,w:`n = m/M = 5,0/58,5 = 8,5 × 10⁻² mol. Près de 300 mol pour 5 g de sel : un ordre de grandeur absurde doit alerter.`},
+{id:'pt1',ch:'pmat',t:`Quantité de matière dans 5,0 g de NaCl (M = 58,5 g·mol⁻¹)`,L:[`n = m × M`,`n = 5,0 × 58,5 = 292,5 mol`],k:0,f:[1],w:`n = m/M = 5,0/58,5 = 8,5 × 10⁻² mol. Près de 300 mol pour 5 g de sel : un ordre de grandeur absurde doit alerter.`},
 {id:'pt2',ch:'pen',t:`Énergie cinétique d'une voiture de 1000 kg à 72 km·h⁻¹`,L:[`Eₖ = ½mv²`,`Eₖ = ½ × 1000 × 72² = 2,59 × 10⁶ J`],k:1,w:`v doit être en m·s⁻¹ : 72/3,6 = 20 m·s⁻¹, donc Eₖ = 2,0 × 10⁵ J.`},
-{id:'pt3',ch:'pmat',t:`Dilution : préparer 100 mL à 0,010 mol·L⁻¹ depuis une solution à 0,10 mol·L⁻¹`,L:[`C₁V₁ = C₂V₂, donc V₁ = C₁V₂/C₂`,`V₁ = 0,10 × 100/0,010 = 1000 mL`],k:0,w:`V₁ = C₂V₂/C₁ = 10 mL. On ne peut pas prélever 1000 mL pour en préparer 100 !`},
-{id:'pt4',ch:'pti',t:`Titrage du diiode par le thiosulfate`,L:[`Équation : I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻`,`À l'équivalence : n(I₂) = n(S₂O₃²⁻)`,`Donc C(I₂) = C × V<sub>E</sub>/V`],k:1,w:`À l'équivalence, n(I₂)/1 = n(S₂O₃²⁻)/2, donc n(I₂) = n(S₂O₃²⁻)/2.`},
+{id:'pt3',ch:'pmat',t:`Dilution : préparer 100 mL à 0,010 mol·L⁻¹ depuis une solution à 0,10 mol·L⁻¹`,L:[`C₁V₁ = C₂V₂, donc V₁ = C₁V₂/C₂`,`V₁ = 0,10 × 100/0,010 = 1000 mL`],k:0,f:[1],w:`V₁ = C₂V₂/C₁ = 10 mL. On ne peut pas prélever 1000 mL pour en préparer 100 !`},
+{id:'pt4',ch:'pti',t:`Titrage du diiode par le thiosulfate`,L:[`Équation : I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻`,`À l'équivalence : n(I₂) = n(S₂O₃²⁻)`,`Donc C(I₂) = C × V<sub>E</sub>/V`],k:1,f:[2],w:`À l'équivalence, n(I₂)/1 = n(S₂O₃²⁻)/2, donc n(I₂) = n(S₂O₃²⁻)/2.`},
 {id:'pt5',ch:'pme',t:`n pour m = 12,0 g et M = 58,44 g·mol⁻¹`,L:[`n = m/M = 12,0/58,44`,`La calculatrice affiche 0,2053388…`,`On écrit n = 0,2053388 mol`],k:2,w:`La donnée la moins précise a 3 chiffres significatifs : n = 0,205 mol.`},
-{id:'pt6',ch:'pen',t:`Travail du poids d'un randonneur (60 kg) qui monte de 100 m`,L:[`W(P) = m × g × h`,`W(P) = 60 × 9,81 × 100 = 5,9 × 10⁴ J`],k:0,w:`En montée, le poids s'oppose au déplacement : travail résistant, W(P) = −mgh = −5,9 × 10⁴ J.`},
-{id:'pt7',ch:'pop',t:`Image par une lentille de f′ = 10 cm, objet à 30 cm devant`,L:[`<span class="ovl">OA</span> = 30 cm`,`1/<span class="ovl">OA′</span> = 1/f′ + 1/<span class="ovl">OA</span> = 1/10 + 1/30`,`<span class="ovl">OA′</span> = 7,5 cm`],k:0,w:`Les mesures sont algébriques : objet avant la lentille, <span class="ovl">OA</span> = −30 cm. On trouve <span class="ovl">OA′</span> = 15 cm.`},
-{id:'pt8',ch:'pfl',t:`Pression d'une force de 20 N sur 4 cm²`,L:[`S = 4 cm² = 4 × 10⁻² m²`,`P = F/S = 20/(4 × 10⁻²) = 500 Pa`],k:0,w:`1 cm² = 10⁻⁴ m² : S = 4 × 10⁻⁴ m² et P = 5,0 × 10⁴ Pa.`},
+{id:'pt6',ch:'pen',t:`Travail du poids d'un randonneur (60 kg) qui monte de 100 m`,L:[`W(P) = m × g × h`,`W(P) = 60 × 9,81 × 100 = 5,9 × 10⁴ J`],k:0,f:[1],w:`En montée, le poids s'oppose au déplacement : travail résistant, W(P) = −mgh = −5,9 × 10⁴ J.`},
+{id:'pt7',ch:'pop',t:`Image par une lentille de f′ = 10 cm, objet à 30 cm devant`,L:[`<span class="ovl">OA</span> = 30 cm`,`1/<span class="ovl">OA′</span> = 1/f′ + 1/<span class="ovl">OA</span> = 1/10 + 1/30`,`<span class="ovl">OA′</span> = 7,5 cm`],k:0,f:[1,2],w:`Les mesures sont algébriques : objet avant la lentille, <span class="ovl">OA</span> = −30 cm. On trouve <span class="ovl">OA′</span> = 15 cm.`},
+{id:'pt8',ch:'pfl',t:`Pression d'une force de 20 N sur 4 cm²`,L:[`S = 4 cm² = 4 × 10⁻² m²`,`P = F/S = 20/(4 × 10⁻²) = 500 Pa`],k:0,f:[1],w:`1 cm² = 10⁻⁴ m² : S = 4 × 10⁻⁴ m² et P = 5,0 × 10⁴ Pa.`},
 {id:'pt9',ch:'pon',t:`Sonar : écho reçu 40 ms après l'émission, v = 1500 m·s⁻¹`,L:[`L'onde fait l'aller-retour : 2d = v × Δt`,`d = 1500 × 0,040/2`,`d = 30 m`],k:-1,w:`Tout est juste : aller-retour pris en compte et Δt converti en secondes.`},
-{id:'pt10',ch:'pav',t:`2 H₂ + O₂ → 2 H₂O avec n(H₂) = 3 mol et n(O₂) = 2 mol`,L:[`O₂ est en plus petite quantité`,`Donc O₂ est le réactif limitant`,`x<sub>max</sub> = 2 mol`],k:1,w:`On compare n/coefficient : 3/2 = 1,5 mol pour H₂ et 2/1 = 2 mol pour O₂. H₂ est limitant, x<sub>max</sub> = 1,5 mol.`},
+{id:'pt10',ch:'pav',t:`2 H₂ + O₂ → 2 H₂O avec n(H₂) = 3 mol et n(O₂) = 2 mol`,L:[`O₂ est en plus petite quantité`,`Donc O₂ est le réactif limitant`,`x<sub>max</sub> = 2 mol`],k:1,f:[2],w:`On compare n/coefficient : 3/2 = 1,5 mol pour H₂ et 2/1 = 2 mol pour O₂. H₂ est limitant, x<sub>max</sub> = 1,5 mol.`},
 {id:'pt11',ch:'pel',t:`Bouilloire 2000 W pendant 3 min : énergie consommée`,L:[`E = P × Δt`,`Δt = 3 min = 180 s`,`E = 2000 × 180 = 3,6 × 10⁵ J`],k:-1,w:`Tout est juste.`}
 ];
 
@@ -1488,12 +1490,14 @@ function rEnd(){const r=Q.res,ok=r.filter(x=>x.ok).length,n=r.length,tot=Math.ro
 // ---------- pièges ----------
 function pickTrap(ch){const P=ch&&TRAPS.some(t=>t.ch===ch)?TRAPS.filter(t=>t.ch===ch):TRAPS,sc=t=>{const x=S.trap[t.id];return !x?3:x.ok?.4:2};const w=P.map(sc);let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;while(j<w.length-1&&r>=w[j]){r-=w[j];j++}return P[j]}
 function startTrap(ch,queue){const back=mode&&(mode.k==='chap'?mode:mode.back)||null;let t;if(queue){queue=queue.slice();const id=queue.shift();t=TRAPS.find(x=>x.id===id)||pickTrap()}else t=pickTrap(ch);mode={k:'trap',t,a:null,ch:ch||'',queue:queue||null,back};render();scrollTo(0,0)}
-function rTrap(){const t=mode.t,a=mode.a,done=a!==null,ok=done&&a===t.k;
+const trF=t=>t.f||[],trAll=t=>t.k>=0&&t.L.every((l,i)=>i===t.k||trF(t).includes(i)),trOk=(t,a)=>a===t.k||a===-2&&trAll(t);
+function rTrap(){const t=mode.t,a=mode.a,done=a!==null,ok=done&&trOk(t,a),fx=trF(t),near=mode.near;
  V.innerHTML=`<div class="qbar"><button class="ghost" data-act="quit">Retour</button><span class="qn">Trouve l'erreur · ${esc(CHN[t.ch])}</span></div>
- <article class="sheet qcard"><p class="kick">Copie d'un élève</p><h2 class="tt">${t.t}</h2><ol class="lines">${t.L.map((l,i)=>`<li><button class="line ${done?(i===t.k?'err':i===a?'pick':''):''}" data-act="tl" data-i="${i}"${done?' disabled':''}><span class="ln">${i+1}</span><span>${l}</span></button></li>`).join('')}</ol></article>
- <p class="hint">Touche la ligne fausse, ou :</p><button class="ch wide ${done?(t.k===-1?'good':a===-1?'bad':'dim'):''}" data-act="tl" data-i="-1"${done?' disabled':''}>Tout est juste</button>
- ${done?`<div class="fb ${ok?'ok':'ko'}"><p class="pen">${ok?'Bien vu.':'Non.'}</p><div class="ex">${t.k===-1?'':`<b>L'erreur est ligne ${t.k+1}.</b><br>`}${t.w}</div>${mode.srm?`<p class="hint">${esc(mode.srm)}</p>`:''}</div><button class="big" data-act="trap">${mode.queue?(mode.queue.length?'Piège suivant à revoir':'Révisions terminées'):'Un autre piège'}</button>`:''}`}
-function trapAns(i){if(mode.a!==null)return;const t=mode.t,ok=i===t.k;mode.a=i;const x=S.trap[t.id]||(S.trap[t.id]={n:0,ok:false});x.n++;x.ok=ok;day().tr++;if(!ok)S.tags.logique=(S.tags.logique||0)+1;if(ok)mode.srm=srOk('t:'+t.id);else{srFail('t:'+t.id);mode.srm='Cette copie reviendra demain, puis à J+4, J+10 et J+30.'}save();rTrap()}
+ <article class="sheet qcard"><p class="kick">Copie d'un élève</p><h2 class="tt">${t.t}</h2><ol class="lines">${t.L.map((l,i)=>`<li><button class="line ${done?(i===t.k?'err':fx.includes(i)?'err suite':i===a?'pick':''):i===near?'near':''}" data-act="tl" data-i="${i}"${done?' disabled':''}><span class="ln">${i+1}</span><span>${l}</span></button></li>`).join('')}</ol></article>
+ ${!done&&near!==undefined?`<div class="fb"><b>Oui, la ligne ${near+1} est fausse.</b> Mais elle reprend une erreur faite plus haut : touche la ligne où l'erreur commence.</div>`:''}
+ <p class="hint">Touche la première ligne fausse, ou :</p><div class="choices"><button class="ch wide ${done?(t.k===-1?'good':a===-1?'bad':'dim'):''}" data-act="tl" data-i="-1"${done?' disabled':''}>Tout est juste</button><button class="ch wide ${done?(trAll(t)?'good':a===-2?'bad':'dim'):''}" data-act="tl" data-i="-2"${done?' disabled':''}>Tout est faux</button></div>
+ ${done?`<div class="fb ${ok?'ok':'ko'}"><p class="pen">${ok?'Bien vu.':'Non.'}</p><div class="ex">${t.k===-1?'':`<b>${trAll(t)?'Toutes les lignes sont fausses : l\'erreur est commise':'L\'erreur est commise'} ligne ${t.k+1}${fx.length?`, et ${fx.length>1?'les lignes '+fx.map(i=>i+1).join(' et ')+' la reprennent':'la ligne '+(fx[0]+1)+' la reprend'}`:''}.</b><br>`}${t.w}</div>${mode.srm?`<p class="hint">${esc(mode.srm)}</p>`:''}</div><button class="big" data-act="trap">${mode.queue?(mode.queue.length?'Piège suivant à revoir':'Révisions terminées'):'Un autre piège'}</button>`:''}`}
+function trapAns(i){if(mode.a!==null)return;const t=mode.t,ok=trOk(t,i);if(trF(t).includes(i)){mode.near=i;return rTrap()}mode.a=i;const x=S.trap[t.id]||(S.trap[t.id]={n:0,ok:false});x.n++;x.ok=ok;day().tr++;if(!ok)S.tags.logique=(S.tags.logique||0)+1;if(ok)mode.srm=srOk('t:'+t.id);else{srFail('t:'+t.id);mode.srm='Cette copie reviendra demain, puis à J+4, J+10 et J+30.'}save();rTrap()}
 
 // ---------- rédaction ----------
 const allProbs=()=>[...S.gp,...Object.values(SUBJ).flatMap(x=>[...x.PROBS,...x.DEMOS])];
@@ -1644,7 +1648,7 @@ function sendRep(){const kinds=[...document.querySelectorAll('#repd [data-act=re
 
 // ---------- rigueur ----------
 function rRig(){const seen=Object.keys(S.trap).length,okc=Object.values(S.trap).filter(x=>x.ok).length;
- V.innerHTML=`<section class="sheet hero"><p class="kick">Trouve l'erreur</p><h1>Penser comme un correcteur</h1><p class="lead">Une copie d'élève, une ligne fausse (ou aucune). Repérer l'erreur des autres, c'est apprendre à ne plus la faire.</p><button class="big" data-act="trap">Ouvrir une copie</button><p class="hint">${seen}/${TRAPS.length} copies vues · ${okc} réussies</p></section>
+ V.innerHTML=`<section class="sheet hero"><p class="kick">Trouve l'erreur</p><h1>Penser comme un correcteur</h1><p class="lead">Une copie d'élève, une erreur à trouver (ou aucune). Repérer l'erreur des autres, c'est apprendre à ne plus la faire.</p><button class="big" data-act="trap">Ouvrir une copie</button><p class="hint">${seen}/${TRAPS.length} copies vues · ${okc} réussies</p></section>
  ${DEMOS.length?'':'<!--'}<section class="block"><h2>Démonstrations du cours</h2><p class="hint">Les démonstrations exigibles du programme : elles tombent en DS et rapportent des points sûrs. Refais-les de mémoire sur ta copie, puis fais corriger.</p><div class="plist">${DEMOS.map(item).join('')}</div></section>${DEMOS.length?'':'-->'}
  <section class="block"><h2>Réflexes de rédaction</h2><p class="hint">Ce qu'écrit un élève à 18. Relis le chapitre avant chaque contrôle.</p>${CH.map(c=>`<details class="rf"><summary>${c.n}</summary><ol>${REFLEX[c.id].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}</section>`}
 

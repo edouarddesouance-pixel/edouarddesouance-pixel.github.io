@@ -307,6 +307,31 @@ def t_anglais(br):
     check('aucune erreur dans Anglais en couleurs', not pg.errs, pg.errs)
     ctx.close()
 
+@group('pieges')
+def t_pieges(br):
+    ctx, pg = new(br); app(pg, 'maths', 'brune')
+    def ouvre(js):
+        pg.evaluate("()=>{TRAPS=[%s]}" % js)
+        if pg.locator('.qbar [data-act="quit"]').count(): click(pg, '[data-act="quit"]')
+        click(pg, '#tabs button[data-t="rigueur"]'); click(pg, '[data-act="trap"]')
+    carre = "SUBJ.m3.TRAPS.find(t=>t.id==='p3a')"
+    ouvre(carre); click(pg, '.line', 1); t = pg.inner_text('.fb')
+    check('Trouve l\'erreur : x² + 25 touché, la ligne est dite fausse et l\'exercice continue', 'ligne 2 est fausse' in t and pg.locator('.line:not([disabled])').count() == 2, t)
+    click(pg, '.line', 0); t = pg.inner_text('.fb')
+    check('Trouve l\'erreur : la correction dit que les deux lignes sont fausses', 'Bien vu' in t and 'Toutes les lignes sont fausses' in t and pg.locator('.line.err').count() == 2, t)
+    ouvre(carre); click(pg, '[data-act="tl"][data-i="-2"]')
+    check('Trouve l\'erreur : « Tout est faux » accepté quand toutes les lignes sont fausses', 'Bien vu' in pg.inner_text('.fb'), pg.inner_text('.fb'))
+    ouvre("SUBJ.m3.TRAPS.find(t=>t.id==='p3b')"); click(pg, '[data-act="tl"][data-i="-2"]')
+    check('Trouve l\'erreur : « Tout est faux » refusé quand une seule ligne est fausse', 'Non' in pg.inner_text('.fb') and 'ligne 3' in pg.inner_text('.fb'), pg.inner_text('.fb'))
+    bad = pg.evaluate("Object.values(SUBJ).flatMap(s=>s.TRAPS).filter(t=>t.k>=t.L.length||(t.f||[]).some(i=>i<=t.k||i>=t.L.length)).map(t=>t.id)")
+    check('Trouve l\'erreur : lignes fausses bien numérotées dans toutes les copies', not bad, bad)
+    # une mauvaise réponse proposée ne doit jamais être la bonne, écrite autrement
+    dup = pg.evaluate("""()=>{const o=[],n=h=>{const m=h.match(/^S = \\{(.*)\\}$/);return m?m[1].split(' ; ').sort().join(';'):h};
+      for(const g in GALL)for(let s=1;s<=300;s++){const c=build(g,s*7919,1+s%3).choices,k=c.find(x=>x.ok);if(c.length<4||c.some(x=>!x.ok&&n(x.h)===n(k.h))||c.some(x=>/NaN|undefined/.test(x.h))){o.push(g);break}}return o}""")
+    check('Maths : 4 réponses distinctes et une seule bonne, dans toutes les questions', not dup, dup)
+    check('aucune erreur dans Trouve l\'erreur', not pg.errs, pg.errs)
+    ctx.close()
+
 @group('claude')
 def t_claude(br):
     ctx, pg = new(br, mock=mock)
