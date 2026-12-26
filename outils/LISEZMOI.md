@@ -8,7 +8,7 @@ L'artefact Claude qui a servi à le créer n'est plus utilisé : ne plus y copie
 1. Modifier directement les fichiers : `index.html` (page d'accueil du Club), `apps/*.html` (les applis), `club.js` (script commun), `parents.html` (suivi).
 2. Régénérer le cache hors ligne : `python3 outils/construire.py .`
    Sans cette étape, la tablette ne voit pas qu'une nouvelle version existe.
-3. Tester : `python3 outils/tests/test_site.py` (99 contrôles, 3 minutes environ). Ne publier que si tout passe.
+3. Tester : `python3 outils/tests/test_site.py` (100 contrôles, 3 minutes environ). Ne publier que si tout passe.
 4. Pousser sur `main`. GitHub relance les tests ; la tablette reçoit la nouvelle version à l'ouverture suivante.
 
 ## Ajouter une appli

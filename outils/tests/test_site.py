@@ -330,6 +330,11 @@ def t_pieges(br):
       for(const g in GALL)for(let s=1;s<=300;s++){const c=build(g,s*7919,1+s%3).choices,k=c.find(x=>x.ok);if(c.length<4||c.some(x=>!x.ok&&n(x.h)===n(k.h))||c.some(x=>/NaN|undefined/.test(x.h))){o.push(g);break}}return o}""")
     check('Maths : 4 réponses distinctes et une seule bonne, dans toutes les questions', not dup, dup)
     check('aucune erreur dans Trouve l\'erreur', not pg.errs, pg.errs)
+    app(pg, 'premiere', 'gaspard')
+    # une réponse sans unité à côté de trois réponses avec unité trahirait la solution
+    bad = pg.evaluate("""()=>{const o=[],u=h=>/[a-zA-ZΩ%]/.test(h.replace(/<[^>]+>/g,''));
+      for(const g in G_PC)if(!G_PC[g].bank)for(let s=1;s<=300;s++){const c=build(g,s*7919,1+s%3).choices;if(c.length<4||new Set(c.map(x=>u(x.h))).size>1){o.push(g);break}}return o}""")
+    check('Physique : les 4 réponses proposées portent toutes une unité', not bad, bad)
     ctx.close()
 
 @group('claude')
